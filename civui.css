@@ -252,3 +252,6 @@
 @keyframes cvFloat { from { transform: translate(-60%, -50%) scale(.3); opacity: 0; } 18% { transform: translate(-105%, -90%) scale(1.25); opacity: 1; } 70% { opacity: 1; } to { transform: translate(-115%, -330%) scale(1); opacity: 0; } }
 .cv-unit .cv-c1, .cv-unit .cv-c3 { display: none; }
 .cv-crest-in span::before, .cv-crest-in span::after { content: ""; display: inline-block; width: .42em; height: .42em; margin: 0 .8em .12em; transform: rotate(45deg); background: linear-gradient(135deg, #d8fbff, #3fb6c4 50%, #0c5a70); box-shadow: 0 0 0 1px #06222e, 0 0 0 2px var(--cv-b2); }
+
+/* header band removed on request: the script still updates its counters, so it is hidden, not deleted */
+#s-map .cv-top { display: none; }
