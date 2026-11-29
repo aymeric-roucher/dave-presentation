@@ -338,3 +338,7 @@ svg text { fill: var(--dim); font-family: var(--body); }
 #s-policy[data-step="0"] .pipe { transform: none; }
 /* every rem follows the viewport width (16 px at 1440), so a 1920 projector shows the same proportions */
 html { font-size: 1.111vw; }
+/* small clearances: photo and bars stay clear of the Previous and Next buttons, tree title on the common title line */
+#s-viz .photo-wrap { padding-bottom: 2vh; } .viz-side .link-btn { align-self: stretch; font-size: .92rem; padding: .55em 1em; }
+#race { inset: 8.5vh 6vw 1.5vh 0; }
+[data-theme="anthropic"] #s-tree .tree-head { padding-top: 9.1vh; }

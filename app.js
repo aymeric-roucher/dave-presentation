@@ -183,10 +183,12 @@ hooks['s-eval'] = {
     const F = DATA.forecast, fg = svg('g', { id: 'eval-forecast', style: 'opacity:0;transition:opacity .6s' }, c);
     svg('circle', { cx: X(F.pred), cy: Y(F.judged), r: 9, fill: '#d11f1f', style: 'transition:none' }, fg);
     svg('text', { x: X(F.pred) - 14, y: Y(F.judged) + 4, 'font-size': 11, 'text-anchor': 'end', style: 'fill:#d11f1f' }, fg).textContent = `${F.build}: forecast ${F.pred}, judged ${F.judged}, error 0.00`;
+    // one label per cluster of builds whose judged totals are within 0.4 points
+    const groups = []; Object.entries(DATA.eval).sort((p, q) => p[1][2] - q[1][2]).forEach(([b, v]) => { const g = groups[groups.length - 1]; if (g && v[2] - g.j[g.j.length - 1] < 0.4) { g.n.push(b.slice(4)); g.j.push(v[2]); } else groups.push({ n: [b.slice(4)], j: [v[2]] }); });
+    for (const g of groups) { const m = g.j.reduce((p, q) => p + q, 0) / g.j.length; svg('text', { x: X(m) + 14, y: Y(m) + 16, 'font-size': 11 }, c).textContent = 'sub-' + g.n.join(', '); }
     Object.entries(DATA.eval).forEach(([b, [before, after, judged, fit]], i) => {
       const p = svg('circle', { cx: X(before), cy: Y(judged), r: 7, fill: 'var(--accent)', stroke: 'var(--bg)', 'stroke-width': 1.5 }, c);
       p.dataset.dx = X(after) - X(before); p.dataset.fit = fit;
-      svg('text', { x: X(judged) + (i % 2 ? 12 : -12), y: Y(judged) + (i % 2 ? 13 : -4), 'font-size': 10, 'text-anchor': i % 2 ? 'start' : 'end' }, c).textContent = b;
     });
   },
   step(i) {
@@ -226,7 +228,7 @@ function raceAt(T) {
   for (const n of TEAMS) {
     const r = rows[n], k = rank.get(n), show = k !== undefined && k < ROWS;
     r.style.height = h + 'px'; r.style.opacity = show ? 1 : 0; r.style.transform = `translateY(${(show ? k : ROWS) * h}px)`;
-    if (k !== undefined) { const v = vals[k][1], fill = r.lastChild.firstChild; fill.style.width = v + '%'; fill.textContent = v.toFixed(1); }
+    if (k !== undefined) { const v = vals[k][1], fill = r.lastChild.firstChild; fill.style.width = v + '%'; fill.textContent = v.toFixed(2); }
   }
   const d = new Date(T); $('#race-time').textContent = `${['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][d.getUTCDay()]} ${String(d.getUTCHours()).padStart(2, '0')}:${String(d.getUTCMinutes()).padStart(2, '0')}`;
   $('#race-note').textContent = `DAVE: rank ${rank.get('DAVE') + 1} of ${vals.length}, ${vals[rank.get('DAVE')][1].toFixed(2)} points`;
