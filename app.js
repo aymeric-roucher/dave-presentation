@@ -234,7 +234,7 @@ function raceAt(T) {
   $('#race-note').textContent = `DAVE: rank ${rank.get('DAVE') + 1} of ${vals.length}, ${vals[rank.get('DAVE')][1].toFixed(2)} points`;
 }
 function playRace() {
-  cancelAnimationFrame(raceRaf); const t0 = performance.now(), A = R[0].t, B = R[R.length - 1].t;
+  cancelAnimationFrame(raceRaf); const t0 = performance.now(), A = R.find((f) => Object.keys(f.s).length > 1).t, B = R[R.length - 1].t;  // start when the other teams are on the board
   (function f(t) { const k = Math.min(1, (t - t0) / DUR); raceAt(A + (B - A) * k); if (k < 1) raceRaf = requestAnimationFrame(f); })(t0);
 }
 hooks['s-race'] = { enter: () => setTimeout(playRace, 900), leave: () => cancelAnimationFrame(raceRaf) };
