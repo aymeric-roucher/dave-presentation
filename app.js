@@ -41,12 +41,6 @@ addEventListener('keydown', (e) => {
 });
 const idx = (id) => slides.findIndex((s) => s.id === id);
 
-// theme
-const themeSel = $('#theme');
-themeSel.value = [...themeSel.options].some((o) => o.value === localStorage.daveTheme) ? localStorage.daveTheme : 'anthropic';
-const applyTheme = () => { document.documentElement.dataset.theme = localStorage.daveTheme = themeSel.value; };
-themeSel.onchange = applyTheme; applyTheme();
-
 // ---------- title: flying letters
 const flyers = $$('.fly');
 function layTitle(i) {
