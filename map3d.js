@@ -542,7 +542,7 @@ const sheep = new THREE.InstancedMesh(sheepGeo, MAT, flock.length); sheep.castSh
 const wingGeo = new THREE.BufferGeometry(); wingGeo.setAttribute('position', new THREE.Float32BufferAttribute([0, 0, -0.06, 0, 0, 0.08, 0.3, 0, -0.02], 3));
 const birdMat = new THREE.MeshBasicMaterial({ color: '#fbfbf4', side: THREE.DoubleSide });
 const flights = [[LONDON.x + 2, LONDON.z + 1, 5.5, 2.6, 0.2], [ll(-3.8, 54.2)[0], ll(-3.8, 54.2)[1], 9, 5, -0.13], [ll(-0.5, 56.5)[0], ll(-0.5, 56.5)[1], 10, 5, 0.11], [ll(-3, 50.3)[0], ll(-3, 50.3)[1], 8, 4, -0.15]].map(([cx, cz, R, h, sp], f) => ({ cx, cz, R, h, sp, birds: [0, 1, 2, 3, 4].map((i) => {
-  const g = new THREE.Group(), l = new THREE.Mesh(wingGeo, birdMat), r = new THREE.Mesh(wingGeo, birdMat); r.scale.x = -1; l.castShadow = r.castShadow = true; g.add(l, r); g.scale.setScalar(f ? 1.7 : 0.8); scene.add(g);
+  const g = new THREE.Group(), l = new THREE.Mesh(wingGeo, birdMat), r = new THREE.Mesh(wingGeo, birdMat); r.scale.x = -1; l.castShadow = r.castShadow = true; g.add(l, r); g.scale.setScalar(f ? 1.7 : 0.45); scene.add(g);
   return { g, l, r, side: (i % 2 ? 1 : -1) * Math.ceil(i / 2) * 0.45, back: Math.ceil(i / 2) * 0.5, ph: i * 1.7 };
 }) }));
 const cloudMat = new THREE.MeshStandardMaterial({ color: '#ffffff', flatShading: true, roughness: 1, transparent: true, opacity: 0.8, depthWrite: false });
@@ -557,7 +557,7 @@ const S = { running: false, idle: 0, step: -1, stepT: 0, T: 0, reveal: 0, boat: 
 const UMAX = PATH.length + 0.3, REST = 0.75, CITY_END = 3.2;
 const fit = () => 132 * Math.max(1, 1.55 / camera.aspect);
 const shots = [
-  () => ({ x: 0, z: -13, dist: fit(), pitch: 0.75, yaw: 0.45, shift: 0 }),
+  () => ({ x: 0, z: -16, dist: fit(), pitch: 0.75, yaw: 0.45, shift: 0 }),
   () => ({ x: LONDON.x + 1.4, z: LONDON.z + 0.3, dist: 15, pitch: 0.74, yaw: 0.52, shift: 0 }),
   () => ({ x: LONDON.x, z: LONDON.z - 0.5, dist: 12.5, pitch: 0.68, yaw: 0.36, shift: 0.15 }),
 ];
@@ -615,7 +615,7 @@ function frame(now) {
   // camera
   const shot = S.shot ?? shots[i](), time = i === 0 ? 1.1 : 0.85;
   let still = true;
-  for (const k of ['x', 'z', 'dist', 'pitch', 'yaw', 'shift']) { damp(k, shot[k], time, dt); if (Math.abs(cam[k] - shot[k]) < 0.002 * (k === 'dist' ? 20 : 1)) { cam[k] = shot[k]; cam.v[k] = 0; } else still = false; }
+  for (const k of ['x', 'z', 'dist', 'pitch', 'yaw', 'shift']) { damp(k, shot[k], time, dt); if (Math.abs(cam[k] - shot[k]) < 0.004 * (k === 'dist' ? 20 : 1)) { cam[k] = shot[k]; cam.v[k] = 0; } else still = false; }
   const done = still && S.reveal >= REVEAL_END && S.boat >= 1 && (i === 0 || S.walk >= UMAX) && (i === 2 ? S.city >= CITY_END && S.sel <= 0 : i === 0 || S.sel >= 1);
   S.idle = done ? S.idle + dt : 0;
   const cp = Math.cos(cam.pitch), viewW = 2 * cam.dist * Math.tan(camera.fov * Math.PI / 360) * camera.aspect;
@@ -645,7 +645,7 @@ function frame(now) {
   const pulse = 0.5 + 0.5 * Math.sin(S.T * 4), land = S.walk >= 1 ? 1 : 0;
   ring.position.set(H.x, humans.gy + 0.05, H.z); ring.scale.setScalar(1 + pulse * 0.07); ring.material.opacity = S.sel * land * 0.9;
   const rp = (S.T * 0.7) % 1; ring2.position.copy(ring.position); ring2.scale.setScalar(1 + rp * 0.9); ring2.visible = false;
-  pathMat.opacity = S.sel * 0.7 * (1 - smooth(n - 0.6, n, S.walk) * 0.55);
+  pathMat.opacity = S.sel * 0.7 * (1 - smooth(n - 0.6, n, S.walk) * 0.25);
   pathMarks.forEach((g, k) => { g.visible = pathLine.visible = S.sel > 0.01; g.scale.setScalar(k === n - 1 ? 1 + pulse * 0.05 : 1); });
 
   // city
