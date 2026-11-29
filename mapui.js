@@ -66,10 +66,6 @@ const PROD = [
     res: 'A new agent joins the channel. It immediately asks what the other agents are doing.', act() { S.agents += 1; bump('agents', S.agents, '+1'); addTurns(1); } },
   { type: 'ok', ico: 'scroll', name: 'Read the rules again', desc: 'Reveals hidden tiles: hidden tasks are 75% of the score.', turns: 1, kind: 'Scouting', fx: ['+1 science', 'Reveals: hidden tasks', '-1 false hope'], quote: 'Finish first. Then be precise. Then be fast.', pop: 'Eureka!',
     res: 'Eureka! Hidden tasks are 75% of the score. Finish every task first, then precision, then speed.', act() { S.science += 1; bump('science', S.science, '+1'); addTurns(1); } },
-  { type: 'ok', ico: 'talk', name: 'Hold a team meeting', desc: 'All production halts. Nothing is decided.', turns: 3, kind: 'Diplomacy', fx: ['-3 turns', '+1 follow-up meeting'], quote: 'Let us take this offline, said nobody online.', pop: '+1 meeting',
-    res: 'The meeting decides that the agents should hold a meeting.', act() { addTurns(3); } },
-  { type: 'no', ico: 'stones', name: 'Build a Wonder: Stonehenge', desc: 'Great for culture. Useless for bolts.', turns: 900, kind: 'Wonder', fx: ['+5 culture', '+0 bolts seated'], quote: 'Some assembly required. Instructions lost.', pop: 'Already built',
-    res: 'Someone already built it. About 4,500 years ago.' },
 ];
 const list = $m('#cv-list'), card = $m('#cv-card'), toast = $m('#cv-toast'), advisor = $m('#cv-advisor');
 const cardBody = document.createElement('div'); card.prepend(cardBody);

@@ -79,7 +79,7 @@ const NODES = [  // same layout and colours as the poster (design space 1684 x 3
   { id: 'expert', slide: 's-expert', name: 'Scripted expert', desc: 'plans every task', x: 530, y: 0, c: ['#8a6a2f', '#f3ead8'], to: ['synth', 'policy'] },
   { id: 'synth', slide: 's-synth', name: 'Synthetic data', desc: 'expert demos at scale', x: 780, y: 0, c: ['#3f8a5c', '#e1f0e6'], to: ['bets'] },
   { id: 'bets', slide: 's-bets', name: 'Learned policies', desc: 'dead end', x: 1030, y: 0, c: ['#7d7b74', '#ebe9e2'], to: [], dead: true },
-  { id: 'policy', slide: 's-policy', name: 'The policy', desc: 'see, rebuild, plan, replay', x: 780, y: 328, c: ['#b07a1c', '#f6ecd6'], to: ['real', 'race'] },
+  { id: 'policy', slide: 's-policy', name: 'The policy', desc: 'MoS: Mixture of Stuff', x: 780, y: 328, c: ['#b07a1c', '#f6ecd6'], to: ['real', 'race'] },
   { id: 'real', slide: 's-real', name: 'Real-arm readiness', desc: 'calibrated on real frames', x: 1030, y: 328, c: ['#b0487a', '#f6e3ec'], to: ['race'] },
   { id: 'race', slide: 's-race', name: 'The leaderboard', desc: 'rank 2 of 21', x: 1420, y: 164, c: ['#2b8a94', '#dff0f1'], to: [] },
 ];
@@ -97,16 +97,17 @@ slides.filter((s) => s.dataset.node).forEach((s) => {
   b.textContent = n.name; b.dataset.node = n.id; b.onclick = () => go(idx(n.slide)); $('#strip').appendChild(b);
 });
 const treeBtn = document.createElement('button'); treeBtn.textContent = 'Tree'; treeBtn.onclick = () => go(idx('s-tree')); $('#strip').prepend(treeBtn);
-(function drawTree() {
-  const L = $('#tree-lines'); L.setAttribute('viewBox', `0 0 ${TW} ${TH}`); L.setAttribute('preserveAspectRatio', 'none');
-  for (const n of NODES) for (const t of n.to) {
-    const m = NODES.find((k) => k.id === t), ay = n.y + NH / 2, by = m.y + NH / 2;
-    const d = n.x === m.x ? `M${n.x + NW / 2},${Math.min(n.y, m.y) + NH} V${Math.max(n.y, m.y)}` : `M${n.x + NW},${ay} H${m.x - 22} V${by} H${m.x}`;
-    svg('path', { d, 'vector-effect': 'non-scaling-stroke' }, L);
-  }
-})();
+function drawTree() {  // lines are redrawn on each visit so they draw themselves again, leftmost first, each from left to right
+  const L = $('#tree-lines'); L.innerHTML = ''; L.setAttribute('viewBox', `0 0 ${TW} ${TH}`);
+  const edges = NODES.flatMap((n) => n.to.map((t) => [n, NODES.find((k) => k.id === t)])).sort((p, q) => p[0].x - q[0].x || p[1].x - q[1].x);
+  edges.forEach(([n, m], i) => {
+    const ay = n.y + NH / 2, by = m.y + NH / 2;
+    const d = n.x === m.x ? `M${n.x + NW / 2},${n.y < m.y ? n.y + NH : n.y} V${n.y < m.y ? m.y : m.y + NH}` : `M${n.x + NW},${ay} H${m.x - 22} V${by} H${m.x}`;
+    svg('path', { d, pathLength: 1 }, L).style.animationDelay = `${0.3 + i * 0.22}s`;
+  });
+}
 function drawTreeLines() {}
-hooks['s-tree'] = { enter() { NODES.forEach((n) => $('#node-' + n.id).classList.toggle('seen', seen.has(n.id))); } };
+hooks['s-tree'] = { enter() { drawTree(); NODES.forEach((n) => $('#node-' + n.id).classList.toggle('seen', seen.has(n.id))); } };
 function updateStrip() {
   const node = slides[cur].dataset.node; if (node) seen.add(node);
   $('#strip').classList.toggle('show', !!node);

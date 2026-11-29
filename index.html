@@ -292,7 +292,7 @@
 
   <!-- 9 POLICY -->
   <section class="slide brick" id="s-policy" data-steps="2" data-trans="flip" data-node="policy">
-    <h2>The policy: see, rebuild, plan, replay</h2>
+    <h2>The policy: MoS (Mixture of Stuff)</h2>
     <div class="pipe">
       <div class="stage pop"><b>1. Segment</b><span>A ResNet-18 U-Net finds bolts, nuts, washers and the fixture (11 classes).</span></div>
       <div class="stage pop"><b>2. Geometry</b><span>Masks become 3D poses, refined on meshes and by a small network (shifts under 5 mm, only when confident).</span></div>
@@ -302,7 +302,7 @@
     </div>
     <div class="cols st1">
       <div class="col">
-        <div class="card"><b>Not a learned end-to-end policy.</b> We trained SmolVLA, pi0.5 and a FLUX-based policy too. None shipped. FLUX scored 0.</div>
+        <div class="card"><b>Mixture of Stuff.</b> No single model: a segmentation network, classical geometry, a simulator twin, a hand-written expert, a small learned correction and a recovery table, each doing the part it is good at.</div>
         <div class="card"><b>The expert with true state:</b> 96.6 points on average over 74 tasks. So nearly all the policy code is about seeing well, and recovering when sight is wrong.</div>
       </div>
       <div class="col">

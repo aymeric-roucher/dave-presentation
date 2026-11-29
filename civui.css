@@ -258,3 +258,8 @@
 
 /* the dial does not animate in: it is simply there (it still shakes on a refused click) */
 #s-map.on .cv-dial:not(.cv-shake) { animation: none; opacity: 1; transform: none; }
+/* the dial never moves: fixed bottom right at every step, above the city panel, whose advisor line makes room for it */
+#s-map[data-step="2"] .cv-dial { right: 3.6em; z-index: 20; }
+#s-map .cv-dial { transition: filter .2s; }
+#s-map .cv-advisor { margin-right: 10.5em; }
+#s-map #cv-list { margin-bottom: 4.2em; }
