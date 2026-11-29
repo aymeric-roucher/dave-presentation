@@ -74,7 +74,7 @@ html[data-theme] .slide { background: var(--bg); }
 /* title */
 #title { position: absolute; inset: 0; }
 .lay { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; pointer-events: none; }
-.slot { visibility: hidden; display: inline-block; }
+.slot { visibility: hidden; display: inline-block; line-height: 1; font-weight: 700; }
 .fade { opacity: 0; transition: opacity .5s; }
 .lay.act .fade { opacity: 1; transition: opacity .9s .7s; }
 .big { font-family: var(--head); font-weight: 700; font-size: 24vw; letter-spacing: .04em; line-height: 1; }
