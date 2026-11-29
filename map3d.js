@@ -557,7 +557,7 @@ const S = { running: false, idle: 0, step: -1, stepT: 0, T: 0, reveal: 0, boat: 
 const UMAX = PATH.length + 0.3, REST = 0.75, CITY_END = 3.2;
 const fit = () => 142 * Math.max(1, 1.55 / camera.aspect);
 const shots = [
-  () => ({ x: 0, z: -13, dist: fit(), pitch: 0.75, yaw: 0.45, shift: 0 }),
+  () => ({ x: 0, z: -10.2, dist: fit(), pitch: 0.75, yaw: 0.45, shift: 0 }),
   () => ({ x: LONDON.x + 1.4, z: LONDON.z + 0.3, dist: 15, pitch: 0.74, yaw: 0.52, shift: 0 }),
   () => ({ x: LONDON.x, z: LONDON.z - 0.5, dist: 12.5, pitch: 0.68, yaw: 0.36, shift: 0.15 }),
 ];
