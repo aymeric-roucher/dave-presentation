@@ -205,9 +205,15 @@ function manageViewer() {
   if (f.dataset.src !== want) { f.dataset.src = want; f.src = want; }
 }
 // a still of the same view covers the viewer until its first frame is ready, so the photo is there at once
-setInterval(() => { const w = $('#viewer').contentWindow; $('#viewer-still').classList.toggle('gone', !!(w && w.simReady)); }, 300);
+let viewerDead = !navigator.gpu;  // the path tracer needs WebGPU: without it the viewer dies silently, so say it on the slide
+setInterval(() => {
+  const w = $('#viewer').contentWindow, ready = !!(w && w.simReady);
+  $('#viewer-still').classList.toggle('gone', ready);
+  $('#viewer-status').textContent = ready ? '' : viewerDead ? 'The 3D view needs WebGPU: open this page in Chrome or Edge. Showing a still.' : $('#viewer').dataset.src === 'viewer/index.html' ? 'loading the 3D view...' : '';
+}, 300);
 // the first click or drag on the fake photo reveals the rest of the slide
-$('#viewer').addEventListener('load', (e) => e.target.contentWindow.addEventListener('pointerdown', () => $('#s-viz').classList.add('revealed')));
+$('#viewer').addEventListener('load', (e) => { const w = e.target.contentWindow; w.addEventListener('pointerdown', () => $('#s-viz').classList.add('revealed')); w.addEventListener('error', () => { viewerDead = true; }); w.addEventListener('unhandledrejection', () => { viewerDead = true; }); });
+$('#viewer-still').addEventListener('pointerdown', () => $('#s-viz').classList.add('revealed'));
 hooks['s-viz'] = { enter: () => $('#s-viz').classList.remove('revealed') };
 
 // ---------- race
