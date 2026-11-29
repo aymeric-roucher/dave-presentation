@@ -97,7 +97,8 @@ window.randomVariation = randomVariation;
 
 if (!headless) {
   sim.renderer.setAnimationLoop(() => {
-    if (window.simPaused) return;  // the deck pauses the renderer while its slide is not shown
+    if (window.simPaused && window.simDrawn > 5) return;  // the deck pauses the renderer while its slide is not shown (after a few frames, so shaders are compiled)
+    window.simDrawn = (window.simDrawn || 0) + 1;
     if (view.play) sim.setFrame(view.frame++);
     // Fast renderer: the first image of a lighting waits for its bake (about 5 s on an H100, 20 to 60 s on a laptop).
     status.textContent = sim.fastBusy ? `baking the lighting: ${sim.fast.bake.stage}` : `${sim.backend} | ${sim.meta.task}`;

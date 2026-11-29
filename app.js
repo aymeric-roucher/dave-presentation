@@ -211,7 +211,7 @@ function manageViewer() {
 // a still of the same view covers the viewer until its first frame is ready, so the photo is there at once
 let viewerDead = !navigator.gpu;  // the path tracer needs WebGPU: without it the viewer dies silently, so say it on the slide
 setInterval(() => {
-  const w = $('#viewer').contentWindow, ready = !!(w && w.simReady);
+  const w = $('#viewer').contentWindow, ready = !!(w && w.simReady && w.simDrawn > 5 && !w.simPaused);  // the still stays until live frames are actually being drawn
   $('#viewer-still').classList.toggle('gone', ready);
   $('#viewer-status').textContent = ready ? '' : viewerDead ? 'The 3D view needs WebGPU: open this page in Chrome or Edge. Showing a still.' : $('#viewer').dataset.src === 'viewer/index.html' ? 'loading the 3D view...' : '';
 }, 300);
