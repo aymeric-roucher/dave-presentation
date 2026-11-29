@@ -80,6 +80,7 @@ const riverDefs = [
 for (const R of riverDefs) {
   R.curve = new THREE.CatmullRomCurve3(R.pts.map(([x, z]) => new THREE.Vector3(x, 0, z)));
   R.samples = R.curve.getSpacedPoints(Math.ceil(R.curve.getLength() * 5));
+  const sea = R.samples.findIndex((p, i) => i > 0 && !tileAt(p.x, p.z)); if (sea > 0) R.samples.length = sea + 1;  // one sample (0.2) past the last land tile: the mouth
   for (const p of R.samples) for (const [dx, dz] of [[0, 0], [0.22, 0], [-0.22, 0], [0, 0.22], [0, -0.22]]) { const t = tileAt(p.x + dx, p.z + dz); if (t) { t.river = true; if (t.type !== 'farm') t.type = 'grass'; } }
 }
 
@@ -99,6 +100,23 @@ const TERRITORY = [LONDON, ...nb(LONDON.c, LONDON.r).map(([c, r]) => T_(c, r) ??
 TERRITORY.forEach((t, i) => { if (!t.sea && i && !t.river) t.type = i % 3 === 1 ? 'farm' : 'grass'; if (!t.sea) t.calm = true; });
 LONDON.type = 'grass';
 PATH.forEach((t) => { if (t.type !== 'farm') t.type = 'grass'; t.calm = true; });
+
+// sight: only what the units see on their way is ever built; the rest of the island stays a drawn chart
+const START = ll(4.3, 52.3), SIGHT = 6 * W, SEA_SIGHT = 5, LAND_SIGHT = 8.5, BOAT_TIME = 11, WALK_SPEED = 1.75;
+const SEA_A = new THREE.CatmullRomCurve3([[START[0], START[1]], ll(2.9, 51.85), [ANCHORS[0][0] + 2.2, ANCHORS[0][1] + 0.2], ANCHORS[0]].map(([x, z]) => new THREE.Vector3(x, 0, z)));
+const SEA_B = new THREE.CatmullRomCurve3([[START[0] + 2.5, START[1] + 1.2], ll(3.2, 51.7), [ANCHORS[1][0] + 2.4, ANCHORS[1][1] + 0.9], ANCHORS[1]].map(([x, z]) => new THREE.Vector3(x, 0, z)));
+const boatEase = (t) => 1 - (1 - clamp01(t)) ** 2.2;
+const TRACK = [];  // where the settlers are at each moment of the reveal clock, with their sight radius
+for (let i = 0; i <= 40; i++) { const p = SEA_A.getPointAt(boatEase(i / 40 * 1.12)); TRACK.push({ x: p.x, z: p.z, r: lerp(SEA_SIGHT, LAND_SIGHT, i / 40), t: i / 40 * BOAT_TIME }); }
+for (let u = 0; u <= PATH.length; u += 0.25) {
+  const k = Math.min(Math.floor(u), PATH.length - 1), f = u - k, a = k === 0 ? { x: ANCHORS[0][0], z: ANCHORS[0][1] } : PATH[k - 1], b = PATH[k];
+  TRACK.push({ x: lerp(a.x, b.x, f), z: lerp(a.z, b.z, f), r: lerp(LAND_SIGHT, SIGHT, clamp01(u)), t: BOAT_TIME + 1 + u / WALK_SPEED });
+}
+const REVEAL_END = BOAT_TIME + 1 + (PATH.length + 0.3) / WALK_SPEED + 1;
+const seen = (x, z) => { let m = 9, d = 99; for (const q of TRACK) { const k = Math.hypot(x - q.x, z - q.z) / q.r; m = Math.min(m, k); d = Math.min(d, q.t + Math.max(0, k - 1) * 8); } return { m, d }; };  // m <= 1: in sight at some point, d: when
+const ALL_LAND = [...tiles.values()].map((t) => [t.x, t.z]);
+for (const [k, t] of tiles) { const v = seen(t.x, t.z); t.d = v.d; if (v.m > 1 && TERRITORY.indexOf(t) < 0) tiles.delete(k); }
+for (const R of riverDefs) R.samples = R.samples.filter((p) => seen(p.x, p.z).m <= 1);
 
 const SAND = col('#e6d49c'), EARTH = col('#9b6f45'), ROCK = col('#7f786f');
 for (const t of tiles.values()) {
@@ -155,16 +173,13 @@ const mesh = (g, m = MAT, shadow = true) => { const o = new THREE.Mesh(g, m); o.
 const canvas = (w, h = w) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return [c, c.getContext('2d')]; };
 const tex = (c, repeat) => { const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; if (repeat) t.wrapS = t.wrapT = THREE.RepeatWrapping; return t; };
 
-// instanced meshes that pop up when the reveal wave reaches them
-const START = ll(4.3, 52.3), WAVE_SPEED = 11;
-const delayAt = (x, z) => Math.hypot(x - START[0], z - START[1]) / WAVE_SPEED;
+// instanced meshes that pop up when they come into sight
 const reveals = [];
 const inst = (g, mat, items, shadow = true) => {
   const m = new THREE.InstancedMesh(g, mat, items.length);
   items.forEach((it, i) => { const s = arr3(it.s ?? 1); reveals.push({ m, i, x: it.x, y: it.y, z: it.z, q: new THREE.Quaternion().setFromEuler(EU.set(0, it.ry ?? 0, 0)), sx: s[0], sy: s[1], sz: s[2], d: it.d, k: -1 }); m.setColorAt(i, it.color ?? col('#fff')); });
   m.castShadow = shadow; m.receiveShadow = true; m.frustumCulled = false; scene.add(m); return m;
 };
-let REVEAL_END = 0;
 function applyReveal(t) {
   for (const e of reveals) {
     const k = clamp01((t - e.d + 0.3) / 0.55); if (k === e.k) continue; e.k = k;
@@ -200,7 +215,7 @@ const scatter = (t, n, rad, minD = 0.24) => { const o = []; for (let i = 0; i < 
 const treeTint = () => rng() < 0.07 ? col(pick(['#ffc46b', '#f29c4b', '#e8d868'])) : col('#fff').multiplyScalar(rr(0.82, 1.08));
 const tree = (t, x, z, y, d, kind) => L[kind].push({ x: t.x + x, y, z: t.z + z, ry: rng() * 6.28, s: rr(0.8, 1.25), color: treeTint(), d: d + rr(0.12, 0.3) });
 for (const t of tiles.values()) {
-  const d = t.d = delayAt(t.x, t.z); REVEAL_END = Math.max(REVEAL_END, d + 1);
+  const d = t.d;
   (t.type === 'farm' ? L.farm : L.top).push({ x: t.x, y: t.h, z: t.z, ry: t.type === 'farm' ? Math.floor(rng() * 6) * Math.PI / 3 : 0, color: t.color, d });
   L.side.push({ x: t.x, y: t.h, z: t.z, color: t.coast ? SAND : t.type === 'mountain' || t.type === 'moor' ? ROCK : EARTH, d });
   const conif = t.north || t.type === 'hill' || t.type === 'moor';
@@ -263,28 +278,30 @@ inst(millGeo, MAT, mills.map((m) => m.item));
 // rivers: a bright ribbon over a sandy bank
 const riverMat = new THREE.MeshStandardMaterial({ color: '#45a9e0', roughness: 0.25, emissive: '#0d4a80', emissiveIntensity: 0.12 });
 const bankMat = new THREE.MeshStandardMaterial({ color: '#d2c183', roughness: 1 });
-const riverMeshes = riverDefs.flatMap((R) => [[0.1, bankMat, 0], [0, riverMat, 0.008]].map(([extra, mat, dy]) => {
+riverDefs.filter((R) => R.samples.length > 3).forEach((R) => [[0.1, bankMat, 0], [0, riverMat, 0.008]].map(([extra, mat, dy]) => {
   const p = [], n = R.samples.length;
   for (let i = 0; i < n; i++) {
-    const a = R.samples[Math.max(0, i - 1)], b = R.samples[Math.min(n - 1, i + 1)], s = R.samples[i], w = (lerp(R.w[0], R.w[1], i / n) + extra) / 2 * smooth(0, 6, i);
-    const dx = b.x - a.x, dz = b.z - a.z, l = Math.hypot(dx, dz), y = (tileAt(s.x, s.z) ? 0.145 : 0.012) + dy;
+    const a = R.samples[Math.max(0, i - 1)], b = R.samples[Math.min(n - 1, i + 1)], s = R.samples[i], w = (lerp(R.w[0], R.w[1], i / n) + extra) / 2 * smooth(0, 6, i) * smooth(0, 3, n - 1 - i);
+    const dx = b.x - a.x, dz = b.z - a.z, l = Math.hypot(dx, dz), y = (tileAt(s.x, s.z) ? 0.145 : 0.02) + dy;
     p.push([s.x - dz / l * w, y, s.z + dx / l * w, s.x + dz / l * w, y, s.z - dx / l * w]);
   }
   const v = []; for (let i = 0; i < n - 1; i++) { const a = p[i], b = p[i + 1]; v.push(a[0], a[1], a[2], b[0], b[1], b[2], a[3], a[4], a[5], a[3], a[4], a[5], b[0], b[1], b[2], b[3], b[4], b[5]); }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(v, 3)); g.computeVertexNormals();
-  const m = new THREE.Mesh(g, mat); m.receiveShadow = true; m.userData.d = delayAt(R.pts[0][0], R.pts[0][1]) + 0.5; scene.add(m); return m;
+  const m = new THREE.Mesh(g, mat); m.receiveShadow = true; scene.add(m);
 }));
 
-// ---------- field texture (red: land proximity, green: explored) shared by water and parchment
-const SEA_A = new THREE.CatmullRomCurve3([[START[0], START[1]], ll(2.9, 51.85), [ANCHORS[0][0] + 2.2, ANCHORS[0][1] + 0.2], ANCHORS[0]].map(([x, z]) => new THREE.Vector3(x, 0, z)));
-const SEA_B = new THREE.CatmullRomCurve3([[START[0] + 2.5, START[1] + 1.2], ll(3.2, 51.7), [ANCHORS[1][0] + 2.4, ANCHORS[1][1] + 0.9], ANCHORS[1]].map(([x, z]) => new THREE.Vector3(x, 0, z)));
+// ---------- field texture (land proximity, for the water) and sight texture (red: in sight, green: when; for the fog)
 const fieldTex = (() => {
   const N = 2048, [c, x] = canvas(N), px = (v) => (v / WORLD + 0.5) * N, u = N / WORLD;
   x.fillStyle = '#000'; x.fillRect(0, 0, N, N); x.globalCompositeOperation = 'lighter';
   const dab = (wx, wz, r, rgb, a) => { const g = x.createRadialGradient(px(wx), px(wz), 0, px(wx), px(wz), r * u); g.addColorStop(0, `rgba(${rgb},${a})`); g.addColorStop(1, `rgba(${rgb},0)`); x.fillStyle = g; x.fillRect(px(wx) - r * u, px(wz) - r * u, 2 * r * u, 2 * r * u); };
-  for (const t of tiles.values()) { dab(t.x, t.z, 2.3, '255,0,0', 0.5); dab(t.x, t.z, 7.5, '0,255,0', 0.3); }
-  for (const C of [SEA_A, SEA_B]) for (const p of C.getSpacedPoints(30)) dab(p.x, p.z, 6, '0,255,0', 0.4);
+  for (const [tx, tz] of ALL_LAND) dab(tx, tz, 2.3, '255,0,0', 0.5);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.NoColorSpace; return t;
+})();
+const seenTex = (() => {
+  const N = 320, a = new Uint8Array(N * N * 4);
+  for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const v = seen(((i + 0.5) / N - 0.5) * WORLD, (0.5 - (j + 0.5) / N) * WORLD); a.set([clamp01(v.m / 2) * 255, clamp01(v.d / REVEAL_END) * 255, 0, 255], (j * N + i) * 4); }
+  const t = new THREE.DataTexture(a, N, N, THREE.RGBAFormat); t.magFilter = t.minFilter = THREE.LinearFilter; t.needsUpdate = true; return t;
 })();
 const detailTex = (() => {
   const N = 256, [c, x] = canvas(N), im = x.createImageData(N, N);
@@ -386,7 +403,7 @@ float hexEdge(vec2 p){ vec2 s = vec2(1.7320508, 3.0); vec2 a = mod(p, s) - s * .
 float hash(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
 float noise(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), f.x), f.y); }`;
 const VERT = 'varying vec3 vW; varying vec2 vUv; void main(){ vUv = uv; vec4 w = modelMatrix * vec4(position, 1.); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }';
-const U = { uT: { value: 0 }, uField: { value: fieldTex }, uDetail: { value: detailTex }, uMap: { value: parchTex }, uR: { value: 0 }, uOrigin: { value: new THREE.Vector2(...START) }, uOff: { value: new THREE.Vector2(OX, OZ) }, uFogC: { value: HAZE }, uFog: { value: new THREE.Vector2(100, 300) }, uB1: { value: new THREE.Vector3() }, uB2: { value: new THREE.Vector3() }, uSel: { value: new THREE.Vector4() } };
+const U = { uT: { value: 0 }, uField: { value: fieldTex }, uDetail: { value: detailTex }, uMap: { value: parchTex }, uReveal: { value: 0 }, uSeen: { value: seenTex }, uOff: { value: new THREE.Vector2(OX, OZ) }, uFogC: { value: HAZE }, uFog: { value: new THREE.Vector2(100, 300) }, uB1: { value: new THREE.Vector3() }, uB2: { value: new THREE.Vector3() }, uSel: { value: new THREE.Vector4() } };
 const plane = new THREE.PlaneGeometry(WORLD, WORLD).rotateX(-Math.PI / 2);
 const water = new THREE.Mesh(plane, new THREE.ShaderMaterial({ uniforms: U, vertexShader: VERT, fragmentShader: `
   uniform sampler2D uField; uniform float uT; uniform vec2 uOff, uFog; uniform vec3 uFogC, uB1, uB2; varying vec3 vW; varying vec2 vUv; ${HEX_GLSL}
@@ -412,20 +429,20 @@ const water = new THREE.Mesh(plane, new THREE.ShaderMaterial({ uniforms: U, vert
     #include <colorspace_fragment>
   }` }));
 scene.add(water);
-const parchment = new THREE.Mesh(plane, new THREE.ShaderMaterial({ uniforms: U, vertexShader: VERT, transparent: true, depthWrite: false, fragmentShader: `
-  uniform sampler2D uField, uDetail, uMap; uniform float uR; uniform vec2 uOrigin, uOff, uFog; uniform vec3 uFogC; varying vec3 vW; varying vec2 vUv; ${HEX_GLSL}
+const parchment = new THREE.Mesh(plane, new THREE.ShaderMaterial({ uniforms: U, vertexShader: VERT, transparent: true, depthWrite: false, depthTest: false, fragmentShader: `
+  uniform sampler2D uSeen, uDetail, uMap; uniform float uReveal; uniform vec2 uOff, uFog; uniform vec3 uFogC; varying vec3 vW; varying vec2 vUv; ${HEX_GLSL}
   void main(){
     float det = texture2D(uDetail, vW.xz * .045).r, fine = texture2D(uDetail, vW.xz * .31).r;
-    float expl = texture2D(uField, vUv).g + (det - .5) * .35;
-    float a = max(1. - smoothstep(.42, .6, expl), smoothstep(uR - 5., uR, distance(vW.xz, uOrigin) + (det - .5) * 5.));
+    vec2 sn = texture2D(uSeen, vUv).rg; float when = sn.g * REVEAL_END_ + (det - .5) * .5;
+    float a = max(smoothstep(.64, .97, sn.r * 2. + (det - .5) * .16), 1. - smoothstep(when - .1, when + .6, uReveal));
     vec3 c = texture2D(uMap, vUv).rgb * (.8 + .22 * det + .2 * fine);
     c = mix(c, c * vec3(.42, .3, .2), hexLine(vW.xz));
     float edge = smoothstep(0., .55, a) * (1. - smoothstep(.55, 1., a));
-    c = mix(c, vec3(.2, .11, .05), edge * .75);
+    c = mix(c, vec3(.3, .19, .1), edge * .45);
     c = mix(c, uFogC * .8, smoothstep(uFog.x, uFog.y * 1.3, distance(cameraPosition, vW)) * .6);
     gl_FragColor = vec4(c, smoothstep(0., .5, a));
     #include <colorspace_fragment>
-  }`.replace('void main', 'uniform float uT; float hexLine(vec2 p){ return smoothstep(.83, .866, hexEdge(p + uOff)) * .16; }\n  void main') }));
+  }`.replace('REVEAL_END_', REVEAL_END.toFixed(3)).replace('void main', 'uniform float uT; float hexLine(vec2 p){ return smoothstep(.83, .866, hexEdge(p + uOff)) * .16; }\n  void main') }));
 parchment.position.y = 0.03; parchment.renderOrder = 1; scene.add(parchment);
 
 // ---------- canvas sprites: unit flags and the city banner
@@ -484,7 +501,7 @@ const boatGeo = (sail, stripe) => merge([part(HULL, '#74482a', [0, 0.07, 0], [0.
   part(BOX, sail, [0, 0.82, 0.41], [0.76, 0.62, 0.03], [0.07, 0, 0]), part(BOX, stripe, [0, 0.82, 0.43], [0.76, 0.16, 0.02], [0.07, 0, 0]), part(BOX, GOLD, [0.1, 1.4, 0.38], [0.2, 0.08, 0.012]), part(BOX, '#5a3a22', [0, 0.26, -0.98], [0.05, 0.16, 0.05])]);
 const makeBoat = (geo, s) => { const g = new THREE.Group(), m = mesh(geo); m.scale.setScalar(s); g.add(m); scene.add(g); return { g, s, heading: 0, deck: new THREE.Vector3() }; };
 const boatA = makeBoat(boatGeo('#f6ecd4', TEAM), 1.3), boatB = makeBoat(boatGeo('#f6ecd4', '#22c3bd'), 1.3);
-const fishers = [[ll(-4.6, 53.9), 3.2, 0.11], [ll(1.6, 53.9), 4.5, -0.08], [ll(-2.5, 49.9), 3.5, 0.09], [ll(-1.2, 56.3), 3, 0.1]].map(([c, R, sp], i) => ({ b: makeBoat(boatGeo('#c9553a', '#e9dcc0'), 0.7), c, R, sp, ph: i * 2 }));
+const fishers = [[ll(1.15, 51.62), 1.2, 0.11], [ll(0.75, 50.72), 1.4, -0.08], [ll(1.75, 50.95), 1.1, 0.09]].filter(([c]) => seen(c[0], c[1]).m < 0.75 && !tileAt(c[0], c[1])).map(([c, R, sp], i) => ({ b: makeBoat(boatGeo('#c9553a', '#e9dcc0'), 0.7), c, R, sp, ph: i * 2 }));
 
 // ---------- selection ring, movement path, territory, founding burst, city
 const flat = (g) => g.rotateX(-Math.PI / 2);
@@ -534,30 +551,24 @@ const NP = 90, sparks = (() => {
   return { m, seeds };
 })();
 
-// ---------- ambient life: sheep, birds, clouds
+// ---------- ambient life: sheep, birds
 const sheepGeo = merge([part(ICO1, '#f7f3e8', [0, 0.075, 0], [0.065, 0.055, 0.09]), part(BOX, '#2a2622', [0, 0.095, 0.095], [0.04, 0.045, 0.05]), ...[[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([a, b]) => part(BOX, '#2a2622', [a * 0.035, 0.02, b * 0.05], [0.016, 0.05, 0.016]))]);
 const pasture = [...tiles.values()].filter((t) => (t.type === 'grass' || t.type === 'hill') && !t.river && PATH.indexOf(t) < 0 && t !== LONDON);
 const flock = pasture.filter((t) => hexDist(t, LONDON) < 5 ? hash2(t.r, t.c) > 0.45 : hash2(t.r, t.c) > 0.9).flatMap((t) => [...Array(t.type === 'hill' ? 2 : 3)].map(() => ({ t, ox: rr(-0.45, 0.45), oz: rr(-0.45, 0.45), ph: rng() * 20, sp: rr(0.25, 0.5), y: t.h + (t.type === 'hill' ? 0.12 : 0) })));
 const sheep = new THREE.InstancedMesh(sheepGeo, MAT, flock.length); sheep.castShadow = true; sheep.frustumCulled = false; scene.add(sheep);
 const wingGeo = new THREE.BufferGeometry(); wingGeo.setAttribute('position', new THREE.Float32BufferAttribute([0, 0, -0.06, 0, 0, 0.08, 0.3, 0, -0.02], 3));
 const birdMat = new THREE.MeshBasicMaterial({ color: '#fbfbf4', side: THREE.DoubleSide });
-const flights = [[LONDON.x + 2, LONDON.z + 1, 5.5, 2.6, 0.2], [ll(-3.8, 54.2)[0], ll(-3.8, 54.2)[1], 9, 5, -0.13], [ll(-0.5, 56.5)[0], ll(-0.5, 56.5)[1], 10, 5, 0.11], [ll(-3, 50.3)[0], ll(-3, 50.3)[1], 8, 4, -0.15]].map(([cx, cz, R, h, sp], f) => ({ cx, cz, R, h, sp, birds: [0, 1, 2, 3, 4].map((i) => {
-  const g = new THREE.Group(), l = new THREE.Mesh(wingGeo, birdMat), r = new THREE.Mesh(wingGeo, birdMat); r.scale.x = -1; l.castShadow = r.castShadow = true; g.add(l, r); g.scale.setScalar(f ? 1.7 : 0.45); scene.add(g);
+const flights = [[LONDON.x + 2, LONDON.z + 1, 5.5, 2.6, 0.2], [LANDING.x + 2, LANDING.z + 3, 3, 3, -0.13]].map(([cx, cz, R, h, sp], f) => ({ cx, cz, R, h, sp, birds: [0, 1, 2, 3, 4].map((i) => {
+  const g = new THREE.Group(), l = new THREE.Mesh(wingGeo, birdMat), r = new THREE.Mesh(wingGeo, birdMat); r.scale.x = -1; l.castShadow = r.castShadow = true; g.add(l, r); g.scale.setScalar(f ? 0.9 : 0.45); scene.add(g);
   return { g, l, r, side: (i % 2 ? 1 : -1) * Math.ceil(i / 2) * 0.45, back: Math.ceil(i / 2) * 0.5, ph: i * 1.7 };
 }) }));
-const cloudMat = new THREE.MeshStandardMaterial({ color: '#ffffff', flatShading: true, roughness: 1, transparent: true, opacity: 0.8, depthWrite: false });
-const clouds = [...Array(7)].map((_, i) => {
-  const parts = [...Array(5)].map((__, k) => part(ICO1, '#fff', [(k - 2) * 0.75 + rr(-0.2, 0.2), rr(0, 0.25), rr(-0.4, 0.4)], [rr(0.7, 1.15), rr(0.45, 0.7), rr(0.6, 0.9)]));
-  const m = new THREE.Mesh(merge(parts), cloudMat); m.castShadow = true; m.scale.setScalar(rr(1.1, 2)); m.renderOrder = 5;
-  m.position.set(-70 + i * 21 + rr(-4, 4), rr(7, 10), rr(-38, 38)); scene.add(m); return m;
-});
 
 // ---------- state, steps, camera
 const S = { running: false, idle: 0, step: -1, stepT: 0, T: 0, reveal: 0, boat: 0, walk: 0, city: 0, sel: 0, fps: 60 };
 const UMAX = PATH.length + 0.3, REST = 0.75, CITY_END = 3.2;
-const fit = () => 142 * Math.max(1, 1.55 / camera.aspect);
+const fit = () => 50 * Math.max(1, 1.55 / camera.aspect), MID = [(LONDON.x + LANDING.x) / 2, (LONDON.z + LANDING.z) / 2];
 const shots = [
-  () => ({ x: 0, z: -10.2, dist: fit(), pitch: 0.75, yaw: 0.45, shift: 0 }),
+  () => ({ x: MID[0] + 1.5, z: MID[1] - 2, dist: fit(), pitch: 0.8, yaw: 0.45, shift: 0 }),
   () => ({ x: LONDON.x + 1.4, z: LONDON.z + 0.3, dist: 15, pitch: 0.74, yaw: 0.52, shift: 0 }),
   () => ({ x: LONDON.x, z: LONDON.z - 0.5, dist: 12.5, pitch: 0.68, yaw: 0.36, shift: 0.15 }),
 ];
@@ -606,17 +617,18 @@ function frame(now) {
   const dt = Math.min(0.05, (now - last) / 1000); S.fps = lerp(S.fps, 1000 / Math.max(1, now - last), 0.05); last = now;
   S.stepT += dt;
   const i = S.step;
-  S.reveal = Math.min(REVEAL_END, S.reveal + dt * (i === 0 ? 1 : 3));
-  if (i === 0 && S.stepT > 0.4) S.boat = Math.min(1, S.boat + dt / 11);
-  if (i === 1) { S.boat = Math.min(1, S.boat + dt / 1.6); if (S.boat >= 1) S.walk = Math.min(UMAX, S.walk + dt * 1.75); }
+  if (i === 0 && S.stepT > 0.4) S.boat = Math.min(1, S.boat + dt / BOAT_TIME);
+  if (i === 1) { S.boat = Math.min(1, S.boat + dt / 1.6); if (S.boat >= 1) S.walk = Math.min(UMAX, S.walk + dt * WALK_SPEED); }
   if (i === 2) S.city = Math.min(CITY_END, S.city + dt);
+  const sight = S.boat * BOAT_TIME + (S.boat >= 1 ? 1 : 0) + S.walk / WALK_SPEED + (S.walk >= UMAX ? 1 : 0);  // the reveal clock follows the units
+  S.reveal = Math.min(sight, S.reveal + dt * 4);
   S.sel = clamp01(S.sel + (i === 1 ? dt : -dt) * 3);
 
   // camera
   const shot = S.shot ?? shots[i](), time = i === 0 ? 1.1 : 0.85;
   let still = true;
   for (const k of ['x', 'z', 'dist', 'pitch', 'yaw', 'shift']) { damp(k, shot[k], time, dt); if (Math.abs(cam[k] - shot[k]) < 0.004 * (k === 'dist' ? 20 : 1)) { cam[k] = shot[k]; cam.v[k] = 0; } else still = false; }
-  const done = still && S.reveal >= REVEAL_END && S.boat >= 1 && (i === 0 || S.walk >= UMAX) && (i === 2 ? S.city >= CITY_END && S.sel <= 0 : i === 0 || S.sel >= 1);
+  const done = still && S.reveal >= sight && S.boat >= 1 && (i === 0 || S.walk >= UMAX) && (i === 2 ? S.city >= CITY_END && S.sel <= 0 : i === 0 || S.sel >= 1);
   S.idle = done ? S.idle + dt : 0;
   const cp = Math.cos(cam.pitch), viewW = 2 * cam.dist * Math.tan(camera.fov * Math.PI / 360) * camera.aspect;
   const tx = cam.x + Math.cos(cam.yaw) * cam.shift * viewW, tz = cam.z - Math.sin(cam.yaw) * cam.shift * viewW;
@@ -625,18 +637,16 @@ function frame(now) {
   sun.target.position.set(tx, 0, tz); sun.position.copy(sun.target.position).addScaledVector(SUN_DIR, 120);
   sc.left = sc.bottom = -half; sc.right = sc.top = half; sc.updateProjectionMatrix();
   scene.fog.near = cam.dist * 1.15; scene.fog.far = cam.dist * 3.4 + 30; U.uFog.value.set(scene.fog.near, scene.fog.far);
-  cloudMat.opacity = 0.8 * smooth(22, 60, cam.dist);
 
   // world reveal
-  applyReveal(S.reveal); U.uR.value = 5 + S.reveal * WAVE_SPEED; U.uT.value = S.T;
-  for (const m of riverMeshes) m.visible = S.reveal > m.userData.d;
+  applyReveal(S.reveal); U.uReveal.value = S.reveal; U.uT.value = S.T;
   for (const m of mills) { m.b.rotation.z = S.T * 1.4; m.b.scale.setScalar(Math.max(0.0001, clamp01((S.reveal - m.d) * 2))); }
 
   // boats and units
-  const ease = (t) => 1 - (1 - clamp01(t)) ** 2.2, eA = ease(S.boat * 1.12), eB = ease(S.boat * 1.12 - 0.12);
+  const eA = boatEase(S.boat * 1.12), eB = boatEase(S.boat * 1.12 - 0.12);
   poseBoat(boatA, SEA_A, eA, dt, 0); poseBoat(boatB, SEA_B, eB, dt, 2);
   U.uB1.value.set(boatA.g.position.x, boatA.g.position.z, S.boat > 0 && eA < 1 ? 1 : 0.25); U.uB2.value.set(boatB.g.position.x, boatB.g.position.z, S.boat > 0 && eB < 1 ? 1 : 0.25);
-  for (const f of fishers) { const a = S.T * f.sp + f.ph, vis = clamp01((S.reveal - delayAt(f.c[0], f.c[1])) * 2); f.b.g.position.set(f.c[0] + Math.cos(a) * f.R, 0.02 + Math.sin(S.T * 1.5 + f.ph) * 0.02, f.c[1] + Math.sin(a) * f.R * 0.6); f.b.g.rotation.set(0, Math.atan2(-Math.sin(a) * f.R, Math.cos(a) * f.R * 0.6) , Math.sin(S.T + f.ph) * 0.06); f.b.g.scale.setScalar(Math.max(0.0001, vis)); }
+  for (const f of fishers) { const a = S.T * f.sp + f.ph, vis = 1; f.b.g.position.set(f.c[0] + Math.cos(a) * f.R, 0.02 + Math.sin(S.T * 1.5 + f.ph) * 0.02, f.c[1] + Math.sin(a) * f.R * 0.6); f.b.g.rotation.set(0, Math.atan2(-Math.sin(a) * f.R, Math.cos(a) * f.R * 0.6) , Math.sin(S.T + f.ph) * 0.06); f.b.g.scale.setScalar(Math.max(0.0001, vis)); }
   const n = PATH.length, hide = smooth(0.05, 0.4, S.city);
   const H = poseUnit(humans, Math.min(S.walk, n), PATH, boatA, dt, hide);
   poseUnit(droids, clamp(S.walk - 1.3, 0, n - 1), PATH.slice(0, n - 1), boatB, dt, 0);
@@ -677,5 +687,5 @@ function frame(now) {
 new ResizeObserver(() => { const w = host.clientWidth, h = host.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); run(); }).observe(host);
 function run() { last = performance.now(); S.idle = 0; S.running = slide.classList.contains('on'); renderer.setAnimationLoop(S.running ? frame : null); }
 new MutationObserver(run).observe(slide, { attributes: true, attributeFilter: ['class'] });
-window.Map3D = { setStep, state: S };
+window.Map3D = { setStep, state: S, tiles: [ALL_LAND.length, tiles.size] };
 setStep(+slide.dataset.step || 0);
