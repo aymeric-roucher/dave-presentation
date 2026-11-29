@@ -186,7 +186,7 @@ hooks['s-eval'] = {
     svg('line', { x1: X(lo), y1: Y(lo), x2: X(hi), y2: Y(hi), class: 'diag' }, c);
     svg('text', { x: X(90), y: 376, 'font-size': 11, 'text-anchor': 'middle' }, c).textContent = 'our internal number';
     svg('text', { x: 12, y: Y(90), 'font-size': 11, 'text-anchor': 'middle', transform: `rotate(-90 12 ${Y(90)})` }, c).textContent = 'judged total';
-    const F = DATA.forecast, fg = svg('g', { id: 'eval-forecast', style: 'opacity:0;transition:opacity .6s 1.2s' }, c);
+    const F = DATA.forecast, fg = svg('g', { id: 'eval-forecast', style: 'opacity:0;transition:opacity .6s' }, c);
     svg('circle', { cx: X(F.pred), cy: Y(F.judged), r: 9, fill: '#d11f1f', style: 'transition:none' }, fg);
     svg('text', { x: X(F.pred) - 14, y: Y(F.judged) + 4, 'font-size': 11, 'text-anchor': 'end', style: 'fill:#d11f1f' }, fg).textContent = `${F.build}: forecast ${F.pred}, judged ${F.judged}, error 0.00`;
     Object.entries(DATA.eval).forEach(([b, [before, after, judged, fit]], i) => {
@@ -196,7 +196,7 @@ hooks['s-eval'] = {
     });
   },
   step(i) {
-    $('#eval-forecast').style.opacity = i;
+    $('#eval-forecast').style.opacity = i === 2 ? 1 : 0;
     $$('#eval-chart > circle').forEach((p, k) => { p.style.transitionDelay = `${k * 0.08}s`; p.style.transform = i ? `translateX(${p.dataset.dx}px)` : 'none'; p.style.fill = i ? (p.dataset.fit === 'true' ? 'var(--accent2)' : 'var(--gold)') : 'var(--accent)'; });
     const v = Object.values(DATA.eval), gap = (k) => (v.reduce((a, e) => a + Math.abs(e[k] - e[2]), 0) / v.length).toFixed(2);
     $('#eval-gap').textContent = i ? `calibrated: mean gap ${gap(1)} points` : `plain mean over 32 seeds: mean gap ${gap(0)} points`;

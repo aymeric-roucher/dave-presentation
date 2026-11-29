@@ -286,3 +286,4 @@ svg text { fill: var(--dim); font-family: var(--body); }
 #nav button, [data-theme="anthropic"] #nav button { border-radius: 16px; }
 #tree .node, [data-theme="anthropic"] #tree .node { border-radius: 14px; }
 .civ-btn, .link-btn, .posters span, .chips span, [data-theme="anthropic"] .stage b { border-radius: 10px; }
+[data-theme="anthropic"] .card.key, [data-theme="anthropic"] .card.key b { color: #d11f1f; } [data-theme="anthropic"] .card.key::before { background: #d11f1f; }

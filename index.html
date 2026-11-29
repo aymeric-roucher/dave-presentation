@@ -182,19 +182,19 @@
   </section>
 
   <!-- 6 EVAL -->
-  <section class="slide brick" id="s-eval" data-steps="2" data-trans="slide" data-node="eval">
+  <section class="slide brick" id="s-eval" data-steps="3" data-trans="fade" data-node="eval">
     <h2>Solid evaluation</h2>
     <div class="cols">
       <div class="col">
-        <div class="card pop"><b>Problem:</b> one submission per hour, and hidden tasks are 75% of the score. The leaderboard cannot be the test loop.</div>
-        <div class="card pop"><b>Diversify the MuJoCo scenes.</b> 58 generated tasks on top of the 2 public ones: every part in every seat, sizes, counts, orders, reworded instructions, camera jitter, safety stop on and off.</div>
-        <div class="card pop"><b>Score like the judges.</b> Same engine, same scorer, stratified seeds, up to 32 repetitions on Modal, with 95% intervals.</div>
-        <div class="card pop"><b>Map the internal number to the real one.</b> A look-alike set of hidden-style tasks, then a straight line fitted on our own judged submissions:<br><code>judged = -8.67 + 1.179 x (task mean - 1 standard deviation)</code></div>
+        <div class="card"><b>Problem:</b> one submission per hour, and hidden tasks are 75% of the score. The leaderboard cannot be the test loop.</div>
+        <div class="card"><b>Diversify the MuJoCo scenes.</b> 58 generated tasks on top of the 2 public ones: every part in every seat, sizes, counts, orders, reworded instructions, camera jitter.</div>
+        <div class="card"><b>Score like the judges.</b> Same engine, same scorer, stratified seeds, up to 32 repetitions on Modal.</div>
+        <div class="card st1"><b>Map the internal number to the real one.</b> A look-alike set of hidden-style tasks, then a straight line fitted on our own judged submissions.</div>
+        <div class="card st2 key"><b>Last submission: Vato forecast 97.57. Judged: 97.57. Error 0.00.</b> With proper evaluation on our side, we forecast our own scores precisely enough to not waste submissions.</div>
       </div>
       <div class="col">
         <div class="chart-title">Our number against the judged total <span class="lg" id="eval-gap"></span></div>
         <svg id="eval-chart" viewBox="0 0 420 380"></svg>
-        <div class="hint st1" style="color:#d11f1f;font-style:normal;font-size:1.05rem">With proper evaluation on our side, we managed to forecast our own scores precisely enough to not waste submissions.</div>
       </div>
     </div>
   </section>
