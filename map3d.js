@@ -33,7 +33,7 @@ const hexDist = (a, b) => { const qa = a.c - (a.r - (a.r & 1)) / 2, qb = b.c - (
 
 const GB = [[-5.7, 50.07], [-5.2, 49.96], [-4.1, 50.35], [-3.65, 50.22], [-3.4, 50.6], [-2.45, 50.52], [-1.9, 50.6], [-1.3, 50.75], [-0.8, 50.73], [0.25, 50.74], [0.97, 50.91], [1.37, 51.13], [1.44, 51.38], [1.0, 51.37], [0.6, 51.42], [0.75, 51.55], [1.2, 51.78], [1.35, 51.95], [1.58, 52.08], [1.76, 52.48], [1.74, 52.6], [1.3, 52.93], [0.5, 52.95], [0.35, 52.8], [0.1, 52.9], [0.35, 53.15], [0.12, 53.58], [-0.3, 53.72], [-0.08, 54.12], [-0.4, 54.28], [-0.6, 54.49], [-1.15, 54.65], [-1.36, 54.9], [-1.42, 55.02], [-2.0, 55.77], [-2.13, 55.92], [-2.5, 56.0], [-3.2, 55.98], [-3.4, 56.03], [-2.6, 56.28], [-3.0, 56.45], [-2.55, 56.55], [-2.07, 57.15], [-1.78, 57.5], [-2.0, 57.7], [-3.3, 57.72], [-4.2, 57.5], [-3.78, 57.87], [-4.0, 57.88], [-3.65, 58.12], [-3.08, 58.44], [-3.02, 58.64], [-3.37, 58.67], [-4.0, 58.6], [-5.0, 58.62], [-5.1, 58.4], [-5.4, 58.25], [-5.3, 57.95], [-5.8, 57.75], [-5.85, 57.4], [-5.72, 57.28], [-5.83, 57.0], [-6.22, 56.73], [-5.5, 56.4], [-5.6, 56.1], [-5.78, 55.3], [-5.55, 55.4], [-5.4, 55.85], [-4.9, 55.95], [-4.75, 55.95], [-4.82, 55.64], [-4.65, 55.46], [-4.86, 55.24], [-5.15, 54.86], [-4.86, 54.63], [-4.4, 54.68], [-4.05, 54.78], [-3.55, 54.97], [-3.07, 54.98], [-3.4, 54.87], [-3.63, 54.5], [-3.2, 54.1], [-2.85, 54.1], [-3.03, 53.93], [-3.05, 53.8], [-3.0, 53.65], [-3.05, 53.42], [-3.1, 53.3], [-3.5, 53.32], [-3.85, 53.34], [-4.3, 53.42], [-4.65, 53.3], [-4.4, 53.13], [-4.75, 52.8], [-4.4, 52.88], [-4.12, 52.85], [-4.05, 52.7], [-4.08, 52.41], [-4.68, 52.12], [-5.3, 51.88], [-5.15, 51.68], [-4.7, 51.65], [-4.2, 51.56], [-3.95, 51.6], [-3.7, 51.47], [-3.17, 51.45], [-2.95, 51.55], [-2.65, 51.6], [-2.7, 51.5], [-3.0, 51.33], [-3.05, 51.2], [-3.47, 51.22], [-4.12, 51.21], [-4.52, 51.02], [-4.55, 50.83], [-4.95, 50.55], [-5.48, 50.22]];
 const IRELAND = [[-6.0, 52.2], [-6.2, 53.3], [-6.0, 54.0], [-5.5, 54.4], [-5.7, 54.8], [-6.2, 55.2], [-7.3, 55.3], [-8.2, 55.2], [-8.6, 54.6], [-8.5, 54.3], [-10.0, 54.2], [-10.1, 53.5], [-9.0, 53.2], [-9.5, 52.7], [-10.4, 52.1], [-10.2, 51.6], [-9.5, 51.5], [-8.3, 51.75], [-7.0, 52.1]];
-const CONTINENT = [[-4.8, 48.4], [-4.6, 48.65], [-3.0, 48.85], [-2.0, 48.65], [-1.5, 48.65], [-1.6, 49.65], [-1.25, 49.7], [-1.1, 49.35], [0.1, 49.4], [0.2, 49.7], [1.5, 50.1], [1.6, 50.85], [2.5, 51.05], [3.3, 51.35], [4.2, 51.6], [4.6, 52.4], [5.0, 53.2], [7.0, 53.5], [9.5, 53.6], [9.5, 44], [-4.8, 44]];
+const CONTINENT = [[-4.8, 48.4], [-4.6, 48.65], [-3.0, 48.85], [-2.0, 48.65], [-1.5, 48.65], [-1.6, 49.65], [-1.25, 49.7], [-1.1, 49.35], [0.1, 49.4], [0.2, 49.7], [1.5, 50.1], [1.6, 50.85], [2.5, 51.05], [3.3, 51.35], [4.2, 51.6], [4.6, 52.4], [5.0, 53.2], [7.0, 53.5], [8.6, 53.9], [8.3, 55.4], [8.1, 57.1], [10.5, 57.7], [24, 58], [24, 40], [-4.8, 40]];
 const ISLES = [[-6.25, 57.3, 0.35, 0.2], [-6.7, 58.15, 0.3, 0.3], [-5.95, 56.45, 0.3, 0.13], [-3.1, 59.0, 0.3, 0.13], [-4.5, 54.23, 0.2, 0.18], [-5.25, 55.58, 0.14, 0.13], [-1.3, 50.66, 0.22, 0.07]];
 const inPoly = (x, y, P) => { let c = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) if ((P[i][1] > y) !== (P[j][1] > y) && x < (P[j][0] - P[i][0]) * (y - P[i][1]) / (P[j][1] - P[i][1]) + P[i][0]) c = !c; return c; };
 const isLand = (lon, lat) => inPoly(lon, lat, GB) || ISLES.some(([a, b, ra, rb]) => ((lon - a) / ra) ** 2 + ((lat - b) / rb) ** 2 < 1);
@@ -60,7 +60,7 @@ for (const t of tiles.values()) {
   const [lon, lat] = unll(t.x, t.z), e = blob(HIGH, lon, lat) + (vnoise(t.x * 0.6, t.z * 0.6) - 0.5) * 0.2;
   t.coast = nb(t.c, t.r).some(([c, r]) => !T_(c, r));
   t.north = lat > 55.2;
-  if (e > 0.72 && !t.coast) { t.type = 'mountain'; t.snow = lat > 56.2 || e > 0.92; }
+  if (e > 0.62) { t.type = 'mountain'; t.snow = lat > 56.2 || e > 0.9; }
   else if (e > 0.5) t.type = lat > 54.3 ? 'moor' : 'hill';
   else if (e > 0.36) t.type = 'hill';
   else if (blob(FARM, lon, lat) > 0.4 && vnoise(t.x * 0.55 + 20, t.z * 0.55) > 0.38) t.type = 'farm';
@@ -114,7 +114,7 @@ const hAt = (x, z) => tileAt(x, z)?.h ?? 0;
 // ---------- renderer, scene, light
 const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
 renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.12;
 renderer.domElement.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;display:block';
 host.appendChild(renderer.domElement);
@@ -156,7 +156,7 @@ const canvas = (w, h = w) => { const c = document.createElement('canvas'); c.wid
 const tex = (c, repeat) => { const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; if (repeat) t.wrapS = t.wrapT = THREE.RepeatWrapping; return t; };
 
 // instanced meshes that pop up when the reveal wave reaches them
-const START = ll(4.3, 52.3), WAVE_SPEED = 17;
+const START = ll(4.3, 52.3), WAVE_SPEED = 11;
 const delayAt = (x, z) => Math.hypot(x - START[0], z - START[1]) / WAVE_SPEED;
 const reveals = [];
 const inst = (g, mat, items, shadow = true) => {
@@ -167,7 +167,7 @@ const inst = (g, mat, items, shadow = true) => {
 let REVEAL_END = 0;
 function applyReveal(t) {
   for (const e of reveals) {
-    const k = clamp01((t - e.d) / 0.55); if (k === e.k) continue; e.k = k;
+    const k = clamp01((t - e.d + 0.3) / 0.55); if (k === e.k) continue; e.k = k;
     const s = k === 0 ? 0 : easeOutBack(k);
     e.m.setMatrixAt(e.i, M4.compose(V.set(e.x, e.y - (1 - k) ** 2 * 1.3, e.z), e.q, SC.set(e.sx * s, e.sy * s, e.sz * s))); e.m.instanceMatrix.needsUpdate = true;
   }
@@ -261,7 +261,7 @@ const mills = [...farms.filter((t) => t.calm).slice(0, 1), ...farms.filter((t) =
 inst(millGeo, MAT, mills.map((m) => m.item));
 
 // rivers: a bright ribbon over a sandy bank
-const riverMat = new THREE.MeshStandardMaterial({ color: '#45a9e0', roughness: 0.25, emissive: '#0d4a80', emissiveIntensity: 0.35 });
+const riverMat = new THREE.MeshStandardMaterial({ color: '#45a9e0', roughness: 0.25, emissive: '#0d4a80', emissiveIntensity: 0.12 });
 const bankMat = new THREE.MeshStandardMaterial({ color: '#d2c183', roughness: 1 });
 const riverMeshes = riverDefs.flatMap((R) => [[0.1, bankMat, 0], [0, riverMat, 0.008]].map(([extra, mat, dy]) => {
   const p = [], n = R.samples.length;
@@ -373,11 +373,11 @@ const parchTex = (() => {
   };
   ship(-9.2, 53.0 - 4.4, 1.1); ship(5.2, 54.2, 0.9); ship(-1.5, 60.6, 0.8);
   // lettering
-  text('NORTH SEA', 3.9, 54.9, 92, 0.12, 0.5, 0.62); text('OCEANVS ATLANTICVS', -11.3, 54.9, 84, -1.35, 0.4, 0.55);
-  text('HIBERNIA', -8.0, 53.4, 78, -0.15, 0.4); text('GALLIA', 1.9, 49.0, 96, -0.1, 0.6); text('BELGICA', 4.6, 50.7, 50, -0.2, 0.3, 0.6);
-  text('The English Channel', -1.2, 49.85, 56, -0.12, 0.08, 0.6); text('TERRA INCOGNITA', -8.6, 59.6, 70, 0, 0.5, 0.55);
-  text('here be bugs', -10.5, 56.6, 52, -0.05, 0.1, 0.7); text('here be dragons', 3.3, 58.5, 44, 0.05, 0.1, 0.65);
-  text('ALBION', -1.9, 53.4, 120, -1.2, 0.9, 0.4, '');
+  text('NORTH SEA', 3.9, 54.9, 57, 0.12, 0.5, 0.62); text('OCEANVS ATLANTICVS', -11.3, 54.9, 52, -1.35, 0.4, 0.55);
+  text('HIBERNIA', -8.0, 53.4, 48, -0.15, 0.4); text('GALLIA', 1.9, 49.0, 60, -0.1, 0.6); text('BELGICA', 4.6, 50.7, 31, -0.2, 0.3, 0.6);
+  text('The English Channel', -1.2, 49.85, 35, -0.12, 0.08, 0.6); text('TERRA INCOGNITA', -8.6, 59.6, 43, 0, 0.5, 0.55);
+  text('here be bugs', -10.5, 56.6, 32, -0.05, 0.1, 0.7); text('here be dragons', 3.3, 58.5, 27, 0.05, 0.1, 0.65);
+  text('ALBION', -1.9, 53.4, 74, -1.2, 0.9, 0.4, '');
   return tex(c);
 })();
 
@@ -396,15 +396,15 @@ const water = new THREE.Mesh(plane, new THREE.ShaderMaterial({ uniforms: U, vert
     float n = noise(p * .22 + uT * .05) * .6 + noise(p * .7 - uT * .07) * .4;
     vec3 c = mix(vec3(.022, .15, .36), vec3(.04, .27, .5), n);
     c = mix(c, vec3(.1, .52, .62), smoothstep(.0, .3, land) * .8);
-    c = mix(c, vec3(.3, .82, .8), smoothstep(.2, .5, land));
+    c = mix(c, vec3(.2, .66, .68), smoothstep(.22, .52, land));
     float w = sin(p.x * 1.3 + p.y * 2.3 + n * 9. + uT * 1.1);
     c += smoothstep(.9, 1., w) * smoothstep(.45, .7, noise(p * 1.3 + uT * .12)) * .07;
     float sp = noise(p * 4.5 + vec2(uT * .8, -uT * .6)) * noise(p * 6.7 - vec2(uT * .5, uT * .7));
-    c += smoothstep(.5, .72, sp) * .3 * vec3(1., .97, .85);
+    c += smoothstep(.5, .72, sp) * .16 * vec3(1., .97, .85);
     float fw = fract(land * 5. - uT * .11 + n * .5);
-    float foam = smoothstep(.8, .97, fw) * smoothstep(.1, .3, land) * .55;
-    foam = max(foam, smoothstep(.4, .47, land + (noise(p * 3. + uT * .3) - .5) * .09 + sin(uT * .9 + n * 6.) * .012));
-    c = mix(c, vec3(.93, .98, 1.), foam * .85);
+    float foam = smoothstep(.86, .97, fw) * smoothstep(.2, .4, land) * .3;
+    foam = max(foam, smoothstep(.5, .56, land + (noise(p * 3. + uT * .3) - .5) * .09 + sin(uT * .9 + n * 6.) * .012) * (1. - smoothstep(.66, .8, land)));
+    c = mix(c, vec3(.9, .96, .97), foam * .7);
     c += (wake(uB1, p) + wake(uB2, p)) * .5;
     c = mix(c, vec3(.75, .93, 1.), smoothstep(.835, .866, hexEdge(p + uOff)) * .11);
     c = mix(c, uFogC, smoothstep(uFog.x, uFog.y, distance(cameraPosition, vW)));
@@ -488,30 +488,30 @@ const fishers = [[ll(-4.6, 53.9), 3.2, 0.11], [ll(1.6, 53.9), 4.5, -0.08], [ll(-
 
 // ---------- selection ring, movement path, territory, founding burst, city
 const flat = (g) => g.rotateX(-Math.PI / 2);
-const addMat = (o = {}) => new THREE.MeshBasicMaterial({ transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false, side: THREE.DoubleSide, ...o });
-const ring = new THREE.Mesh(flat(new THREE.RingGeometry(0.6, 0.7, 48)), addMat({ color: '#bfeaff' })), ring2 = new THREE.Mesh(flat(new THREE.RingGeometry(0.66, 0.7, 48)), addMat({ color: '#7fd0ff' }));
+const addMat = (o = {}) => new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, ...o });
+const ring = new THREE.Mesh(flat(new THREE.RingGeometry(0.6, 0.7, 48)), addMat({ color: '#ffffff' })), ring2 = new THREE.Mesh(flat(new THREE.RingGeometry(0.66, 0.7, 48)), addMat({ color: '#7fd0ff' }));
 scene.add(ring, ring2);
-const pathMat = addMat({ color: '#d9f3ff' }), pathMarks = PATH.map((t, i) => {
+const pathMat = addMat({ color: '#ffffff' }), pathMarks = PATH.map((t, i) => {
   const last = i === PATH.length - 1, g = new THREE.Group();
-  g.add(new THREE.Mesh(flat(new THREE.RingGeometry(0.78, 0.86, 6, 1, Math.PI / 6)), pathMat), new THREE.Mesh(flat(last ? new THREE.RingGeometry(0.2, 0.3, 24) : new THREE.CircleGeometry(0.11, 16)), pathMat));
+  g.add(new THREE.Mesh(flat(new THREE.RingGeometry(0.82, 0.87, 6, 1, Math.PI / 6)), pathMat), new THREE.Mesh(flat(last ? new THREE.RingGeometry(0.22, 0.28, 24) : new THREE.CircleGeometry(0.08, 16)), pathMat));
   g.position.set(t.x, t.h + 0.035, t.z); scene.add(g); return g;
 });
 const pathLine = (() => {  // dashes between the tile centres
-  const v = []; for (let i = 0; i < PATH.length - 1; i++) { const a = PATH[i], b = PATH[i + 1], dx = b.x - a.x, dz = b.z - a.z, nx = -dz / W * 0.035, nz = dx / W * 0.035; for (const [f0, f1] of [[0.2, 0.38], [0.44, 0.62], [0.68, 0.84]]) { const p = (f, s) => [a.x + dx * f + nx * s, Math.max(a.h, b.h) + 0.04, a.z + dz * f + nz * s]; v.push(...p(f0, 1), ...p(f1, 1), ...p(f0, -1), ...p(f0, -1), ...p(f1, 1), ...p(f1, -1)); } }
+  const v = []; for (let i = 0; i < PATH.length - 1; i++) { const a = PATH[i], b = PATH[i + 1], dx = b.x - a.x, dz = b.z - a.z, nx = -dz / W * 0.022, nz = dx / W * 0.022; for (const [f0, f1] of [[0.2, 0.38], [0.44, 0.62], [0.68, 0.84]]) { const p = (f, s) => [a.x + dx * f + nx * s, Math.max(a.h, b.h) + 0.04, a.z + dz * f + nz * s]; v.push(...p(f0, 1), ...p(f1, 1), ...p(f0, -1), ...p(f0, -1), ...p(f1, 1), ...p(f1, -1)); } }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(v, 3)); const m = new THREE.Mesh(g, pathMat); scene.add(m); return m;
 })();
 const territory = (() => {
-  const v = [], c = [], inT = new Set(TERRITORY.map((t) => key(t.c, t.r))), bright = col('#6fb4ff'), soft = col('#1d5fd0').multiplyScalar(0.55);
+  const v = [], c = [], inT = new Set(TERRITORY.map((t) => key(t.c, t.r))), tc = col('#3f8cff');
   for (const t of TERRITORY) nb(t.c, t.r).forEach(([nc, nr], k) => {
     if (inT.has(key(nc, nr))) return;
     const y = (t.sea ? 0 : t.h) + 0.04, P = (kk, f) => { const [cx, cz] = corner(kk); return [t.x + cx * f, y, t.z + cz * f]; };
-    const quad = (f0, f1, c0, c1) => { v.push(...P(k, f0), ...P(k + 1, f0), ...P(k, f1), ...P(k, f1), ...P(k + 1, f0), ...P(k + 1, f1)); for (const q of [c0, c0, c1, c1, c0, c1]) c.push(q.r, q.g, q.b); };
-    quad(0.995, 0.92, bright, bright); quad(0.92, 0.5, soft, col('#000'));
+    const quad = (f0, f1, c0, c1) => { v.push(...P(k, f0), ...P(k + 1, f0), ...P(k, f1), ...P(k, f1), ...P(k + 1, f0), ...P(k + 1, f1)); for (const q of [c0, c0, c1, c1, c0, c1]) c.push(tc.r, tc.g, tc.b, q); };
+    quad(0.995, 0.93, 1, 1); quad(0.93, 0.62, 0.3, 0);
   });
-  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(v, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(c, 3));
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(v, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(c, 4));
   const m = new THREE.Mesh(g, addMat({ vertexColors: true })); scene.add(m); return m;
 })();
-const LY = LONDON.h, CITY = new THREE.Group(); CITY.position.set(LONDON.x, LY, LONDON.z); scene.add(CITY);
+const LY = LONDON.h, CITY = new THREE.Group(); CITY.position.set(LONDON.x, LY, LONDON.z); CITY.scale.setScalar(1.25); scene.add(CITY);
 const house = (w, d, h, roof, wall = '#f0e4c9') => [merge([part(BOX, wall, [0, h / 2, 0], [w, h, d]), part(CONE(4), roof, [0, h + h * 0.36, 0], [w * 0.8, h * 0.72, d * 0.8], [0, 0.7854, 0]), part(BOX, '#6b4a2e', [0, h * 0.25, d / 2], [w * 0.22, h * 0.5, 0.01])]),
   merge([part(BOX, '#ffe79a', [w * 0.28, h * 0.6, d / 2 + 0.003], [w * 0.18, h * 0.24, 0.004]), part(BOX, '#ffe79a', [-w * 0.28, h * 0.6, d / 2 + 0.003], [w * 0.18, h * 0.24, 0.004]), part(BOX, '#ffe79a', [w / 2 + 0.003, h * 0.6, 0], [0.004, h * 0.24, d * 0.2])])];
 const towerGeo = [merge([part(BOX, '#ddd3be', [0, 0.34, 0], [0.2, 0.68, 0.2]), part(BOX, '#c8bda6', [0, 0.05, 0], [0.26, 0.1, 0.26]), part(BOX, '#cbbfa8', [0, 0.72, 0], [0.26, 0.1, 0.26]),
@@ -521,20 +521,15 @@ merge([0, 1, 2, 3].flatMap((i) => { const a = i * 1.5708, p = (y) => [Math.sin(a
 const bridgeGeo = [merge([part(BOX, '#b9ae98', [0, 0.02, 0], [0.13, 0.03, 0.62]), part(BOX, '#cbbfa8', [0, 0.06, -0.14], [0.17, 0.2, 0.07]), part(BOX, '#cbbfa8', [0, 0.06, 0.14], [0.17, 0.2, 0.07]), part(CONE(4), TEAM, [0, 0.2, -0.14], [0.1, 0.1, 0.06], [0, 0.7854, 0]), part(CONE(4), TEAM, [0, 0.2, 0.14], [0.1, 0.1, 0.06], [0, 0.7854, 0])]), merge([part(BOX, '#ffe79a', [0.087, 0.1, 0.14], [0.004, 0.04, 0.03])])];
 const cityParts = [[towerGeo, 0.02, -0.16, 0], [house(0.2, 0.17, 0.15, '#c8553a'), -0.36, -0.2, 0.3], [house(0.17, 0.2, 0.13, '#5b6b8a'), -0.2, -0.5, -0.2], [house(0.22, 0.18, 0.17, '#b5452f'), 0.26, -0.48, 0.15],
   [house(0.18, 0.18, 0.13, '#c8553a', '#e8d6b4'), 0.46, -0.16, -0.4], [house(0.2, 0.16, 0.14, '#5b6b8a'), 0.34, 0.14, 0.2], [house(0.17, 0.17, 0.12, '#d0663f', '#e8d6b4'), -0.34, 0.12, -0.15], [house(0.16, 0.15, 0.12, '#b5452f'), 0.02, 0.2, 0.5],
-  [house(0.13, 0.13, 0.1, '#c8553a'), -0.6, -0.02, 0.8], [bridgeGeo, 0.42, 0.56, 0]].map(([[body, glow], x, z, ry], i) => {
+  [house(0.13, 0.13, 0.1, '#c8553a'), -0.6, -0.02, 0.8], [bridgeGeo, 0.36, 0.46, 0]].map(([[body, glow], x, z, ry], i) => {
   const g = new THREE.Group(); g.add(mesh(body), mesh(glow, GLOW, false)); g.position.set(x, 0, z); g.rotation.y = ry; CITY.add(g); return { g, t0: i === 0 ? 0.5 : 0.25 + i * 0.1 };
 });
-const bursts = [0, 1, 2].map(() => { const m = new THREE.Mesh(flat(new THREE.RingGeometry(0.88, 1, 64)), addMat({ color: GOLD })); m.position.set(LONDON.x, LY + 0.06, LONDON.z); scene.add(m); return m; });
-const beam = (() => {
-  const g = new THREE.CylinderGeometry(0.25, 0.55, 7, 20, 1, true).translate(0, 3.5, 0), p = g.attributes.position, c = new Float32Array(p.count * 3);
-  for (let i = 0; i < p.count; i++) { const k = (1 - p.getY(i) / 7) ** 2; c.set([k, k * 0.85, k * 0.45], i * 3); }
-  g.setAttribute('color', new THREE.BufferAttribute(c, 3)); const m = new THREE.Mesh(g, addMat({ vertexColors: true })); m.position.set(LONDON.x, LY, LONDON.z); scene.add(m); return m;
-})();
+const bursts = [0, 1, 2].map(() => { const m = new THREE.Mesh(flat(new THREE.RingGeometry(0.94, 1, 64)), addMat({ color: GOLD })); m.position.set(LONDON.x, LY + 0.06, LONDON.z); scene.add(m); return m; });
 const flash = new THREE.PointLight('#ffd98a', 0, 9, 1.6); flash.position.set(LONDON.x, LY + 1.1, LONDON.z); scene.add(flash);
-const NP = 180, sparks = (() => {
+const NP = 90, sparks = (() => {
   const [c, x] = canvas(64), g = x.createRadialGradient(32, 32, 0, 32, 32, 32); g.addColorStop(0, '#fff'); g.addColorStop(0.3, 'rgba(255,255,255,.7)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, 64, 64);
   const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(NP * 3), 3)); geo.setAttribute('color', new THREE.BufferAttribute(new Float32Array(NP * 3), 3));
-  const m = new THREE.Points(geo, new THREE.PointsMaterial({ size: 0.2, map: tex(c), vertexColors: true, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, toneMapped: false })); m.frustumCulled = false; scene.add(m);
+  const m = new THREE.Points(geo, new THREE.PointsMaterial({ size: 0.11, map: tex(c), vertexColors: true, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, toneMapped: false })); m.frustumCulled = false; scene.add(m);
   const seeds = [...Array(NP)].map(() => { const a = rng() * 6.283, up = rr(1.6, 4.6), out = rr(0.3, 1.9); return { vx: Math.cos(a) * out, vy: up, vz: Math.sin(a) * out, t0: rr(0, 0.5), life: rr(0.9, 1.9), c: col(pick([GOLD, '#fff6d0', '#8fc7ff', '#ffb347'])) }; });
   return { m, seeds };
 })();
@@ -550,21 +545,21 @@ const flights = [[LONDON.x + 2, LONDON.z + 1, 5.5, 2.6, 0.2], [ll(-3.8, 54.2)[0]
   const g = new THREE.Group(), l = new THREE.Mesh(wingGeo, birdMat), r = new THREE.Mesh(wingGeo, birdMat); r.scale.x = -1; l.castShadow = r.castShadow = true; g.add(l, r); g.scale.setScalar(f ? 1.7 : 0.8); scene.add(g);
   return { g, l, r, side: (i % 2 ? 1 : -1) * Math.ceil(i / 2) * 0.45, back: Math.ceil(i / 2) * 0.5, ph: i * 1.7 };
 }) }));
-const cloudMat = new THREE.MeshStandardMaterial({ color: '#ffffff', flatShading: true, roughness: 1, transparent: true, opacity: 0.9, depthWrite: false });
-const clouds = [...Array(9)].map((_, i) => {
+const cloudMat = new THREE.MeshStandardMaterial({ color: '#ffffff', flatShading: true, roughness: 1, transparent: true, opacity: 0.8, depthWrite: false });
+const clouds = [...Array(7)].map((_, i) => {
   const parts = [...Array(5)].map((__, k) => part(ICO1, '#fff', [(k - 2) * 0.75 + rr(-0.2, 0.2), rr(0, 0.25), rr(-0.4, 0.4)], [rr(0.7, 1.15), rr(0.45, 0.7), rr(0.6, 0.9)]));
-  const m = new THREE.Mesh(merge(parts), cloudMat); m.castShadow = true; m.scale.setScalar(rr(1.6, 3)); m.renderOrder = 5;
-  m.position.set(-70 + i * 16 + rr(-4, 4), rr(7, 10), rr(-38, 38)); scene.add(m); return m;
+  const m = new THREE.Mesh(merge(parts), cloudMat); m.castShadow = true; m.scale.setScalar(rr(1.1, 2)); m.renderOrder = 5;
+  m.position.set(-70 + i * 21 + rr(-4, 4), rr(7, 10), rr(-38, 38)); scene.add(m); return m;
 });
 
 // ---------- state, steps, camera
-const S = { step: -1, stepT: 0, T: 0, reveal: 0, boat: 0, walk: 0, city: 0, sel: 0, fps: 60 };
-const UMAX = PATH.length + 0.3, REST = 0.75;
-const fit = () => 106 * Math.max(1, 1.55 / camera.aspect);
+const S = { running: false, idle: 0, step: -1, stepT: 0, T: 0, reveal: 0, boat: 0, walk: 0, city: 0, sel: 0, fps: 60 };
+const UMAX = PATH.length + 0.3, REST = 0.75, CITY_END = 3.2;
+const fit = () => 132 * Math.max(1, 1.55 / camera.aspect);
 const shots = [
-  () => ({ x: 1.5 + smooth(0, 30, S.stepT) * 2, z: 3 + smooth(0, 30, S.stepT) * 5, dist: fit() * (1 - 0.2 * smooth(0, 30, S.stepT)), pitch: 0.92, yaw: 0.42 + Math.sin(S.T * 0.12) * 0.04, shift: 0 }),
-  () => ({ x: LONDON.x + 1.4, z: LONDON.z + 0.3, dist: 15, pitch: 0.74, yaw: 0.52 + Math.sin(S.T * 0.2) * 0.02, shift: 0 }),
-  () => ({ x: LONDON.x, z: LONDON.z - 0.5, dist: 12.5, pitch: 0.68, yaw: 0.36 + Math.sin(S.T * 0.2) * 0.02, shift: 0.15 }),
+  () => ({ x: 0, z: -13, dist: fit(), pitch: 0.75, yaw: 0.45, shift: 0 }),
+  () => ({ x: LONDON.x + 1.4, z: LONDON.z + 0.3, dist: 15, pitch: 0.74, yaw: 0.52, shift: 0 }),
+  () => ({ x: LONDON.x, z: LONDON.z - 0.5, dist: 12.5, pitch: 0.68, yaw: 0.36, shift: 0.15 }),
 ];
 const cam = { ...shots[0](), v: { x: 0, z: 0, dist: 0, pitch: 0, yaw: 0, shift: 0 } };
 const damp = (k, target, time, dt) => { const om = 2 / time, x = om * dt, ex = 1 / (1 + x + 0.48 * x * x + 0.235 * x * x * x), ch = cam[k] - target, tmp = (cam.v[k] + om * ch) * dt; cam.v[k] = (cam.v[k] - om * tmp) * ex; cam[k] = target + (ch + tmp) * ex; };
@@ -576,6 +571,7 @@ function setStep(i) {
   if (i === 1) { S.city = 0; if (first) Object.assign(S, { reveal: REVEAL_END, boat: 1, walk: UMAX }); }
   if (i === 2) Object.assign(S, { reveal: REVEAL_END, boat: 1, walk: UMAX, city: 0 });
   if (first) Object.assign(cam, shots[i]());
+  run();
 }
 
 const top = (t) => ({ x: t.x, y: t.h, z: t.z });
@@ -597,8 +593,8 @@ function poseUnit(Un, uu, pts, boat, dt, hide) {
   Un.base.scale.setScalar(Math.max(0.0001, land));
   Un.figs.forEach((fg, i) => {
     const sp = lerp(0.66, 1, land), walk = moving && seg > 0;
-    fg.position.set(SPOTS[i][0] * sp, 0.045 * land + (walk ? Math.abs(Math.sin(S.T * 11 + i * 1.4)) * 0.05 : Math.sin(S.T * 2.2 + i * 1.9) * 0.008 + 0.008), SPOTS[i][1] * sp - (1 - land) * 0.05);
-    fg.rotation.z = walk ? Math.sin(S.T * 11 + i * 1.4) * 0.13 : 0; fg.rotation.y = walk ? 0 : Math.sin(S.T * 0.7 + i * 2.1) * 0.25;
+    fg.position.set(SPOTS[i][0] * sp, 0.045 * land + (walk ? Math.abs(Math.sin(S.walk * 6.2832 + i * 1.4)) * 0.05 : Math.sin(S.T * 2.2 + i * 1.9) * 0.008 + 0.008), SPOTS[i][1] * sp - (1 - land) * 0.05);
+    fg.rotation.z = walk ? Math.sin(S.walk * 6.2832 + i * 1.4) * 0.13 : 0; fg.rotation.y = walk ? 0 : Math.sin(S.T * 0.7 + i * 2.1) * 0.25;
   });
   const d = camera.position.distanceTo(Un.g.position), fs = Math.max(0.42, d * 0.02) * k;
   Un.flag.scale.set(fs * 0.77, fs, 1); Un.flag.position.set(Un.g.position.x, Un.g.position.y + 0.62 + Math.sin(S.T * 2 + Un.gy * 9) * 0.03, Un.g.position.z); Un.flag.visible = k > 0.01;
@@ -608,17 +604,20 @@ function poseUnit(Un, uu, pts, boat, dt, hide) {
 let last = performance.now();
 function frame(now) {
   const dt = Math.min(0.05, (now - last) / 1000); S.fps = lerp(S.fps, 1000 / Math.max(1, now - last), 0.05); last = now;
-  S.T += dt; S.stepT += dt;
+  S.stepT += dt;
   const i = S.step;
   S.reveal = Math.min(REVEAL_END, S.reveal + dt * (i === 0 ? 1 : 3));
-  if (i === 0 && S.stepT > 0.4) S.boat = Math.min(1, S.boat + dt / 9);
+  if (i === 0 && S.stepT > 0.4) S.boat = Math.min(1, S.boat + dt / 11);
   if (i === 1) { S.boat = Math.min(1, S.boat + dt / 1.6); if (S.boat >= 1) S.walk = Math.min(UMAX, S.walk + dt * 1.75); }
-  if (i === 2) S.city = Math.min(60, S.city + dt);
+  if (i === 2) S.city = Math.min(CITY_END, S.city + dt);
   S.sel = clamp01(S.sel + (i === 1 ? dt : -dt) * 3);
 
   // camera
-  const shot = shots[i](), time = i === 0 ? 1.1 : 0.85;
-  for (const k of ['x', 'z', 'dist', 'pitch', 'yaw', 'shift']) damp(k, shot[k], time, dt);
+  const shot = S.shot ?? shots[i](), time = i === 0 ? 1.1 : 0.85;
+  let still = true;
+  for (const k of ['x', 'z', 'dist', 'pitch', 'yaw', 'shift']) { damp(k, shot[k], time, dt); if (Math.abs(cam[k] - shot[k]) < 0.002 * (k === 'dist' ? 20 : 1)) { cam[k] = shot[k]; cam.v[k] = 0; } else still = false; }
+  const done = still && S.reveal >= REVEAL_END && S.boat >= 1 && (i === 0 || S.walk >= UMAX) && (i === 2 ? S.city >= CITY_END && S.sel <= 0 : i === 0 || S.sel >= 1);
+  S.idle = done ? S.idle + dt : 0;
   const cp = Math.cos(cam.pitch), viewW = 2 * cam.dist * Math.tan(camera.fov * Math.PI / 360) * camera.aspect;
   const tx = cam.x + Math.cos(cam.yaw) * cam.shift * viewW, tz = cam.z - Math.sin(cam.yaw) * cam.shift * viewW;
   camera.position.set(tx + Math.sin(cam.yaw) * cp * cam.dist, Math.sin(cam.pitch) * cam.dist, tz + Math.cos(cam.yaw) * cp * cam.dist); camera.lookAt(tx, 0.2, tz);
@@ -626,7 +625,7 @@ function frame(now) {
   sun.target.position.set(tx, 0, tz); sun.position.copy(sun.target.position).addScaledVector(SUN_DIR, 120);
   sc.left = sc.bottom = -half; sc.right = sc.top = half; sc.updateProjectionMatrix();
   scene.fog.near = cam.dist * 1.15; scene.fog.far = cam.dist * 3.4 + 30; U.uFog.value.set(scene.fog.near, scene.fog.far);
-  cloudMat.opacity = 0.9 * smooth(22, 60, cam.dist);
+  cloudMat.opacity = 0.8 * smooth(22, 60, cam.dist);
 
   // world reveal
   applyReveal(S.reveal); U.uR.value = 5 + S.reveal * WAVE_SPEED; U.uT.value = S.T;
@@ -644,40 +643,39 @@ function frame(now) {
 
   // selection ring and movement path
   const pulse = 0.5 + 0.5 * Math.sin(S.T * 4), land = S.walk >= 1 ? 1 : 0;
-  ring.position.set(H.x, humans.gy + 0.05, H.z); ring.scale.setScalar(1 + pulse * 0.07); ring.material.opacity = S.sel * land * (0.55 + 0.4 * pulse);
-  const rp = (S.T * 0.7) % 1; ring2.position.copy(ring.position); ring2.scale.setScalar(1 + rp * 0.9); ring2.material.opacity = S.sel * land * (1 - rp) * 0.7;
-  pathMat.opacity = S.sel * (0.5 + 0.2 * pulse) * (1 - smooth(n - 0.6, n, S.walk) * 0.55);
+  ring.position.set(H.x, humans.gy + 0.05, H.z); ring.scale.setScalar(1 + pulse * 0.07); ring.material.opacity = S.sel * land * 0.9;
+  const rp = (S.T * 0.7) % 1; ring2.position.copy(ring.position); ring2.scale.setScalar(1 + rp * 0.9); ring2.visible = false;
+  pathMat.opacity = S.sel * 0.7 * (1 - smooth(n - 0.6, n, S.walk) * 0.55);
   pathMarks.forEach((g, k) => { g.visible = pathLine.visible = S.sel > 0.01; g.scale.setScalar(k === n - 1 ? 1 + pulse * 0.05 : 1); });
 
   // city
   const c = S.city;
   cityParts.forEach(({ g, t0 }) => { const k = clamp01((c - t0) / 0.5), s = k === 0 ? 0.0001 : easeOutBack(k); g.scale.set(0.5 + 0.5 * s, s, 0.5 + 0.5 * s); g.visible = k > 0; });
-  bursts.forEach((m, k) => { const q = clamp01((c - 0.05 - k * 0.22) / 1.2); m.scale.setScalar(0.2 + (1 - (1 - q) ** 3) * (3.2 + k * 0.7)); m.material.opacity = c > 0 ? (1 - q) ** 1.5 * 0.9 : 0; m.visible = c > 0 && q < 1; });
+  bursts.forEach((m, k) => { const q = clamp01((c - 0.05 - k * 0.22) / 1.2); m.scale.setScalar(0.2 + (1 - (1 - q) ** 3) * (3.2 + k * 0.7)); m.material.opacity = c > 0 ? (1 - q) ** 1.5 * 0.7 : 0; m.visible = c > 0 && q < 1; });
   const glowK = smooth(0, 0.2, c) * (1 - smooth(0.5, 1.8, c));
-  beam.material.opacity = glowK * 0.8; beam.visible = glowK > 0.001; beam.scale.set(1 + glowK * 0.4, 1, 1 + glowK * 0.4); flash.intensity = glowK * 30;
+  flash.intensity = glowK * 5;
   const pa = sparks.m.geometry.attributes.position, pc = sparks.m.geometry.attributes.color;
   sparks.m.visible = c > 0 && c < 3;
   if (sparks.m.visible) { sparks.seeds.forEach((s, k) => { const t = c - 0.1 - s.t0, a = t < 0 ? 0 : clamp01(1 - t / s.life); pa.setXYZ(k, LONDON.x + s.vx * t, LY + 0.2 + s.vy * t - 2.6 * t * t, LONDON.z + s.vz * t); pc.setXYZ(k, s.c.r * a, s.c.g * a, s.c.b * a); }); pa.needsUpdate = pc.needsUpdate = true; }
-  const bk = clamp01((c - 1.0) / 0.45), bs = bk === 0 ? 0 : easeOutBack(bk) * Math.max(0.16, camera.position.distanceTo(CITY.position) * 0.0135);
-  bannerSprite.visible = bk > 0; bannerSprite.scale.set(bs * 640 / 176 * 0.94, bs * 0.94, 1); bannerSprite.position.set(LONDON.x, LY + 1.5 + Math.sin(S.T * 1.5) * 0.02, LONDON.z - 0.16);
-  territory.material.opacity = smooth(0.7, 1.7, c) * (0.8 + 0.2 * Math.sin(S.T * 2.2)); territory.visible = c > 0.7;
+  const bk = clamp01((c - 1.0) / 0.45), bs = bk === 0 ? 0 : easeOutBack(bk) * Math.max(0.3, camera.position.distanceTo(CITY.position) * 0.036);
+  bannerSprite.visible = bk > 0; bannerSprite.scale.set(bs * 640 / 176 * 0.94, bs * 0.94, 1); bannerSprite.position.set(LONDON.x, LY + 1.72 + Math.sin(S.T * 1.5) * 0.02, LONDON.z - 0.2);
+  territory.material.opacity = smooth(0.7, 1.7, c) * 0.9; territory.visible = c > 0.7;
 
   // ambient life
   flock.forEach((s, k) => {
     const a = S.T * s.sp * 0.25 + s.ph, graze = Math.sin(S.T * 0.5 + s.ph) > 0.2, vis = clamp01((S.reveal - s.t.d - 0.4) * 2);
-    M4.compose(V.set(s.t.x + s.ox + Math.cos(a) * 0.14, s.y + (graze ? 0 : Math.abs(Math.sin(S.T * 6 + s.ph)) * 0.015), s.t.z + s.oz + Math.sin(a) * 0.14), Q.setFromEuler(EU.set(graze ? 0.25 : 0, -a, 0)), SC.setScalar(vis * 1.15)); sheep.setMatrixAt(k, M4);
+    M4.compose(V.set(s.t.x + s.ox + Math.cos(a) * 0.14, s.y + (graze ? 0 : Math.abs(Math.sin(S.T * 6 + s.ph)) * 0.015), s.t.z + s.oz + Math.sin(a) * 0.14), Q.setFromEuler(EU.set(graze ? 0.25 : 0, -a, 0)), SC.setScalar(vis * 0.8)); sheep.setMatrixAt(k, M4);
   });
   sheep.instanceMatrix.needsUpdate = true;
   for (const f of flights) { const a = S.T * f.sp, hd = a + (f.sp > 0 ? Math.PI / 2 : -Math.PI / 2), fx = Math.cos(hd), fz = Math.sin(hd); for (const b of f.birds) { b.g.position.set(f.cx + Math.cos(a) * f.R - fx * b.back - fz * b.side, f.h + Math.sin(S.T * 0.8 + b.ph) * 0.2, f.cz + Math.sin(a) * f.R - fz * b.back + fx * b.side); b.g.rotation.y = Math.atan2(fx, fz); const fl = Math.sin(S.T * 8 + b.ph) * 0.55; b.l.rotation.z = fl; b.r.rotation.z = -fl; } }
-  for (const m of clouds) { m.position.x += dt * 0.55; if (m.position.x > 75) m.position.x = -75; }
 
   renderer.render(scene, camera);
+  if (S.idle > 0.7) { S.running = false; renderer.setAnimationLoop(null); }  // at rest: nothing moves, nothing renders
 }
 
 // ---------- page contract: size, pause when the slide is hidden, steps
-new ResizeObserver(() => { const w = host.clientWidth, h = host.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }).observe(host);
-const run = () => { last = performance.now(); renderer.setAnimationLoop(slide.classList.contains('on') ? frame : null); };
+new ResizeObserver(() => { const w = host.clientWidth, h = host.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); run(); }).observe(host);
+function run() { last = performance.now(); S.idle = 0; S.running = slide.classList.contains('on'); renderer.setAnimationLoop(S.running ? frame : null); }
 new MutationObserver(run).observe(slide, { attributes: true, attributeFilter: ['class'] });
 window.Map3D = { setStep, state: S };
 setStep(+slide.dataset.step || 0);
-run();

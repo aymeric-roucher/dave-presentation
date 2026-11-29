@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="parchment">
+<html lang="en" data-theme="anthropic">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -227,15 +227,14 @@
   </section>
 
   <!-- 8 VIZ -->
-  <section class="slide brick" id="s-viz" data-steps="2" data-trans="iris" data-node="viz">
+  <section class="slide brick" id="s-viz" data-steps="1" data-trans="iris" data-node="viz">
     <h2><i>&#128247;</i> Solid visualization</h2>
     <div class="photo-wrap">
       <div class="photo">
         <iframe id="viewer" title="3D view of the cell" allow="fullscreen"></iframe>
-        <div class="photo-cap st0only">A photo of the room we worked in.</div>
-        <div class="photo-cap st1">Not a photo. Drag it.</div>
+        <div class="photo-cap">A photo of the room we worked in.</div>
       </div>
-      <div class="viz-side st1">
+      <div class="viz-side">
         <div class="card"><b>Photoreal renderer in the browser (WebGPU).</b> MuJoCo stays the truth for geometry and poses; we draw it with a path tracer, the room modelled from the organisers' LiDAR scans.</div>
         <div class="card">Sun on a London late-November arc, clouds, rain, lamps, sensor noise: every knob randomisable for training pictures.</div>
         <a class="link-btn" href="https://huggingface.co/datasets/DAVE-realityhack/photoreal-sim-v1" target="_blank">&#129303; Dataset: DAVE-realityhack/photoreal-sim-v1</a>
@@ -292,9 +291,8 @@
 </nav>
 <label id="theme-pick">Theme
   <select id="theme">
-    <option value="parchment">Parchment (4X strategy)</option>
-    <option value="hal">HAL 9000</option>
-    <option value="terminal">Hacker terminal</option>
+    <option value="anthropic">Anthropic</option>
+    <option value="palantir">Palantir</option>
   </select>
 </label>
 <script src="data.js"></script>

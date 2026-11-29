@@ -22,9 +22,9 @@ function go(n, step = 0, instant = false) {
     hooks[old.id]?.leave?.();
     old.classList.remove('on');
     if (!instant) {
-      const t = 't-' + (n > cur ? nu : old).dataset.trans;
+      const t = 't-fade';
       old.classList.add('out', t); nu.classList.add('in', t);
-      cleanT = setTimeout(() => { old.classList.remove('out', t); nu.classList.remove('in', t); }, 1050);
+      cleanT = setTimeout(() => { old.classList.remove('out', t); nu.classList.remove('in', t); }, 550);
     }
   }
   nu.classList.add('on'); cur = n;
@@ -43,7 +43,7 @@ const idx = (id) => slides.findIndex((s) => s.id === id);
 
 // theme
 const themeSel = $('#theme');
-themeSel.value = localStorage.daveTheme || 'parchment';
+themeSel.value = [...themeSel.options].some((o) => o.value === localStorage.daveTheme) ? localStorage.daveTheme : 'anthropic';
 const applyTheme = () => { document.documentElement.dataset.theme = localStorage.daveTheme = themeSel.value; };
 themeSel.onchange = applyTheme; applyTheme();
 
@@ -150,6 +150,9 @@ function manageViewer() {
   const f = $('#viewer'), near = ['s-sim', 's-viz'].includes(slides[cur].id), want = near ? 'viewer/index.html' : 'about:blank';
   if (f.dataset.src !== want) { f.dataset.src = want; f.src = want; }
 }
+// the first click or drag on the fake photo reveals the rest of the slide
+$('#viewer').addEventListener('load', (e) => e.target.contentWindow.addEventListener('pointerdown', () => $('#s-viz').classList.add('revealed')));
+hooks['s-viz'] = { enter: () => $('#s-viz').classList.remove('revealed') };
 
 // ---------- race
 const R = DATA.race.map((f) => ({ t: Date.parse(f.t), s: f.s }));
