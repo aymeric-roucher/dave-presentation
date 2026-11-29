@@ -131,7 +131,7 @@ html[data-theme] .slide { background: var(--bg); }
 .prod-item { display: grid; grid-template-columns: 2.6rem 1fr auto; gap: .7rem; align-items: center; text-align: left; font-family: var(--head); color: #2b2114; background: linear-gradient(#e8d9a8, #c9b278); border: 1px solid #7a6431; border-radius: 999px 12px 12px 999px; padding: .5rem .9rem .5rem .5rem; cursor: pointer; transition: transform .18s cubic-bezier(.2,1.6,.4,1), box-shadow .18s, filter .18s; }
 [data-theme="hal"] .prod-item { background: #1b1b22; color: #eee; border-color: #444; } [data-theme="terminal"] .prod-item { background: #06200e; color: var(--fg); border-color: var(--line); }
 .prod-item:hover { transform: translateX(-10px) scale(1.03); filter: brightness(1.12); box-shadow: 0 6px 16px rgba(0,0,0,.45), 0 0 0 2px var(--gold); }
-.prod-item:hover .pi-ico { transform: rotate(-12deg) scale(1.25); }
+.prod-item:hover .pi-ico { transform: scale(1.25); }
 .prod-item.primary { background: linear-gradient(#bfe6f5, #5fb2d6); color: #0b2a3a; border-color: #fff; animation: pulse 1.6s infinite; }
 .prod-item.no { filter: grayscale(.7) brightness(.8); } .prod-item.shake { animation: shake .4s; }
 @keyframes shake { 20% { transform: translateX(-12px); } 40% { transform: translateX(10px); } 60% { transform: translateX(-7px); } 80% { transform: translateX(5px); } }
@@ -149,7 +149,7 @@ html[data-theme] .slide { background: var(--bg); }
 .node { position: relative; z-index: 1; display: grid; grid-template-columns: 4.2rem 1fr; gap: .8rem; align-items: center; text-align: left; font-family: var(--head); color: #2b2114; background: linear-gradient(#e6d39a, #b99c55); border: 2px solid #6e5625; border-radius: 3rem 14px 14px 3rem; padding: .6rem 1rem .6rem .5rem; cursor: pointer; box-shadow: 0 5px 0 rgba(0,0,0,.3); transition: transform .2s cubic-bezier(.2,1.7,.4,1), box-shadow .2s, filter .2s; animation: nodeIn .6s cubic-bezier(.2,1.4,.4,1) both; }
 [data-theme="hal"] .node { background: #17171d; color: #eee; border-color: var(--accent); } [data-theme="terminal"] .node { background: #05200d; color: var(--fg); border-color: var(--fg); }
 .node:hover { transform: translateY(-8px) scale(1.06); filter: brightness(1.12); box-shadow: 0 16px 28px rgba(0,0,0,.4), 0 0 0 3px var(--gold), 0 0 30px var(--gold); }
-.node:hover .n-ico { transform: rotate(360deg) scale(1.15); }
+.node:hover .n-ico { transform: scale(1.15); }
 .n-ico { width: 4.2rem; height: 4.2rem; border-radius: 50%; display: grid; place-items: center; font-size: 2rem; background: radial-gradient(circle at 35% 30%, #4b7da0, var(--panel2)); border: 3px solid var(--gold); transition: transform .6s cubic-bezier(.2,1.4,.4,1); }
 .node b { font-size: 1.15rem; display: block; } .node span { font-size: .75rem; font-family: var(--body); opacity: .85; }
 .node.seen::after { content: "\2713  researched"; position: absolute; right: .8rem; top: -0.7rem; font-size: .65rem; background: var(--accent2); color: #fff; padding: .1em .7em; border-radius: 999px; }
@@ -183,7 +183,7 @@ svg text { fill: var(--dim); font-family: var(--body); }
 .tbl tr { transition: background .2s; } .tbl tr:hover { background: color-mix(in srgb, var(--gold) 25%, transparent); }
 .tbl .win { font-weight: 700; color: var(--accent2); }
 .link-btn { display: inline-block; align-self: flex-start; font-family: var(--head); text-decoration: none; color: var(--panel2fg); background: var(--panel2); border: 2px solid var(--gold); border-radius: 999px; padding: .55em 1.3em; transition: transform .2s cubic-bezier(.2,1.7,.4,1), box-shadow .2s; }
-.link-btn:hover { transform: scale(1.07) rotate(-1deg); box-shadow: 0 0 22px var(--gold); }
+.link-btn:hover { transform: scale(1.07); box-shadow: 0 0 22px var(--gold); }
 .chart-img { width: 100%; max-height: 62vh; object-fit: contain; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: .5rem; }
 
 /* viz */
@@ -225,5 +225,5 @@ svg text { fill: var(--dim); font-family: var(--body); }
 .poster-thumb { position: absolute; right: 3vw; bottom: 8vh; width: 23vw; z-index: 5; display: block; text-decoration: none; text-align: center; font-family: var(--head); color: var(--fg); transition: transform .25s, opacity .5s; }
 .poster-thumb img { width: 100%; display: block; border: 2px solid var(--line); border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,.35); }
 .poster-thumb span { display: block; margin-top: .5vh; font-size: .9rem; }
-.poster-thumb:hover { transform: scale(1.04) rotate(-1deg); }
+.poster-thumb:hover { transform: scale(1.04); }
 #s-title:not([data-step="0"]) .poster-thumb { opacity: 0; pointer-events: none; }
