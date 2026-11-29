@@ -289,3 +289,5 @@ svg text { fill: var(--dim); font-family: var(--body); }
 [data-theme="anthropic"] .card.key, [data-theme="anthropic"] .card.key b { color: #d11f1f; } [data-theme="anthropic"] .card.key::before { background: #d11f1f; }
 .photo { isolation: isolate; } #viewer-still { position: absolute; inset: 14px 14px 64px; width: calc(100% - 28px); height: calc(100% - 78px); object-fit: cover; pointer-events: none; transition: opacity .8s; border: 0; border-radius: 0; }
 #viewer-still.gone { opacity: 0; } #s-viz.revealed #viewer-still { inset: 2px; width: calc(100% - 4px); height: calc(100% - 4px); }
+[data-theme="anthropic"] .brick h2, .brick h2 { justify-content: flex-start; text-align: left; }
+[data-theme="anthropic"] .tree-head, .tree-head { text-align: left; padding-left: 5vw; }
