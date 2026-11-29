@@ -249,12 +249,12 @@ svg text { fill: var(--dim); font-family: var(--body); }
 [data-theme="anthropic"] #count, [data-theme="anthropic"] #theme-pick, [data-theme="anthropic"] #theme { font-family: var(--body); }
 
 /* ---------- research tree: same layout as the poster, in every theme */
-#tree { position: relative; flex: none; display: block; width: 90vw; aspect-ratio: 1684 / 380; margin: auto; }
+#tree { position: relative; flex: none; display: block; width: 90vw; aspect-ratio: 1684 / 288; margin: auto; }
 #tree-lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 #tree-lines path, [data-theme="anthropic"] #tree-lines path { fill: none; stroke: #55534e; stroke-width: 2; stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw .45s ease-out forwards; }
 [data-theme="palantir"] #tree-lines path { stroke: #8f99a8; }
 #tree .node, [data-theme="anthropic"] #tree .node { position: absolute; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; padding: 0 .4vw; border: 2px solid; border-radius: 999px; box-shadow: none; color: #1f1e1d; font-family: "Fira Code", "SF Mono", Menlo, Consolas, monospace; animation: none; transition: transform .15s, box-shadow .15s; cursor: pointer; text-align: center; }
-#tree .node b { font-weight: 500; font-size: .9vw; line-height: 1.15; white-space: nowrap; } #tree .node span { font-size: .6vw; color: #6b6a65; opacity: 1; font-family: inherit; white-space: nowrap; }
+#tree .node b { font-weight: 600; font-size: 1.12vw; line-height: 1.15; white-space: nowrap; } #tree .node span { font-size: .76vw; color: #6b6a65; opacity: 1; font-family: inherit; white-space: nowrap; }
 #tree .node:hover { transform: translateY(-3px); box-shadow: 0 6px 14px rgba(0,0,0,.2); filter: none; }
 #tree .node.dead { border-style: dashed; } #tree .node.dead b { text-decoration: line-through; }
 #tree .node.seen::after { content: ""; position: absolute; right: -4px; top: -4px; width: 10px; height: 10px; border-radius: 50%; background: currentColor; border: 0; padding: 0; color: #3f8a5c; }
