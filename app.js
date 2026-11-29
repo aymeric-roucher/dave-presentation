@@ -53,7 +53,9 @@ function layTitle(i) {
   const root = $('#title');
   $$('.lay', root).forEach((l) => l.classList.toggle('act', +l.dataset.lay === i));
   const lay = $(`.lay[data-lay="${i}"]`, root);
+  const first = !root.dataset.laid; root.dataset.laid = 1;  // the first placement is instant: letters never fly in from a corner
   flyers.forEach((f) => {
+    f.style.transition = first ? 'none' : '';
     const slot = $(`.slot[data-l="${f.dataset.l}"]`, lay);
     let x = 0, y = 0;
     for (let e = slot; e && e !== root; e = e.offsetParent) { x += e.offsetLeft; y += e.offsetTop; }

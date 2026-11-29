@@ -53,8 +53,8 @@ html[data-theme] .slide { background: var(--bg); }
 #theme { font-family: var(--head); background: var(--panel); color: var(--fg); border: 1px solid var(--line); border-radius: 6px; padding: .3em; margin-left: .4em; }
 
 /* progress strip */
-#strip { position: fixed; top: 1.2vh; left: 50%; transform: translate(-50%, -150%); z-index: 40; display: flex; gap: .3rem; transition: transform .5s cubic-bezier(.3,1.4,.4,1); }
-#strip.show { transform: translate(-50%, 0); }
+#strip { position: fixed; top: 1.2vh; left: 50%; transform: translate(-50%, 0); z-index: 40; display: flex; gap: .3rem; opacity: 0; pointer-events: none; transition: opacity .4s; }
+#strip.show { opacity: 1; pointer-events: auto; }
 #strip button { font-family: var(--head); font-size: .7rem; padding: .35em .9em; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); color: var(--dim); cursor: pointer; transition: all .2s; }
 #strip button:hover { transform: translateY(2px) scale(1.08); color: var(--fg); }
 #strip button.done { color: var(--fg); border-color: var(--accent); }
@@ -152,7 +152,7 @@ html[data-theme] .slide { background: var(--bg); }
 .card:hover { border-color: var(--accent); }
 .on .pop { animation: popIn .6s cubic-bezier(.2,1.4,.4,1) both; }
 .on .pop:nth-child(1) { animation-delay: .5s; } .on .pop:nth-child(2) { animation-delay: .7s; } .on .pop:nth-child(3) { animation-delay: .9s; } .on .pop:nth-child(4) { animation-delay: 1.1s; } .on .pop:nth-child(5) { animation-delay: 1.3s; }
-@keyframes popIn { from { opacity: 0; transform: translateY(40px) scale(.9); } }
+@keyframes popIn { from { opacity: 0; } }
 .stats { display: flex; gap: 1.5vw; margin-top: auto; } .stats div { flex: 1; text-align: center; background: var(--panel); color: var(--dim); border: 1.5px solid var(--line); border-radius: var(--radius); padding: .6rem; }
 .stats b { display: block; font-family: var(--head); font-size: 2.6vw; color: var(--accent); } .stats span { font-size: .8rem; }
 .chart-title { font-family: var(--head); font-size: 1rem; color: var(--dim); display: flex; justify-content: space-between; gap: 1rem; }

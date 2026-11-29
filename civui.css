@@ -270,3 +270,7 @@
   --cv-ring: conic-gradient(from 200deg, #9a7f4b, #7d6337, #6a5330, #8f7443, #7d6337, #9a7f4b, #7d6337, #6a5330, #8f7443, #9a7f4b);
 }
 #s-map .cv-found, #s-map .cv-go { background: linear-gradient(#b89a5a, #8f733a) padding-box, var(--cv-metal) border-box; border-color: transparent; color: #1c1408; }
+/* nothing flies in from outside the screen: panels stay in place and only fade */
+#s-map .cv-mini { transform: none; animation: none; }
+#s-map .cv-banner, #s-map .cv-unit, #s-map .cv-city { transform: none !important; transition: opacity .4s ease !important; }
+#s-map .cv-city { opacity: 0; } #s-map[data-step="2"] .cv-city { opacity: 1; }
