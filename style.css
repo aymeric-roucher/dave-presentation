@@ -336,3 +336,5 @@ svg text { fill: var(--dim); font-family: var(--body); }
 .bar-name, [data-theme="anthropic"] .bar-name { font-size: calc(var(--u) * 1); } .bar-row.dave .bar-name { font-size: calc(var(--u) * 1.2); }
 .bar-fill, [data-theme="anthropic"] .bar-fill { font-size: calc(var(--u) * .95); } #race-note { font-size: calc(var(--u) * 1.15); }
 #s-policy[data-step="0"] .pipe { transform: none; }
+/* every rem follows the viewport width (16 px at 1440), so a 1920 projector shows the same proportions */
+html { font-size: 1.111vw; }
