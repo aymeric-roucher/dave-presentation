@@ -255,3 +255,6 @@
 
 /* header band removed on request: the script still updates its counters, so it is hidden, not deleted */
 #s-map .cv-top { display: none; }
+
+/* the dial does not animate in: it is simply there (it still shakes on a refused click) */
+#s-map.on .cv-dial:not(.cv-shake) { animation: none; opacity: 1; transform: none; }

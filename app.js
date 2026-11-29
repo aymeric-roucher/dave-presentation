@@ -71,34 +71,42 @@ window.deck = { setStep, go: (id) => go(idx(id)) };
 hooks['s-map'] = { step: (i) => window.Map3D?.setStep(i) };
 
 // ---------- tech tree
-const NODES = [
-  { id: 'comms', slide: 's-comms', name: 'Communication', desc: 'Discord for humans and agents', col: 1, row: 2, to: ['eval', 'sim', 'viz'] },
-  { id: 'eval', slide: 's-eval', name: 'Solid evaluation', desc: 'An internal score that predicts the judges', col: 2, row: 1, to: ['policy'] },
-  { id: 'sim', slide: 's-sim', name: 'Solid simulation', desc: 'ultisim, closer to reality than MuJoCo', col: 2, row: 2, to: ['policy'] },
-  { id: 'viz', slide: 's-viz', name: 'Solid visualization', desc: 'A photoreal twin of the room', col: 2, row: 3, to: ['policy'] },
-  { id: 'policy', slide: 's-policy', name: 'The policy', desc: 'See, rebuild, plan, replay, recover', col: 3, row: 2, to: ['race'] },
-  { id: 'race', slide: 's-race', name: 'The leaderboard', desc: 'From 14.8 to 97.6 in 24 hours', col: 4, row: 2, to: [] },
+const NODES = [  // same layout and colours as the poster (design space 1684 x 380)
+  { id: 'comms', slide: 's-comms', name: 'Communication', desc: 'Discord for humans and agents', x: 30, y: 164, c: ['#3d6fc4', '#e3ebf8'], to: ['eval', 'viz'] },
+  { id: 'eval', slide: 's-eval', name: 'Solid evaluation', desc: 'predict the judges', x: 290, y: 0, c: ['#c2583a', '#f8e6df'], to: ['expert'] },
+  { id: 'sim', slide: 's-sim', name: 'Solid simulation', desc: 'ultisim against MuJoCo', x: 530, y: 328, c: ['#2f7d4f', '#e1f0e6'], to: ['expert'] },
+  { id: 'viz', slide: 's-viz', name: 'Solid visualization', desc: 'a photoreal twin of the room', x: 290, y: 328, c: ['#7a5bb5', '#ebe5f6'], to: ['sim'] },
+  { id: 'expert', slide: 's-expert', name: 'Scripted expert', desc: 'plans every task', x: 530, y: 0, c: ['#8a6a2f', '#f3ead8'], to: ['synth', 'policy'] },
+  { id: 'synth', slide: 's-synth', name: 'Synthetic data', desc: 'expert demos at scale', x: 780, y: 0, c: ['#3f8a5c', '#e1f0e6'], to: ['bets'] },
+  { id: 'bets', slide: 's-bets', name: 'Learned policies', desc: 'dead end', x: 1030, y: 0, c: ['#7d7b74', '#ebe9e2'], to: [], dead: true },
+  { id: 'policy', slide: 's-policy', name: 'The policy', desc: 'see, rebuild, plan, replay', x: 780, y: 328, c: ['#b07a1c', '#f6ecd6'], to: ['real', 'race'] },
+  { id: 'real', slide: 's-real', name: 'Real-arm readiness', desc: 'calibrated on real frames', x: 1030, y: 328, c: ['#b0487a', '#f6e3ec'], to: ['race'] },
+  { id: 'race', slide: 's-race', name: 'The leaderboard', desc: 'rank 2 of 21', x: 1420, y: 164, c: ['#2b8a94', '#dff0f1'], to: [] },
 ];
+const NW = 210, NH = 52, TW = 1684, TH = 380;
 const seen = new Set();
-NODES.forEach((n, i) => {
-  const b = document.createElement('button'); b.className = 'node'; b.id = 'node-' + n.id;
-  b.style.gridColumn = n.col; b.style.gridRow = n.row; b.style.animationDelay = `${0.3 + n.col * 0.18}s`;
-  b.innerHTML = `<span class="n-ico">${i + 1}</span><span><b>${n.name}</b><span>${n.desc}</span></span>`;
+NODES.forEach((n) => {
+  const b = document.createElement('button'); b.className = 'node' + (n.dead ? ' dead' : ''); b.id = 'node-' + n.id;
+  Object.assign(b.style, { left: `${n.x / TW * 100}%`, top: `${n.y / TH * 100}%`, width: `${NW / TW * 100}%`, height: `${NH / TH * 100}%`, borderColor: n.c[0], background: n.c[1] });
+  b.innerHTML = `<b>${n.name}</b><span>${n.desc}</span>`;
   b.onclick = () => go(idx(n.slide));
   $('#tree').appendChild(b);
-  const s = document.createElement('button'); s.textContent = n.name; s.dataset.node = n.id; s.onclick = () => go(idx(n.slide));
-  $('#strip').appendChild(s);
+});
+slides.filter((s) => s.dataset.node).forEach((s) => {
+  const n = NODES.find((m) => m.id === s.dataset.node), b = document.createElement('button');
+  b.textContent = n.name; b.dataset.node = n.id; b.onclick = () => go(idx(n.slide)); $('#strip').appendChild(b);
 });
 const treeBtn = document.createElement('button'); treeBtn.textContent = 'Tree'; treeBtn.onclick = () => go(idx('s-tree')); $('#strip').prepend(treeBtn);
-function drawTreeLines() {
-  const L = $('#tree-lines'); L.innerHTML = '';
+(function drawTree() {
+  const L = $('#tree-lines'); L.setAttribute('viewBox', `0 0 ${TW} ${TH}`); L.setAttribute('preserveAspectRatio', 'none');
   for (const n of NODES) for (const t of n.to) {
-    const a = $('#node-' + n.id), b = $('#node-' + t);
-    const x1 = a.offsetLeft + a.offsetWidth, y1 = a.offsetTop + a.offsetHeight / 2, x2 = b.offsetLeft, y2 = b.offsetTop + b.offsetHeight / 2, xm = (x1 + x2) / 2;
-    svg('path', { d: `M${x1},${y1} H${xm - 10} Q${xm},${y1} ${xm},${y1 + Math.sign(y2 - y1) * 10} V${y2 - Math.sign(y2 - y1) * 10} Q${xm},${y2} ${xm + 10},${y2} H${x2}`, pathLength: 1 }, L);
+    const m = NODES.find((k) => k.id === t), ay = n.y + NH / 2, by = m.y + NH / 2;
+    const d = n.x === m.x ? `M${n.x + NW / 2},${Math.min(n.y, m.y) + NH} V${Math.max(n.y, m.y)}` : `M${n.x + NW},${ay} H${m.x - 22} V${by} H${m.x}`;
+    svg('path', { d, 'vector-effect': 'non-scaling-stroke' }, L);
   }
-}
-hooks['s-tree'] = { enter() { drawTreeLines(); NODES.forEach((n) => $('#node-' + n.id).classList.toggle('seen', seen.has(n.id))); } };
+})();
+function drawTreeLines() {}
+hooks['s-tree'] = { enter() { NODES.forEach((n) => $('#node-' + n.id).classList.toggle('seen', seen.has(n.id))); } };
 function updateStrip() {
   const node = slides[cur].dataset.node; if (node) seen.add(node);
   $('#strip').classList.toggle('show', !!node);

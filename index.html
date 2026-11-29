@@ -150,14 +150,14 @@
       </div>
       <div class="cv-choose"><b>Choose Production</b><span>What should the team work on?</span></div>
       <div class="cv-list" id="cv-list"></div>
-      <div class="cv-advisor" id="cv-advisor"><span class="cv-adv-ico"><i data-ico="agent"></i></span><p id="cv-toast">Hover to inspect. Click to commit. Choose wisely.</p></div>
+      <div class="cv-advisor" id="cv-advisor"><span class="cv-adv-ico"><i data-ico="agent"></i></span><p id="cv-toast">Choose wisely.</p></div>
     </aside>
     <div class="cv-card cv-frame" id="cv-card"></div>
   </section>
 
   <!-- 4 TREE -->
   <section class="slide" id="s-tree" data-steps="1" data-trans="iris">
-    <div class="tree-head"><span>Research Tree</span><small>click a technology, or press Next to research them in order</small></div>
+    <div class="tree-head"><span>Research Tree</span></div>
     <div id="tree"><svg id="tree-lines"></svg></div>
   </section>
 
@@ -196,7 +196,6 @@
       <div class="col">
         <div class="chart-title">Our number against the judged total <span class="lg" id="eval-gap"></span></div>
         <svg id="eval-chart" viewBox="0 0 420 380"></svg>
-        <div class="hint st0only">Next: apply the calibration</div>
         <div class="hint st1" style="color:#d11f1f;font-style:normal;font-size:1.05rem">With proper evaluation on our side, we managed to forecast our own scores precisely enough to not waste submissions.</div>
       </div>
     </div>
@@ -243,6 +242,54 @@
     </div>
   </section>
 
+  <section class="slide brick" id="s-expert" data-steps="1" data-trans="fade" data-node="expert">
+    <h2>The scripted expert</h2>
+    <div class="cols">
+      <div class="col">
+        <div class="card pop"><b>Hand-written Python</b>, written during the event against the organisers' MuJoCo. It moves the arm only through the public action contract.</div>
+        <div class="card pop"><b>Motion basics.</b> Damped least-squares inverse kinematics, collision checks, 12 mm clearance from the fixture.</div>
+        <div class="card pop"><b>Skills.</b> Pick, tilted grasp, insert, reseat, topple a nut on its edge, place a washer over a standing bolt, tray drop.</div>
+      </div>
+      <div class="col">
+        <div class="card pop"><b>Task logic.</b> Goal order, a skill chain per part and seat, up to 3 attempts per goal, checked with the engine's own goal test.</div>
+        <div class="card pop"><b>With true state:</b> 96.6 points on average over 74 tasks. Public tasks: 99 of 100 and 100 of 100.</div>
+        <div class="card pop"><b>Three uses:</b> inside the submission (planning in the twin), as referee for any policy, and as demo recorder.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide brick" id="s-synth" data-steps="1" data-trans="fade" data-node="synth">
+    <h2>Synthetic data</h2>
+    <div class="cols">
+      <div class="col">
+        <div class="card pop"><b>Expert episodes, recorded in the organisers' dataset format:</b> three cameras, state, actions, the three goal views.</div>
+        <div class="card pop"><b>Vato:</b> 4 datasets, 2,934 episodes, 52 tasks, wide variation and arm-start jitter.</div>
+        <div class="card pop"><b>Eren:</b> about 10,000 demos on 101 tasks. 70% wide profile, clutter, 15% recovery starts, noise in half of them.</div>
+      </div>
+      <div class="col">
+        <div class="card pop"><b>Aymeric:</b> 1,085 photoreal episodes, 272k frames, 388 lighting settings.</div>
+        <div class="card pop"><b>Dan:</b> 5 variants of the 90 real episodes: cleaned, people painted out, lighting and camera changes.</div>
+        <div class="card pop"><b>Recovery starts:</b> an unrecorded prefix knocks the scene off nominal, then the expert is recorded recovering.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide brick" id="s-bets" data-steps="1" data-trans="fade" data-node="bets">
+    <h2>Learned-policy bets: a dead end</h2>
+    <div class="cols">
+      <div class="col">
+        <div class="card pop"><b>Four model families:</b> SmolVLA, pi0.5, FLUX 3 Action, ACT.</div>
+        <div class="card pop"><b>Eren:</b> 67 training launches (45 SmolVLA, 22 pi0.5). On sim data: 0 of 144 episodes, contact but nothing held.</div>
+        <div class="card pop"><b>Dan:</b> FLUX full fine-tune, 7B weights. After fixing the action labels: tray 2 of 4, fixture 0 of 4.</div>
+      </div>
+      <div class="col">
+        <div class="card pop"><b>Aymeric:</b> pi0.5 full fine-tune, 4 H100s, 3 h 48 min: tray 3 of 8, fixture 0 of 4.</div>
+        <div class="card pop"><b>Lead:</b> SmolVLA on the 90 real episodes: local score 0, never submitted.</div>
+        <div class="card pop"><b>Meanwhile</b> the scripted policy was judged at 94.87. No learned policy shipped.</div>
+      </div>
+    </div>
+  </section>
+
   <!-- 9 POLICY -->
   <section class="slide brick" id="s-policy" data-steps="2" data-trans="flip" data-node="policy">
     <h2>The policy: see, rebuild, plan, replay</h2>
@@ -261,6 +308,23 @@
       <div class="col">
         <div class="card"><b>7 failure types, each with its ordered list of fixes:</b><div class="chips"><span>grasp closed on air</span><span>diverged from plan</span><span>part not seen</span><span>no progress</span><span>plan failed</span><span>conflict</span><span>idle</span></div>look again &rarr; side cameras &rarr; mesh fit &rarr; re-read the task &rarr; push &rarr; safe retreat</div>
         <div class="card"><b>The goal image settles what the words leave open.</b> That is how hidden tasks are read.</div>
+        <div class="card"><b>Switches:</b> every optional behaviour sits behind a flag, ablated one at a time.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide brick" id="s-real" data-steps="1" data-trans="fade" data-node="real">
+    <h2>Real-arm readiness</h2>
+    <div class="cols">
+      <div class="col">
+        <div class="card pop"><b>Wrist camera calibrated on real frames:</b> part error from +16.1 / +8.0 mm to -0.6 / +1.5 mm.</div>
+        <div class="card pop"><b>False parts per real frame:</b> 6.9, then 0.9, then 0.3.</div>
+        <div class="card pop"><b>Real arm detected from the gripper:</b> it starts at 0.80 in 89 of 90 real episodes, against 1.0 in simulation. A real-arm switch set follows.</div>
+      </div>
+      <div class="col">
+        <div class="card pop"><b>One frame of picture delay</b> took the fixture task from 7 of 8 to 1 of 8. Fixed back to 5 or 6 of 8.</div>
+        <div class="card pop"><b>Replay of real episodes:</b> M30 nut misread in 6 of 9, fixed 9 of 9. Phantom bolts 33 of 90 to 0.</div>
+        <div class="card pop"><b>Fixture 21 mm off nominal:</b> rehearsal 0 of 8 to 6 of 8.</div>
       </div>
     </div>
   </section>
