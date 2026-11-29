@@ -137,9 +137,9 @@ html[data-theme] .slide { background: var(--bg); }
 .node { position: relative; z-index: 1; display: grid; grid-template-columns: 4.2rem 1fr; gap: .8rem; align-items: center; text-align: left; font-family: var(--head); color: var(--fg); background: var(--panel); border: 1.5px solid var(--line); border-radius: 3rem; padding: .6rem 1rem .6rem .5rem; cursor: pointer; box-shadow: 0 1px 3px rgba(0,0,0,.12); transition: transform .2s, box-shadow .2s, border-color .2s; animation: nodeIn .6s cubic-bezier(.2,1.4,.4,1) both; }
 .node:hover { transform: translateY(-4px); border-color: var(--accent); box-shadow: 0 8px 20px rgba(0,0,0,.18); }
 .node:hover .n-ico { transform: scale(1.15); }
-.n-ico { width: 4.2rem; height: 4.2rem; border-radius: 50%; display: grid; place-items: center; font-size: 2rem; background: var(--bg2); border: 1.5px solid var(--line); transition: transform .3s; }
+.n-ico { width: 4.2rem; height: 4.2rem; border-radius: 50%; display: grid; place-items: center; font: 700 1.6rem var(--head); color: var(--dim); background: var(--bg2); border: 1.5px solid var(--line); transition: transform .3s; }
 .node b { font-size: 1.15rem; display: block; } .node span { font-size: .75rem; font-family: var(--body); opacity: .85; }
-.node.seen::after { content: "\2713  researched"; position: absolute; right: .8rem; top: -0.7rem; font-size: .65rem; background: var(--accent2); color: #fff; padding: .1em .7em; border-radius: 999px; }
+.node.seen::after { content: "researched"; position: absolute; right: .8rem; top: -0.7rem; font-size: .65rem; background: var(--accent2); color: #fff; padding: .1em .7em; border-radius: 999px; }
 @keyframes nodeIn { from { transform: translateX(-80px) scale(.6); opacity: 0; } }
 
 /* bricks */
@@ -188,7 +188,7 @@ svg text { fill: var(--dim); font-family: var(--body); }
 .stage { position: relative; background: var(--panel); color: var(--fg); border: 1.5px solid var(--line); border-radius: var(--radius); padding: .9rem; text-align: center; transition: transform .2s cubic-bezier(.2,1.7,.4,1), box-shadow .2s; }
 .stage:hover { transform: translateY(-4px); border-color: var(--accent); box-shadow: 0 8px 20px rgba(0,0,0,.18); }
 .stage i { font-style: normal; font-size: 2.2rem; display: block; } .stage b { font-family: var(--head); display: block; margin: .3rem 0; color: var(--gold); } .stage span { font-size: .85rem; line-height: 1.3; display: block; }
-.stage:not(:last-child)::after { content: "\25B6"; position: absolute; right: -1.25vw; top: 50%; transform: translateY(-50%); color: var(--gold); animation: nudge 1s infinite alternate; }
+.stage:not(:last-child)::after { content: "\2192"; position: absolute; right: -1.25vw; top: 50%; transform: translateY(-50%); color: var(--gold); animation: nudge 1s infinite alternate; }
 @keyframes nudge { to { transform: translate(4px, -50%); } }
 .chips { margin: .4rem 0; } .chips span { display: inline-block; font-size: .75rem; background: color-mix(in srgb, var(--accent) 20%, transparent); border: 1px solid var(--accent); border-radius: 999px; padding: .05em .7em; margin: .12em; }
 
@@ -213,3 +213,36 @@ svg text { fill: var(--dim); font-family: var(--body); }
 .poster-thumb span { display: block; margin-top: .5vh; font-size: .9rem; }
 .poster-thumb:hover { transform: scale(1.04); }
 #s-title:not([data-step="0"]) .poster-thumb { opacity: 0; pointer-events: none; }
+
+/* ---------- Anthropic research-figure look: mono content, grey labels, thin rounded cards, blue dashed boxes, coral highlights */
+[data-theme="anthropic"] { --body: "Fira Code", "SF Mono", Menlo, Consolas, monospace; --blue: #3d6fc4; --bluefill: #cfdcf2; --ink2: #55534e; }
+[data-theme="anthropic"] .brick h2 { justify-content: center; font-size: 2.6vw; letter-spacing: -0.02em; margin: 3vh 0 3vh; }
+[data-theme="anthropic"] .card { border: 2px solid var(--line); border-radius: 14px; box-shadow: none; font-size: 1rem; line-height: 1.45; }
+[data-theme="anthropic"] .card b, [data-theme="anthropic"] .tbl .win { color: var(--accent); font-weight: 500; }
+[data-theme="anthropic"] code { background: none; padding: 0; color: var(--blue); font-size: 1em; }
+[data-theme="anthropic"] .chart-title, [data-theme="anthropic"] .tree-head small, [data-theme="anthropic"] .hint { font-family: var(--head); font-style: normal; color: var(--dim); }
+[data-theme="anthropic"] .stage { background: var(--bluefill); border: 2px dashed var(--blue); border-radius: 14px; color: var(--blue); }
+[data-theme="anthropic"] .stage b { color: var(--fg); background: #fff; border: 2px solid var(--ink2); border-radius: 999px; font: 500 1rem var(--body); padding: .15em .6em; }
+[data-theme="anthropic"] .stage:not(:last-child)::after { color: var(--dim); animation: none; }
+[data-theme="anthropic"] .node { background: #fff; border: 2px solid var(--ink2); font-family: var(--body); box-shadow: none; }
+[data-theme="anthropic"] .node b { font-weight: 500; } [data-theme="anthropic"] .node span span { color: var(--dim); }
+[data-theme="anthropic"] .n-ico { background: var(--bluefill); border: 2px dashed var(--blue); color: var(--blue); font-family: var(--body); width: 3.2rem; height: 3.2rem; font-size: 1.2rem; }
+[data-theme="anthropic"] .node { grid-template-columns: 3.2rem 1fr; }
+[data-theme="anthropic"] #tree-lines path { stroke: var(--ink2); stroke-width: 2; }
+[data-theme="anthropic"] .tree-head { border-bottom: 0; font-size: 2.8vw; letter-spacing: -0.02em; padding-top: 4vh; }
+[data-theme="anthropic"] .stats div { background: none; border: 0; } [data-theme="anthropic"] .stats span { font-family: var(--body); }
+[data-theme="anthropic"] .chips span { background: #fff; border: 1.5px solid #e6b5a6; color: var(--accent); }
+[data-theme="anthropic"] .posters span { background: #fff; border: 1.5px solid var(--ink2); font-family: var(--body); }
+[data-theme="anthropic"] .tbl { border: 2px solid var(--line); border-radius: 14px; border-collapse: separate; border-spacing: 0; overflow: hidden; } [data-theme="anthropic"] .tbl th { background: #f5f4ee; color: var(--dim); font-weight: 400; border-bottom: 1.5px solid var(--line); }
+[data-theme="anthropic"] #nav button, [data-theme="anthropic"] .civ-btn, [data-theme="anthropic"] .link-btn { background: #fff; color: var(--fg); border: 2px solid var(--ink2); box-shadow: none; font-family: var(--body); letter-spacing: 0; }
+[data-theme="anthropic"] #strip button { background: #fff; border: 1.5px solid var(--line); font-family: var(--head); } [data-theme="anthropic"] #strip button.cur { background: var(--bluefill); color: var(--blue); border: 1.5px dashed var(--blue); }
+[data-theme="anthropic"] .chart-img { border: 2px solid var(--line); border-radius: 14px; background: var(--panel); }
+[data-theme="anthropic"] .photo { box-shadow: 0 6px 20px rgba(0,0,0,.18); } [data-theme="anthropic"] #s-viz.revealed .photo { background: var(--line); border-radius: 14px; overflow: hidden; padding: 2px; }
+[data-theme="anthropic"] .big, [data-theme="anthropic"] .names, [data-theme="anthropic"] .quote, [data-theme="anthropic"] .thanks { letter-spacing: -0.02em; font-weight: 700; }
+[data-theme="anthropic"] .names .fade { font-weight: 400; } [data-theme="anthropic"] .sub { font-family: var(--body); letter-spacing: 0; font-size: 1rem; }
+[data-theme="anthropic"] .bar-name { font-family: var(--body); font-size: .85rem; } [data-theme="anthropic"] .bar-fill { border-radius: 0 8px 8px 0; background: var(--bluefill) !important; border: 1.5px dashed var(--blue); border-left: 0; color: var(--blue); text-shadow: none; font-family: var(--body); }
+[data-theme="anthropic"] .bar-row.dave .bar-fill { background: #fbe3da !important; border: 2px solid var(--accent); border-left: 0; color: var(--accent); box-shadow: none; }
+[data-theme="anthropic"] #nav button { font: 500 1rem var(--body); padding: .5em 1.3em; border-radius: 999px; transition: background .15s, color .15s, border-color .15s; }
+[data-theme="anthropic"] #nav button:hover { transform: none; background: var(--bluefill); color: var(--blue); border: 2px dashed var(--blue); box-shadow: none; }
+[data-theme="anthropic"] #nav button:active { transform: scale(.97); }
+[data-theme="anthropic"] #count, [data-theme="anthropic"] #theme-pick, [data-theme="anthropic"] #theme { font-family: var(--body); }

@@ -467,7 +467,7 @@ const figureGeo = {
       part(BOX, '#aab3bf', [-0.108, 0.16, 0.02], [0.028, 0.1, 0.035]), part(BOX, '#aab3bf', [0.108, 0.16, 0.02], [0.028, 0.1, 0.035])]),
     merge([part(ICO, '#7ffcff', [-0.03, 0.275, 0.087], 0.016), part(ICO, '#7ffcff', [0.03, 0.275, 0.087], 0.016), part(ICO, '#ff6a55', [0, 0.42, 0], 0.02), part(BOX, '#7ffcff', [0, 0.175, 0.089], [0.035, 0.02, 0.01])])]),
 };
-const baseGeo = (rim) => merge([part(CYL(28), '#283350', [0, 0.02, 0], [0.5, 0.04, 0.5]), part(CYL(28), rim, [0, 0.012, 0], [0.54, 0.024, 0.54]), part(CYL(28), '#3a4a72', [0, 0.042, 0], [0.44, 0.004, 0.44])]);
+const baseGeo = (rim) => merge([part(new THREE.RingGeometry(0.5, 0.54, 48).rotateX(-Math.PI / 2), rim, [0, 0.02, 0])]);  // selection ring only, no filled disc
 const SPOTS = [[-0.2, 0.17], [0.2, 0.17], [-0.2, -0.2], [0.2, -0.2]];
 const makeUnit = (kind) => {
   const g = new THREE.Group(), base = mesh(baseGeo(kind === 'humans' ? TEAM : '#22c3bd')), flag = flagSprite(kind);
@@ -555,9 +555,9 @@ const clouds = [...Array(7)].map((_, i) => {
 // ---------- state, steps, camera
 const S = { running: false, idle: 0, step: -1, stepT: 0, T: 0, reveal: 0, boat: 0, walk: 0, city: 0, sel: 0, fps: 60 };
 const UMAX = PATH.length + 0.3, REST = 0.75, CITY_END = 3.2;
-const fit = () => 132 * Math.max(1, 1.55 / camera.aspect);
+const fit = () => 142 * Math.max(1, 1.55 / camera.aspect);
 const shots = [
-  () => ({ x: 0, z: -16, dist: fit(), pitch: 0.75, yaw: 0.45, shift: 0 }),
+  () => ({ x: 0, z: -13, dist: fit(), pitch: 0.75, yaw: 0.45, shift: 0 }),
   () => ({ x: LONDON.x + 1.4, z: LONDON.z + 0.3, dist: 15, pitch: 0.74, yaw: 0.52, shift: 0 }),
   () => ({ x: LONDON.x, z: LONDON.z - 0.5, dist: 12.5, pitch: 0.68, yaw: 0.36, shift: 0.15 }),
 ];

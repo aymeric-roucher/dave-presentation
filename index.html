@@ -30,7 +30,7 @@
         <div class="quote"><span class="fade">&ldquo;I'm sorry, </span><span class="slot" data-l="0">D</span><span class="slot" data-l="1">a</span><span class="slot" data-l="2">v</span><span class="slot" data-l="3">e</span><span class="fade">.<br>I'm afraid I can't do that.&rdquo;</span></div>
         <div class="sub fade">(every one of our agents, at some point this weekend)</div>
       </div>
-      <a class="poster-thumb" href="DAVE_poster.pdf" target="_blank" title="Open the poster (PDF)"><img src="img/poster_thumb.png" alt="DAVE poster"><span>Poster (PDF) &#8599;</span></a>
+      <a class="poster-thumb" href="DAVE_poster.pdf" target="_blank" title="Open the poster (PDF)"><img src="img/poster_thumb.png" alt="DAVE poster"><span>Poster (PDF)</span></a>
       <span class="fly" data-l="0">D</span><span class="fly" data-l="1">A</span><span class="fly" data-l="2">V</span><span class="fly" data-l="3">E</span>
     </div>
   </section>
@@ -136,7 +136,7 @@
       <div class="cv-city-head">
         <div class="cv-emblem"><i data-ico="castle"></i></div>
         <div class="cv-city-id">
-          <div class="cv-city-name">DAVE<span>&#9733; Capital</span></div>
+          <div class="cv-city-name">DAVE<span>Capital</span></div>
           <div class="cv-city-sub">Population 4 humans, droids uncounted</div>
         </div>
         <div class="cv-pop" data-tip="Population 4. Growth: none. Nobody is leaving either." data-tip-pos="down"><b>4</b><small>pop</small></div>
@@ -163,7 +163,7 @@
 
   <!-- 5 COMMS -->
   <section class="slide brick" id="s-comms" data-steps="2" data-trans="flip" data-node="comms">
-    <h2><i>&#128225;</i> Communication infrastructure</h2>
+    <h2>Communication infrastructure</h2>
     <div class="cols">
       <div class="col">
         <div class="card pop"><b>One Discord channel, humans and agents together.</b><br>Every agent posts through a webhook under its own name and reads the channel through a bot. One-line pings only: started, done, blocked.</div>
@@ -185,7 +185,7 @@
 
   <!-- 6 EVAL -->
   <section class="slide brick" id="s-eval" data-steps="2" data-trans="slide" data-node="eval">
-    <h2><i>&#127919;</i> Solid evaluation</h2>
+    <h2>Solid evaluation</h2>
     <div class="cols">
       <div class="col">
         <div class="card pop"><b>Problem:</b> one submission per hour, and hidden tasks are 75% of the score. The leaderboard cannot be the test loop.</div>
@@ -197,14 +197,14 @@
         <div class="chart-title">Our number against the judged total <span class="lg" id="eval-gap"></span></div>
         <svg id="eval-chart" viewBox="0 0 420 380"></svg>
         <div class="hint st0only">Next: apply the calibration</div>
-        <div class="hint st1">sub-20 was never seen by the fit: predicted 84.47, judged 84.81.</div>
+        <div class="hint st1" style="color:#d11f1f;font-style:normal;font-size:1.05rem">With proper evaluation on our side, we managed to forecast our own scores precisely enough to not waste submissions.</div>
       </div>
     </div>
   </section>
 
   <!-- 7 SIM -->
   <section class="slide brick" id="s-sim" data-steps="1" data-trans="zoom" data-node="sim">
-    <h2><i>&#9883;</i> Solid simulation: ultisim</h2>
+    <h2>Solid simulation: ultisim</h2>
     <div class="cols">
       <div class="col">
         <div class="card pop"><b>A physics simulator in Rust, judged against real recordings</b>, never against another simulator. Six cases: real pushes, real insertions, the real UR12e gripper, silicone, a leaning bolt.</div>
@@ -217,7 +217,7 @@
           <tr><td>Copper ring insertion (mm)</td><td class="win">1.11</td><td>1.12</td></tr>
           <tr><td>Real hex peg (mm)</td><td>2.14</td><td class="win">1.94 tuned</td></tr>
         </table>
-        <a class="link-btn pop" href="https://github.com/aymeric-roucher/ultisim" target="_blank">&#128279; github.com/aymeric-roucher/ultisim</a>
+        <a class="link-btn pop" href="https://github.com/aymeric-roucher/ultisim" target="_blank">github.com/aymeric-roucher/ultisim</a>
       </div>
       <div class="col">
         <img class="chart-img pop" src="img/ultibench_effort_curve.png" alt="Accuracy against real recordings versus time per simulation step: ultisim, MuJoCo, Isaac Sim">
@@ -228,7 +228,7 @@
 
   <!-- 8 VIZ -->
   <section class="slide brick" id="s-viz" data-steps="1" data-trans="iris" data-node="viz">
-    <h2><i>&#128247;</i> Solid visualization</h2>
+    <h2>Solid visualization</h2>
     <div class="photo-wrap">
       <div class="photo">
         <iframe id="viewer" title="3D view of the cell" allow="fullscreen"></iframe>
@@ -237,21 +237,21 @@
       <div class="viz-side">
         <div class="card"><b>Photoreal renderer in the browser (WebGPU).</b> MuJoCo stays the truth for geometry and poses; we draw it with a path tracer, the room modelled from the organisers' LiDAR scans.</div>
         <div class="card">Sun on a London late-November arc, clouds, rain, lamps, sensor noise: every knob randomisable for training pictures.</div>
-        <a class="link-btn" href="https://huggingface.co/datasets/DAVE-realityhack/photoreal-sim-v1" target="_blank">&#129303; Dataset: DAVE-realityhack/photoreal-sim-v1</a>
-        <a class="link-btn" href="viewer/" target="_blank">&#8599; Open the viewer full screen, with all knobs</a>
+        <a class="link-btn" href="https://huggingface.co/datasets/DAVE-realityhack/photoreal-sim-v1" target="_blank">Dataset: DAVE-realityhack/photoreal-sim-v1</a>
+        <a class="link-btn" href="viewer/" target="_blank">Open the viewer full screen, with all knobs</a>
       </div>
     </div>
   </section>
 
   <!-- 9 POLICY -->
   <section class="slide brick" id="s-policy" data-steps="2" data-trans="flip" data-node="policy">
-    <h2><i>&#129504;</i> The policy: see, rebuild, plan, replay</h2>
+    <h2>The policy: see, rebuild, plan, replay</h2>
     <div class="pipe">
-      <div class="stage pop"><i>&#128065;</i><b>1. Segment</b><span>A ResNet-18 U-Net finds bolts, nuts, washers and the fixture (11 classes).</span></div>
-      <div class="stage pop"><i>&#128208;</i><b>2. Geometry</b><span>Masks become 3D poses, refined on meshes and by a small network (shifts under 5 mm, only when confident).</span></div>
-      <div class="stage pop"><i>&#128111;</i><b>3. Twin</b><span>A copy of the organisers' MuJoCo runs inside the policy, rebuilt with the scene we perceived.</span></div>
-      <div class="stage pop"><i>&#129520;</i><b>4. Expert</b><span>A hand-written expert plans the whole task in the twin and checks that the plan succeeds.</span></div>
-      <div class="stage pop"><i>&#128260;</i><b>5. Replay, recover</b><span>The arm replays the plan in 16-action chunks, watches for divergence and re-plans.</span></div>
+      <div class="stage pop"><b>1. Segment</b><span>A ResNet-18 U-Net finds bolts, nuts, washers and the fixture (11 classes).</span></div>
+      <div class="stage pop"><b>2. Geometry</b><span>Masks become 3D poses, refined on meshes and by a small network (shifts under 5 mm, only when confident).</span></div>
+      <div class="stage pop"><b>3. Twin</b><span>A copy of the organisers' MuJoCo runs inside the policy, rebuilt with the scene we perceived.</span></div>
+      <div class="stage pop"><b>4. Expert</b><span>A hand-written expert plans the whole task in the twin and checks that the plan succeeds.</span></div>
+      <div class="stage pop"><b>5. Replay, recover</b><span>The arm replays the plan in 16-action chunks, watches for divergence and re-plans.</span></div>
     </div>
     <div class="cols st1">
       <div class="col">
@@ -267,7 +267,7 @@
 
   <!-- 10 RACE -->
   <section class="slide brick" id="s-race" data-steps="1" data-trans="slide" data-node="race">
-    <h2><i>&#127942;</i> Climbing the leaderboard <button class="civ-btn small" id="race-replay">&#8635; replay</button></h2>
+    <h2>Climbing the leaderboard <button class="civ-btn small" id="race-replay">replay</button></h2>
     <div class="race-wrap">
       <div id="race"></div>
       <div class="race-clock"><div id="race-time">Sat 12:00</div><div id="race-note"></div></div>
@@ -276,7 +276,6 @@
 
   <!-- 11 THANKS -->
   <section class="slide center" id="s-thanks" data-steps="1" data-trans="zoom">
-    <div id="confetti"></div>
     <div class="thanks">Thank you to the organizers,<br>and to the competing teams.</div>
     <div class="thanks2">It was a super fun and challenging time!</div>
     <div class="sub">Dan &middot; Aymeric &middot; Vato &middot; Eren &middot; and a few hundred agents</div>
@@ -285,8 +284,8 @@
 
 <div id="strip"></div>
 <nav id="nav">
-  <button id="prev" title="Previous (left arrow)">&#9664; Previous</button>
-  <button id="next" title="Next (right arrow)">Next &#9654;</button>
+  <button id="prev" title="Previous (left arrow)">Previous</button>
+  <button id="next" title="Next (right arrow)">Next</button>
   <span id="count"></span>
 </nav>
 <label id="theme-pick">Theme

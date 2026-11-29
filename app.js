@@ -72,24 +72,24 @@ hooks['s-map'] = { step: (i) => window.Map3D?.setStep(i) };
 
 // ---------- tech tree
 const NODES = [
-  { id: 'comms', slide: 's-comms', ico: '📡', name: 'Communication', desc: 'Discord for humans and agents', col: 1, row: 2, to: ['eval', 'sim', 'viz'] },
-  { id: 'eval', slide: 's-eval', ico: '🎯', name: 'Solid evaluation', desc: 'An internal score that predicts the judges', col: 2, row: 1, to: ['policy'] },
-  { id: 'sim', slide: 's-sim', ico: '⚛️', name: 'Solid simulation', desc: 'ultisim, closer to reality than MuJoCo', col: 2, row: 2, to: ['policy'] },
-  { id: 'viz', slide: 's-viz', ico: '📷', name: 'Solid visualization', desc: 'A photoreal twin of the room', col: 2, row: 3, to: ['policy'] },
-  { id: 'policy', slide: 's-policy', ico: '🧠', name: 'The policy', desc: 'See, rebuild, plan, replay, recover', col: 3, row: 2, to: ['race'] },
-  { id: 'race', slide: 's-race', ico: '🏆', name: 'The leaderboard', desc: 'From 14.8 to 97.4 in 24 hours', col: 4, row: 2, to: [] },
+  { id: 'comms', slide: 's-comms', name: 'Communication', desc: 'Discord for humans and agents', col: 1, row: 2, to: ['eval', 'sim', 'viz'] },
+  { id: 'eval', slide: 's-eval', name: 'Solid evaluation', desc: 'An internal score that predicts the judges', col: 2, row: 1, to: ['policy'] },
+  { id: 'sim', slide: 's-sim', name: 'Solid simulation', desc: 'ultisim, closer to reality than MuJoCo', col: 2, row: 2, to: ['policy'] },
+  { id: 'viz', slide: 's-viz', name: 'Solid visualization', desc: 'A photoreal twin of the room', col: 2, row: 3, to: ['policy'] },
+  { id: 'policy', slide: 's-policy', name: 'The policy', desc: 'See, rebuild, plan, replay, recover', col: 3, row: 2, to: ['race'] },
+  { id: 'race', slide: 's-race', name: 'The leaderboard', desc: 'From 14.8 to 97.4 in 24 hours', col: 4, row: 2, to: [] },
 ];
 const seen = new Set();
 NODES.forEach((n, i) => {
   const b = document.createElement('button'); b.className = 'node'; b.id = 'node-' + n.id;
   b.style.gridColumn = n.col; b.style.gridRow = n.row; b.style.animationDelay = `${0.3 + n.col * 0.18}s`;
-  b.innerHTML = `<span class="n-ico">${n.ico}</span><span><b>${n.name}</b><span>${n.desc}</span></span>`;
+  b.innerHTML = `<span class="n-ico">${i + 1}</span><span><b>${n.name}</b><span>${n.desc}</span></span>`;
   b.onclick = () => go(idx(n.slide));
   $('#tree').appendChild(b);
-  const s = document.createElement('button'); s.textContent = `${n.ico} ${n.name}`; s.dataset.node = n.id; s.onclick = () => go(idx(n.slide));
+  const s = document.createElement('button'); s.textContent = n.name; s.dataset.node = n.id; s.onclick = () => go(idx(n.slide));
   $('#strip').appendChild(s);
 });
-const treeBtn = document.createElement('button'); treeBtn.textContent = '🌳 Tree'; treeBtn.onclick = () => go(idx('s-tree')); $('#strip').prepend(treeBtn);
+const treeBtn = document.createElement('button'); treeBtn.textContent = 'Tree'; treeBtn.onclick = () => go(idx('s-tree')); $('#strip').prepend(treeBtn);
 function drawTreeLines() {
   const L = $('#tree-lines'); L.innerHTML = '';
   for (const n of NODES) for (const t of n.to) {
@@ -127,11 +127,14 @@ hooks['s-comms'] = {
 hooks['s-eval'] = {
   enter() {
     const c = $('#eval-chart'); c.innerHTML = '';
-    const lo = 83, hi = 97, X = (v) => 45 + (v - lo) / (hi - lo) * 360, Y = (v) => 345 - (v - lo) / (hi - lo) * 330;
-    for (let v = 84; v <= 96; v += 2) { svg('line', { x1: X(v), x2: X(v), y1: Y(lo), y2: Y(hi), stroke: 'currentColor', 'stroke-opacity': 0.08 }, c); svg('line', { x1: X(lo), x2: X(hi), y1: Y(v), y2: Y(v), stroke: 'currentColor', 'stroke-opacity': 0.08 }, c); svg('text', { x: X(v), y: 360, 'font-size': 10, 'text-anchor': 'middle' }, c).textContent = v; svg('text', { x: 38, y: Y(v) + 3, 'font-size': 10, 'text-anchor': 'end' }, c).textContent = v; }
+    const lo = 80, hi = 99, X = (v) => 45 + (v - lo) / (hi - lo) * 360, Y = (v) => 345 - (v - lo) / (hi - lo) * 330;
+    for (let v = 80; v <= 96; v += 2) { svg('line', { x1: X(v), x2: X(v), y1: Y(lo), y2: Y(hi), stroke: 'currentColor', 'stroke-opacity': 0.08 }, c); svg('line', { x1: X(lo), x2: X(hi), y1: Y(v), y2: Y(v), stroke: 'currentColor', 'stroke-opacity': 0.08 }, c); svg('text', { x: X(v), y: 360, 'font-size': 10, 'text-anchor': 'middle' }, c).textContent = v; svg('text', { x: 38, y: Y(v) + 3, 'font-size': 10, 'text-anchor': 'end' }, c).textContent = v; }
     svg('line', { x1: X(lo), y1: Y(lo), x2: X(hi), y2: Y(hi), class: 'diag' }, c);
     svg('text', { x: X(90), y: 376, 'font-size': 11, 'text-anchor': 'middle' }, c).textContent = 'our internal number';
     svg('text', { x: 12, y: Y(90), 'font-size': 11, 'text-anchor': 'middle', transform: `rotate(-90 12 ${Y(90)})` }, c).textContent = 'judged total';
+    const F = DATA.forecast, fg = svg('g', { id: 'eval-forecast', style: 'opacity:0;transition:opacity .6s 1.2s' }, c);
+    svg('circle', { cx: X(F.pred), cy: Y(F.judged), r: 9, fill: '#d11f1f', style: 'transition:none' }, fg);
+    svg('text', { x: X(F.pred) - 14, y: Y(F.judged) + 4, 'font-size': 11, 'text-anchor': 'end', style: 'fill:#d11f1f' }, fg).textContent = `${F.build}: forecast ${F.pred}, judged ${F.judged}`;
     Object.entries(DATA.eval).forEach(([b, [before, after, judged, fit]], i) => {
       const p = svg('circle', { cx: X(before), cy: Y(judged), r: 7, fill: 'var(--accent)', stroke: 'var(--bg)', 'stroke-width': 1.5 }, c);
       p.dataset.dx = X(after) - X(before); p.dataset.fit = fit;
@@ -139,7 +142,8 @@ hooks['s-eval'] = {
     });
   },
   step(i) {
-    $$('#eval-chart circle').forEach((p, k) => { p.style.transitionDelay = `${k * 0.08}s`; p.style.transform = i ? `translateX(${p.dataset.dx}px)` : 'none'; p.style.fill = i ? (p.dataset.fit === 'true' ? 'var(--accent2)' : 'var(--gold)') : 'var(--accent)'; });
+    $('#eval-forecast').style.opacity = i;
+    $$('#eval-chart > circle').forEach((p, k) => { p.style.transitionDelay = `${k * 0.08}s`; p.style.transform = i ? `translateX(${p.dataset.dx}px)` : 'none'; p.style.fill = i ? (p.dataset.fit === 'true' ? 'var(--accent2)' : 'var(--gold)') : 'var(--accent)'; });
     const v = Object.values(DATA.eval), gap = (k) => (v.reduce((a, e) => a + Math.abs(e[k] - e[2]), 0) / v.length).toFixed(2);
     $('#eval-gap').textContent = i ? `calibrated: mean gap ${gap(1)} points` : `plain mean over 32 seeds: mean gap ${gap(0)} points`;
   },
@@ -183,9 +187,6 @@ function playRace() {
 }
 hooks['s-race'] = { enter: () => setTimeout(playRace, 900), leave: () => cancelAnimationFrame(raceRaf) };
 $('#race-replay').onclick = playRace;
-
-// ---------- thanks
-$('#confetti').innerHTML = [...Array(46)].map((_, i) => `<span style="left:${(i * 37) % 100}vw;font-size:${1.2 + (i % 4) * 0.6}rem;animation-duration:${4 + (i % 7)}s;animation-delay:${-(i % 9)}s">${['🔩', '⚙️', '🤖', '🥫', '🏆'][i % 5]}</span>`).join('');
 
 // ---------- start
 const [h0, h1] = location.hash.slice(1).split('.').map(Number);
