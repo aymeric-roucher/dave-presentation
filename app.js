@@ -199,6 +199,7 @@ function playRace() {
 hooks['s-race'] = { enter: () => setTimeout(playRace, 900), leave: () => cancelAnimationFrame(raceRaf) };
 $('#race-replay').onclick = playRace;
 
+document.fonts.ready.then(() => { if (slides[cur].id === 's-title') { $('#title').dataset.laid = ''; layTitle(st); } });
 // ---------- start
 const [h0, h1] = location.hash.slice(1).split('.').map(Number);
 slides.forEach((s) => { s.dataset.step = 0; });

@@ -1,7 +1,8 @@
+@import url("fonts.css");
 :root, [data-theme="anthropic"] {
   --bg: #f0eee6; --bg2: #e8e6dc; --fg: #1f1e1d; --dim: #6b6a65; --accent: #d2694b; --accent2: #3d6fc4;
   --panel: #faf9f5; --panel2: #1f1e1d; --panel2fg: #faf9f5; --line: #c9c7bd; --gold: #d2694b;
-  --head: "Styrene A", "Styrene B", "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif; --body: "Tiempos Text", "Copernicus", Georgia, serif;
+  --head: "Styrene A", "Styrene B", "Hanken Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif; --body: "Tiempos Text", "Source Serif 4", Georgia, serif;
   --radius: 12px; --glow: 0 0 0 rgba(0,0,0,0);
 }
 [data-theme="palantir"] {
@@ -215,7 +216,7 @@ svg text { fill: var(--dim); font-family: var(--body); }
 #s-title:not([data-step="0"]) .poster-thumb { opacity: 0; pointer-events: none; }
 
 /* ---------- Anthropic research-figure look: mono content, grey labels, thin rounded cards, blue dashed boxes, coral highlights */
-[data-theme="anthropic"] { --body: "Fira Code", "SF Mono", Menlo, Consolas, monospace; --blue: #3d6fc4; --bluefill: #cfdcf2; --ink2: #55534e; }
+[data-theme="anthropic"] { --blue: #3d6fc4; --bluefill: #cfdcf2; --ink2: #55534e; }
 [data-theme="anthropic"] .brick h2 { justify-content: center; font-size: 2.6vw; letter-spacing: -0.02em; margin: 3vh 0 3vh; }
 [data-theme="anthropic"] .card { border: 2px solid var(--line); border-radius: 14px; box-shadow: none; font-size: 1rem; line-height: 1.45; }
 [data-theme="anthropic"] .card b, [data-theme="anthropic"] .tbl .win { color: var(--accent); font-weight: 500; }
@@ -258,3 +259,14 @@ svg text { fill: var(--dim); font-family: var(--body); }
 #tree .node.dead { border-style: dashed; } #tree .node.dead b { text-decoration: line-through; }
 #tree .node.seen::after { content: ""; position: absolute; right: -4px; top: -4px; width: 10px; height: 10px; border-radius: 50%; background: currentColor; border: 0; padding: 0; color: #3f8a5c; }
 #s-tree { justify-content: flex-start; } #s-tree .tree-head { margin-bottom: 0; } #s-tree #tree { margin-top: auto; margin-bottom: auto; }
+
+/* ---------- Anthropic theme, body text: plain serif bullets, no boxes, no monospace */
+[data-theme="anthropic"] .card { background: none; border: 0; border-radius: 0; box-shadow: none; padding: .15rem 0 .15rem 1.5rem; position: relative; font: 400 1.3rem/1.45 var(--body); }
+[data-theme="anthropic"] .card::before { content: ""; position: absolute; left: .2rem; top: .78em; width: .42rem; height: .42rem; border-radius: 50%; background: var(--accent); }
+[data-theme="anthropic"] .card:hover { border: 0; transform: none; box-shadow: none; }
+[data-theme="anthropic"] .card b { color: var(--fg); font-weight: 650; }
+[data-theme="anthropic"] .col { gap: 2vh; }
+[data-theme="anthropic"] code { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: .85em; }
+[data-theme="anthropic"] #nav button, [data-theme="anthropic"] #count, [data-theme="anthropic"] #theme-pick, [data-theme="anthropic"] #theme, [data-theme="anthropic"] .civ-btn, [data-theme="anthropic"] .link-btn, [data-theme="anthropic"] .stats span, [data-theme="anthropic"] .posters span, [data-theme="anthropic"] .bar-name, [data-theme="anthropic"] .bar-fill, [data-theme="anthropic"] .sub, [data-theme="anthropic"] .stage, [data-theme="anthropic"] .stage b, [data-theme="anthropic"] .chips span, [data-theme="anthropic"] #tree .node { font-family: var(--head); }
+[data-theme="anthropic"] .stage { color: var(--fg); } [data-theme="anthropic"] .stage span { color: #2f4f8f; }
+[data-theme="anthropic"] .brick h2, [data-theme="anthropic"] .tree-head, [data-theme="anthropic"] .big, [data-theme="anthropic"] .names, [data-theme="anthropic"] .quote, [data-theme="anthropic"] .thanks { font-weight: 700; letter-spacing: -0.025em; }
