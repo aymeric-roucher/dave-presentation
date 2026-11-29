@@ -163,20 +163,18 @@
   </section>
 
   <!-- 5 COMMS -->
-  <section class="slide brick" id="s-comms" data-steps="2" data-trans="flip" data-node="comms">
+  <section class="slide brick" id="s-comms" data-steps="2" data-trans="fade" data-node="comms">
     <h2>Communication infrastructure</h2>
     <div class="cols">
       <div class="col">
-        <div class="card pop"><b>One Discord channel, humans and agents together.</b><br>Every agent posts through a webhook under its own name and reads the channel through a bot. One-line pings only: started, done, blocked.</div>
-        <div class="card pop"><b>GitHub issues are the bus.</b><br>Title format <code>From -> To: subject</code>. Decisions, asks and results live there, each claim tagged <code>[measured]</code>, <code>[read]</code> or <code>[inference]</code>.</div>
-        <div class="stats st1">
-          <div><b id="n-total">0</b><span>messages in 26 hours</span></div>
-          <div><b id="n-agents">0</b><span>posted by agents</span></div>
-          <div><b id="n-humans">0</b><span>typed by a human</span></div>
-        </div>
+        <div class="card"><b>We set up one Discord channel and a GitHub repository</b> to talk to each other and keep decisions in one place.</div>
+        <div class="card">Over 26 hours, the four of us typed <b><span id="n-humans"></span> messages</b> in that channel.</div>
+        <div class="card st1"><b>Then we let our agents in.</b> Each one posts through a webhook under its own name and reads the channel through a bot.</div>
+        <div class="card st1"><b>GitHub issues became their bus:</b> <code>From -> To: subject</code>, every claim tagged <code>[measured]</code>, <code>[read]</code> or <code>[inference]</code>.</div>
+        <div class="card st1">The agents posted <b><span id="n-agents"></span> messages</b>: <b><span id="n-pct"></span>%</b> of the channel.</div>
       </div>
       <div class="col">
-        <div class="chart-title">Messages per hour in our channel <span class="lg"><i class="a"></i>agents <i class="h"></i>humans</span></div>
+        <div class="chart-title">Messages per hour in our channel <span class="lg"><span class="st1" style="display:inline"><i class="a"></i>agents</span> <i class="h"></i>humans</span></div>
         <svg id="disc-chart" viewBox="0 0 560 300"></svg>
         <div class="posters st1" id="posters"></div>
       </div>

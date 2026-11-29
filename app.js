@@ -138,11 +138,13 @@ function drawDiscord(k) {  // k = 0: humans only, on their own scale; k = 1: age
   });
 }
 hooks['s-comms'] = {
-  enter() { $('#posters').innerHTML = 'Loudest voices: ' + DATA.discord.top.map(([a, k]) => `<span>${a} <b>${k}</b></span>`).join(''); this.k = 0; drawDiscord(0); },
-  step(i) {
-    const from = this.k, to = i; tween('disc', 1100, (e) => drawDiscord(this.k = from + (to - from) * e));
-    if (i === 1) { const D = DATA.discord, h = D.humans.reduce((a, b) => a + b, 0); countUp($('#n-total'), D.total); countUp($('#n-agents'), D.total - h); countUp($('#n-humans'), h); }
+  enter() {
+    const D = DATA.discord, h = D.humans.reduce((a, b) => a + b, 0);
+    $('#posters').innerHTML = 'Loudest voices: ' + D.top.map(([a, k]) => `<span>${a} <b>${k}</b></span>`).join('');
+    $('#n-humans').textContent = h; $('#n-agents').textContent = (D.total - h).toLocaleString('en'); $('#n-pct').textContent = Math.round((D.total - h) / D.total * 100);
+    this.k = 0; drawDiscord(0);
   },
+  step(i) { const from = this.k; tween('disc', 1100, (e) => drawDiscord(this.k = from + (i - from) * e)); if (i === 1) countUp($('#n-agents'), DATA.discord.total - DATA.discord.humans.reduce((a, b) => a + b, 0)); },
 };
 
 // ---------- ultibench: the approved chart, redrawn so the curves can arrive in two beats
