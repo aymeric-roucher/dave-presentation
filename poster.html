@@ -44,7 +44,7 @@ svg text { font-family: var(--mono); fill: var(--grey); }
   <ul>
     <li><b>One Discord channel</b> for humans and agents; agents post through webhooks, one-line pings.</li>
     <li><b>GitHub issues are the bus</b>: <code>From -> To: subject</code>, claims tagged <code>[measured]</code> or <code>[inference]</code>.</li>
-    <li><b>One lane into a build</b>: diffs behind a flag, with before and after numbers.</li>
+    <li><b id="pct"></b> of the messages on our Discord were sent by agents.</li>
   </ul>
   <svg id="disc" viewBox="0 0 350 88" style="width:100%;height:84px"></svg>
   <div class="kp"><div><span class="big" id="k1"></span>messages, 26 h</div><div><span class="big" id="k2"></span>by agents</div><div><span class="big" id="k3"></span>by humans</div></div>
@@ -63,7 +63,7 @@ svg text { font-family: var(--mono); fill: var(--grey); }
 </div>
 
 <div class="frame" style="left:1030px;top:112px;width:624px;height:360px">
-  <h2>Solid simulation: ultisim</h2><div class="lead">We built from scratch, in Rust, a simulator that mogs MuJoCo and Isaac Sim</div>
+  <h2>Solid simulation: ultisim</h2><div class="lead" style="font-size:13px">We built from scratch, in Rust, a simulator that mogs MuJoCo and Isaac Sim</div>
   <img src="img/ultibench_effort_curve.png" style="height:262px;margin:0 auto;border:0">
   <p style="margin:2px 0 0;text-align:center"><b>github.com/aymeric-roucher/ultisim</b></p>
 </div>
@@ -145,7 +145,7 @@ D.agents.forEach((a, i) => { const bw = 350 / n, h = D.humans[i];
   S('rect', { x: i * bw + 1, y: 76 - (a + h) / mx * 72, width: bw - 2, height: h / mx * 72, fill: '#d2694b' }, dc);
   if (i % 6 === 2) S('text', { x: i * bw, y: 87, 'font-size': 8 }, dc).textContent = `${i < 14 ? 'Sat' : 'Sun'} ${(10 + i) % 24}h`; });
 S('text', { x: 2, y: 9, 'font-size': 9 }, dc).textContent = 'messages per hour (blue: agents, coral: humans)';
-const hs = D.humans.reduce((a, b) => a + b, 0); k1.textContent = D.total.toLocaleString('en'); k2.textContent = (D.total - hs).toLocaleString('en'); k3.textContent = hs;
+const hs = D.humans.reduce((a, b) => a + b, 0); k1.textContent = D.total.toLocaleString('en'); k2.textContent = (D.total - hs).toLocaleString('en'); k3.textContent = hs; pct.textContent = Math.round((D.total - hs) / D.total * 100) + '%';
 // eval
 const ev = document.getElementById('ev'), X = (v) => 30 + (v - 83) / 14 * 195, Y = (v) => 212 - (v - 83) / 14 * 200, E = Object.entries(DATA.eval);
 for (let v = 84; v <= 96; v += 4) { S('text', { x: X(v), y: 226, 'font-size': 9, 'text-anchor': 'middle' }, ev).textContent = v; S('text', { x: 26, y: Y(v) + 3, 'font-size': 9, 'text-anchor': 'end' }, ev).textContent = v; S('line', { x1: X(v), x2: X(v), y1: Y(83), y2: Y(97), stroke: '#0001' }, ev); S('line', { x1: X(83), x2: X(97), y1: Y(v), y2: Y(v), stroke: '#0001' }, ev); }
