@@ -76,7 +76,7 @@ svg text { font-family: var(--mono); fill: var(--grey); }
 <div class="node" id="n-sim" style="left:700px;top:570px"><i>&#9883;</i><b>Solid simulation<small>ultisim against MuJoCo</small></b></div>
 <div class="node" id="n-viz" style="left:440px;top:635px"><i>&#128247;</i><b>Solid visualization<small>a photoreal twin of the room</small></b></div>
 <div class="node" id="n-pol" style="left:1040px;top:570px"><i>&#129504;</i><b>The policy<small>see, rebuild, plan, replay, recover</small></b></div>
-<div class="node" id="n-lb" style="left:1390px;top:570px"><i>&#127942;</i><b>The leaderboard<small>14.8 to 97.4 in 24 hours</small></b></div>
+<div class="node" id="n-lb" style="left:1390px;top:570px"><i>&#127942;</i><b>The leaderboard<small>14.8 to 97.6 in 24 hours</small></b></div>
 
 <div class="frame" id="f-viz" style="left:30px;top:722px;width:500px;height:434px">
   <h2>Solid visualization</h2><div class="lead">Is this a photo of the room? <b>No: a 3D render.</b></div>
@@ -152,7 +152,7 @@ const ev = document.getElementById('ev'), X = (v) => 30 + (v - 80) / 19 * 195, Y
 for (let v = 80; v <= 96; v += 4) { S('text', { x: X(v), y: 226, 'font-size': 9, 'text-anchor': 'middle' }, ev).textContent = v; S('text', { x: 26, y: Y(v) + 3, 'font-size': 9, 'text-anchor': 'end' }, ev).textContent = v; S('line', { x1: X(v), x2: X(v), y1: Y(80), y2: Y(99), stroke: '#0001' }, ev); S('line', { x1: X(80), x2: X(99), y1: Y(v), y2: Y(v), stroke: '#0001' }, ev); }
 S('line', { x1: X(80), y1: Y(80), x2: X(99), y2: Y(99), stroke: '#6b6a65', 'stroke-dasharray': '4 3' }, ev);
 E.forEach(([b, [bf, af, j]]) => { S('line', { x1: X(bf), x2: X(af), y1: Y(j), y2: Y(j), stroke: '#d2694b', 'stroke-opacity': .5 }, ev); S('circle', { cx: X(bf), cy: Y(j), r: 3.5, fill: 'none', stroke: '#d2694b', 'stroke-width': 1.5 }, ev); S('circle', { cx: X(af), cy: Y(j), r: 4.5, fill: '#3d6fc4' }, ev); });
-{ const F = DATA.forecast, red = '#d11f1f'; S('circle', { cx: X(F.pred), cy: Y(F.judged), r: 5.5, fill: red }, ev); S('text', { x: X(F.pred) - 9, y: Y(F.judged) + 2, 'font-size': 8.5, 'text-anchor': 'end', style: 'fill:#d11f1f' }, ev).textContent = `forecast ${F.pred}`; S('text', { x: X(F.pred) - 9, y: Y(F.judged) + 12, 'font-size': 8.5, 'text-anchor': 'end', style: 'fill:#d11f1f' }, ev).textContent = `judged ${F.judged}`; }
+{ const F = DATA.forecast, red = '#d11f1f'; S('circle', { cx: X(F.pred), cy: Y(F.judged), r: 5.5, fill: red }, ev); S('text', { x: X(F.pred) - 9, y: Y(F.judged) + 2, 'font-size': 8.5, 'text-anchor': 'end', style: 'fill:#d11f1f' }, ev).textContent = `forecast ${F.pred}`; S('text', { x: X(F.pred) - 9, y: Y(F.judged) + 12, 'font-size': 8.5, 'text-anchor': 'end', style: 'fill:#d11f1f' }, ev).textContent = `judged ${F.judged}, error 0.00`; }
 S('text', { x: 131, y: 238, 'font-size': 9.5, 'text-anchor': 'middle' }, ev).textContent = 'ours (ring: raw, dot: calibrated)';
 S('text', { x: 8, y: 110, 'font-size': 9.5, 'text-anchor': 'middle', transform: 'rotate(-90 8 110)' }, ev).textContent = 'judged total';
 const gap = (k) => (E.reduce((a, [, e]) => a + Math.abs(e[k] - e[2]), 0) / E.length).toFixed(2);

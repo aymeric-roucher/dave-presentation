@@ -77,7 +77,7 @@ const NODES = [
   { id: 'sim', slide: 's-sim', name: 'Solid simulation', desc: 'ultisim, closer to reality than MuJoCo', col: 2, row: 2, to: ['policy'] },
   { id: 'viz', slide: 's-viz', name: 'Solid visualization', desc: 'A photoreal twin of the room', col: 2, row: 3, to: ['policy'] },
   { id: 'policy', slide: 's-policy', name: 'The policy', desc: 'See, rebuild, plan, replay, recover', col: 3, row: 2, to: ['race'] },
-  { id: 'race', slide: 's-race', name: 'The leaderboard', desc: 'From 14.8 to 97.4 in 24 hours', col: 4, row: 2, to: [] },
+  { id: 'race', slide: 's-race', name: 'The leaderboard', desc: 'From 14.8 to 97.6 in 24 hours', col: 4, row: 2, to: [] },
 ];
 const seen = new Set();
 NODES.forEach((n, i) => {
@@ -134,7 +134,7 @@ hooks['s-eval'] = {
     svg('text', { x: 12, y: Y(90), 'font-size': 11, 'text-anchor': 'middle', transform: `rotate(-90 12 ${Y(90)})` }, c).textContent = 'judged total';
     const F = DATA.forecast, fg = svg('g', { id: 'eval-forecast', style: 'opacity:0;transition:opacity .6s 1.2s' }, c);
     svg('circle', { cx: X(F.pred), cy: Y(F.judged), r: 9, fill: '#d11f1f', style: 'transition:none' }, fg);
-    svg('text', { x: X(F.pred) - 14, y: Y(F.judged) + 4, 'font-size': 11, 'text-anchor': 'end', style: 'fill:#d11f1f' }, fg).textContent = `${F.build}: forecast ${F.pred}, judged ${F.judged}`;
+    svg('text', { x: X(F.pred) - 14, y: Y(F.judged) + 4, 'font-size': 11, 'text-anchor': 'end', style: 'fill:#d11f1f' }, fg).textContent = `${F.build}: forecast ${F.pred}, judged ${F.judged}, error 0.00`;
     Object.entries(DATA.eval).forEach(([b, [before, after, judged, fit]], i) => {
       const p = svg('circle', { cx: X(before), cy: Y(judged), r: 7, fill: 'var(--accent)', stroke: 'var(--bg)', 'stroke-width': 1.5 }, c);
       p.dataset.dx = X(after) - X(before); p.dataset.fit = fit;
