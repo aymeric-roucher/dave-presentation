@@ -281,3 +281,8 @@ svg text { fill: var(--dim); font-family: var(--body); }
 .race-clock { left: 0; top: 0; right: auto; bottom: auto; text-align: left; display: flex; align-items: baseline; gap: 1.5rem; }
 #race-time { font-size: 2.6vw; } #race-note { max-width: none; min-height: 0; }
 #race { inset: 8.5vh 6vw 0 0; }
+/* no pill shapes: moderate corner radius everywhere */
+#strip button, [data-theme="anthropic"] #strip button { border-radius: 10px; }
+#nav button, [data-theme="anthropic"] #nav button { border-radius: 16px; }
+#tree .node, [data-theme="anthropic"] #tree .node { border-radius: 14px; }
+.civ-btn, .link-btn, .posters span, .chips span, [data-theme="anthropic"] .stage b { border-radius: 10px; }
