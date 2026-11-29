@@ -118,21 +118,62 @@ function updateStrip() {
 
 // ---------- comms
 function countUp(el, to) { const t0 = performance.now(); (function f(t) { const k = Math.min(1, (t - t0) / 1200); el.textContent = Math.round(to * (1 - (1 - k) ** 3)).toLocaleString('en'); if (k < 1) requestAnimationFrame(f); })(t0); }
+const tweens = {};
+function tween(key, ms, fn) {  // one running tween per key; fn(k) with k eased from 0 to 1
+  cancelAnimationFrame(tweens[key]); const t0 = performance.now();
+  (function f(t) { const u = Math.min(1, (t - t0) / ms); fn(u < 0.5 ? 2 * u * u : 1 - (-2 * u + 2) ** 2 / 2); if (u < 1) tweens[key] = requestAnimationFrame(f); })(t0);
+}
+const INK = '#1F1E1D', SOFT = '#6B6A66';
+function drawDiscord(k) {  // k = 0: humans only, on their own scale; k = 1: agents too, axis grown to fit
+  const D = DATA.discord, c = $('#disc-chart'); c.innerHTML = '';
+  const n = D.agents.length, maxH = Math.max(...D.humans), maxAll = Math.max(...D.agents.map((a, i) => a + D.humans[i]));
+  const max = (maxH * 1.25) * (1 - k) + maxAll * 1.05 * k, W = 560, H = 300, pad = 34, bw = (W - pad) / n, sy = (H - 45) / max, y0 = H - 25;
+  const step = [2, 5, 10, 25, 50].find((s) => max / s <= 6);
+  for (let v = 0; v <= max; v += step) { const y = y0 - v * sy; svg('line', { x1: pad, x2: W, y1: y, y2: y, stroke: INK, 'stroke-opacity': v ? 0.1 : 1 }, c); svg('text', { x: pad - 6, y: y + 3.5, 'font-size': 10, 'text-anchor': 'end' }, c).textContent = v; }
+  D.agents.forEach((a, i) => {
+    const h = D.humans[i], x = pad + i * bw + 1.5, ah = a * k * sy;
+    svg('rect', { x, y: y0 - ah, width: bw - 3, height: ah, fill: 'var(--accent2)' }, c);
+    svg('rect', { x, y: y0 - ah - h * sy, width: bw - 3, height: h * sy, fill: 'var(--accent)' }, c);
+    if (i % 3 === 2 && i < n - 1) svg('text', { x: x + bw / 2, y: H - 9, 'font-size': 10, 'text-anchor': 'middle' }, c).textContent = `${i < 14 ? 'Sat' : 'Sun'} ${String((10 + i) % 24).padStart(2, '0')}h`;
+  });
+}
 hooks['s-comms'] = {
-  enter() {
-    const D = DATA.discord, c = $('#disc-chart'); c.innerHTML = '';
-    const n = D.agents.length, max = Math.max(...D.agents.map((a, i) => a + D.humans[i])), W = 560, H = 300, pad = 30, bw = (W - pad) / n, sy = (H - 40) / max;
-    for (let v = 0; v <= max; v += 25) { const y = H - 25 - v * sy; svg('line', { x1: pad, x2: W, y1: y, y2: y, stroke: 'currentColor', 'stroke-opacity': 0.12 }, c); svg('text', { x: pad - 4, y: y + 3, 'font-size': 9, 'text-anchor': 'end' }, c).textContent = v; }
-    D.agents.forEach((a, i) => {
-      const h = D.humans[i], x = pad + i * bw + 1.5, d = `${0.6 + i * 0.04}s`;
-      svg('rect', { x, y: H - 25 - a * sy, width: bw - 3, height: a * sy, fill: 'var(--accent2)', rx: 2 }, c).style.animationDelay = d;
-      svg('rect', { x, y: H - 25 - (a + h) * sy, width: bw - 3, height: h * sy, fill: 'var(--accent)', rx: 2 }, c).style.animationDelay = d;
-      const hr = (10 + i) % 24; if (i % 3 === 2 && i < n - 1) svg('text', { x: x + bw / 2, y: H - 12, 'font-size': 9, 'text-anchor': 'middle' }, c).textContent = `${i < 14 ? 'Sat' : 'Sun'} ${String(hr).padStart(2, '0')}h`;
-    });
-    $('#posters').innerHTML = 'Loudest voices: ' + D.top.map(([a, k]) => `<span>${a} <b>${k}</b></span>`).join('');
+  enter() { $('#posters').innerHTML = 'Loudest voices: ' + DATA.discord.top.map(([a, k]) => `<span>${a} <b>${k}</b></span>`).join(''); this.k = 0; drawDiscord(0); },
+  step(i) {
+    const from = this.k, to = i; tween('disc', 1100, (e) => drawDiscord(this.k = from + (to - from) * e));
+    if (i === 1) { const D = DATA.discord, h = D.humans.reduce((a, b) => a + b, 0); countUp($('#n-total'), D.total); countUp($('#n-agents'), D.total - h); countUp($('#n-humans'), h); }
   },
-  step(i) { if (i === 1) { const D = DATA.discord, h = D.humans.reduce((a, b) => a + b, 0); countUp($('#n-total'), D.total); countUp($('#n-agents'), D.total - h); countUp($('#n-humans'), h); } },
 };
+
+// ---------- ultibench: the approved chart, redrawn so the curves can arrive in two beats
+const UBC = { ultisim: '#E8603C', MuJoCo: '#6F6E69', 'Isaac Sim': '#1FA67A' };
+function drawUB(k) {  // k = 0: MuJoCo and Isaac Sim on their own axes; k = 1: axes widened, ultisim drawn
+  const c = $('#ub-chart'); c.innerHTML = '';
+  const L = 90, R = 1060, T = 90, B = 520, mix = (a, b) => a + (b - a) * Math.min(1, k * 1.6);
+  const x0 = Math.log10(mix(0.2, 0.08)), x1 = Math.log10(25), ylo = mix(30, 0), yhi = mix(92, 105);
+  const X = (v) => L + (Math.log10(v) - x0) / (x1 - x0) * (R - L), Y = (v) => B - (v - ylo) / (yhi - ylo) * (B - T);
+  svg('rect', { x: 0, y: 0, width: 1100, height: 600, rx: 14, fill: '#FAF9F5' }, c);
+  svg('text', { x: 40, y: 44, 'font-size': 20, 'font-weight': 700, style: `fill:${INK}` }, c).textContent = 'UltiBench';
+  svg('text', { x: 1060, y: 44, 'font-size': 14, 'text-anchor': 'end' }, c).textContent = 'Accuracy vs compute time';
+  for (let v = 0; v <= 100; v += 20) if (v >= ylo && v <= yhi) { svg('line', { x1: L, x2: R, y1: Y(v), y2: Y(v), stroke: INK, 'stroke-opacity': 0.08 }, c); svg('text', { x: L - 12, y: Y(v) + 5, 'font-size': 15, 'text-anchor': 'end', style: `fill:${INK}` }, c).textContent = v; }
+  for (const v of [0.1, 1, 10]) if (Math.log10(v) >= x0) { svg('line', { x1: X(v), x2: X(v), y1: B, y2: B + 7, stroke: INK }, c); svg('text', { x: X(v), y: B + 26, 'font-size': 15, 'text-anchor': 'middle', style: `fill:${INK}` }, c).textContent = v; }
+  svg('path', { d: `M${L},${T - 10} V${B} H${R}`, fill: 'none', stroke: INK, 'stroke-width': 1.3 }, c);
+  svg('text', { x: (L + R) / 2, y: 572, 'font-size': 15, 'text-anchor': 'middle' }, c).textContent = 'Time per simulation step (ms, log scale)';
+  svg('text', { x: 30, y: (T + B) / 2, 'font-size': 15, 'text-anchor': 'middle', transform: `rotate(-90 30 ${(T + B) / 2})` }, c).textContent = 'Accuracy against real recordings (%)';
+  const show = k > 0.6 ? (k - 0.6) / 0.4 : 0;  // ultisim is drawn left to right once the axes have moved
+  const sims = ['MuJoCo', 'Isaac Sim', 'ultisim'];
+  sims.forEach((s, si) => {
+    const lx = 400 + si * 130, on = s !== 'ultisim' || show > 0;
+    svg('circle', { cx: lx, cy: 72, r: 6, fill: UBC[s], stroke: INK, 'fill-opacity': on ? 1 : 0.15, 'stroke-opacity': on ? 1 : 0.2 }, c);
+    svg('text', { x: lx + 12, y: 77, 'font-size': 15, 'font-weight': 700, style: `fill:${INK}`, 'fill-opacity': on ? 1 : 0.25 }, c).textContent = s;
+    if (!on) return;
+    const pts = DATA.ultibench[s], reach = s === 'ultisim' ? show * (pts.length - 1) : pts.length;
+    const seg = pts.map(([x, y], i) => { if (i <= reach) return [X(x), Y(y)]; const p = pts[i - 1], f = reach - (i - 1); return f > 0 ? [X(p[0]) + (X(x) - X(p[0])) * f, Y(p[1]) + (Y(y) - Y(p[1])) * f] : null; }).filter(Boolean);
+    svg('polyline', { points: seg.map((p) => p.join(',')).join(' '), fill: 'none', stroke: UBC[s], 'stroke-width': 3.2, 'stroke-linejoin': 'round' }, c);
+    pts.forEach(([x, y, lab], i) => { if (i > reach) return; svg('circle', { cx: X(x), cy: Y(y), r: 8, fill: UBC[s], stroke: INK, 'stroke-width': 1.3 }, c); svg('text', { x: X(x), y: Y(y) + (s === 'MuJoCo' ? 28 : -16), 'font-size': 14, 'text-anchor': 'middle', style: `fill:${INK}` }, c).textContent = lab; });
+  });
+}
+hooks['s-sim'] = { enter() { this.k = 0; drawUB(0); }, step(i) { const from = this.k; tween('ub', 1800, (e) => drawUB(this.k = from + (i - from) * e)); } };
 
 // ---------- eval
 hooks['s-eval'] = {

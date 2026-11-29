@@ -270,3 +270,10 @@ svg text { fill: var(--dim); font-family: var(--body); }
 [data-theme="anthropic"] #nav button, [data-theme="anthropic"] #count, [data-theme="anthropic"] #theme-pick, [data-theme="anthropic"] #theme, [data-theme="anthropic"] .civ-btn, [data-theme="anthropic"] .link-btn, [data-theme="anthropic"] .stats span, [data-theme="anthropic"] .posters span, [data-theme="anthropic"] .bar-name, [data-theme="anthropic"] .bar-fill, [data-theme="anthropic"] .sub, [data-theme="anthropic"] .stage, [data-theme="anthropic"] .stage b, [data-theme="anthropic"] .chips span, [data-theme="anthropic"] #tree .node { font-family: var(--head); }
 [data-theme="anthropic"] .stage { color: var(--fg); } [data-theme="anthropic"] .stage span { color: #2f4f8f; }
 [data-theme="anthropic"] .brick h2, [data-theme="anthropic"] .tree-head, [data-theme="anthropic"] .big, [data-theme="anthropic"] .names, [data-theme="anthropic"] .quote, [data-theme="anthropic"] .thanks { font-weight: 700; letter-spacing: -0.025em; }
+
+/* ---------- charts share the look of the UltiBench figure */
+#ub-chart { flex: 1; min-height: 0; width: 100%; margin-bottom: 1.5vh; }
+#ub-chart text, #disc-chart text, #eval-chart text { font-family: var(--head); }
+#disc-chart rect { animation: none; }
+#nav button, [data-theme="anthropic"] #nav button { font-size: 1.45rem; padding: .55em 1.5em; }
+#nav { gap: .8rem; bottom: 3vh; }

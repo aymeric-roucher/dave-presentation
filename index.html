@@ -169,7 +169,6 @@
       <div class="col">
         <div class="card pop"><b>One Discord channel, humans and agents together.</b><br>Every agent posts through a webhook under its own name and reads the channel through a bot. One-line pings only: started, done, blocked.</div>
         <div class="card pop"><b>GitHub issues are the bus.</b><br>Title format <code>From -> To: subject</code>. Decisions, asks and results live there, each claim tagged <code>[measured]</code>, <code>[read]</code> or <code>[inference]</code>.</div>
-        <div class="card pop"><b>One lane into a build.</b><br>Teammates' changes arrive as diffs behind a flag that is off by default, with before and after numbers. The lead agent applies them before each gate.</div>
         <div class="stats st1">
           <div><b id="n-total">0</b><span>messages in 26 hours</span></div>
           <div><b id="n-agents">0</b><span>posted by agents</span></div>
@@ -203,27 +202,10 @@
   </section>
 
   <!-- 7 SIM -->
-  <section class="slide brick" id="s-sim" data-steps="1" data-trans="zoom" data-node="sim">
+  <section class="slide brick" id="s-sim" data-steps="2" data-trans="fade" data-node="sim">
     <h2>Solid simulation: ultisim</h2>
-    <div class="cols">
-      <div class="col">
-        <div class="card pop"><b>A physics simulator in Rust, judged against real recordings</b>, never against another simulator. Six cases: real pushes, real insertions, the real UR12e gripper, silicone, a leaning bolt.</div>
-        <table class="tbl pop">
-          <tr><th>test error (lower is better)</th><th>ultisim</th><th>MuJoCo</th></tr>
-          <tr><td>UR12e gripper opening</td><td class="win">0.016</td><td>0.049</td></tr>
-          <tr><td>MIT Push (mm)</td><td class="win">1.51</td><td>2.04</td></tr>
-          <tr><td>Silicone stretch (relative force)</td><td class="win">0.18</td><td>1.29</td></tr>
-          <tr><td>Leaning bolt drift in 60 s (deg)</td><td class="win">0.0000035</td><td>0.126 tuned, 54 default</td></tr>
-          <tr><td>Copper ring insertion (mm)</td><td class="win">1.11</td><td>1.12</td></tr>
-          <tr><td>Real hex peg (mm)</td><td>2.14</td><td class="win">1.94 tuned</td></tr>
-        </table>
-        <a class="link-btn pop" href="https://github.com/aymeric-roucher/ultisim" target="_blank">github.com/aymeric-roucher/ultisim</a>
-      </div>
-      <div class="col">
-        <img class="chart-img pop" src="img/ultibench_effort_curve.png" alt="Accuracy against real recordings versus time per simulation step: ultisim, MuJoCo, Isaac Sim">
-        <div class="hint">ultisim at its lowest effort is closer to reality than MuJoCo and Isaac Sim at their highest, at CPU speed.</div>
-      </div>
-    </div>
+    <svg id="ub-chart" viewBox="0 0 1100 600"></svg>
+    <a class="link-btn st1" style="align-self:center" href="https://github.com/aymeric-roucher/ultisim" target="_blank">github.com/aymeric-roucher/ultisim</a>
   </section>
 
   <!-- 8 VIZ -->
