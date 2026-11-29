@@ -202,6 +202,9 @@ hooks['s-eval'] = {
 // ---------- viewer (loaded one slide ahead, dropped when far so the path tracer does not eat the GPU)
 function manageViewer() {
   const f = $('#viewer'), near = ['s-comms', 's-eval', 's-sim', 's-viz', 's-expert'].includes(slides[cur].id), want = near ? 'viewer/index.html' : 'about:blank';
+  // the path tracer only runs while its slide is on screen and the fade is over: rendering behind other slides made every transition stutter
+  clearTimeout(manageViewer.t); const show = slides[cur].id === 's-viz', setPaused = (v) => { const w = f.contentWindow; if (w) w.simPaused = v; };
+  if (show) manageViewer.t = setTimeout(() => setPaused(false), 700); else setPaused(true);
   $('#s-viz').classList.toggle('warm', near);  // laid out but invisible while preloading: started at size zero, the renderer never recovers
   if (f.dataset.src !== want) { f.dataset.src = want; f.src = want; }
 }
@@ -213,7 +216,7 @@ setInterval(() => {
   $('#viewer-status').textContent = ready ? '' : viewerDead ? 'The 3D view needs WebGPU: open this page in Chrome or Edge. Showing a still.' : $('#viewer').dataset.src === 'viewer/index.html' ? 'loading the 3D view...' : '';
 }, 300);
 // the first click or drag on the fake photo reveals the rest of the slide
-$('#viewer').addEventListener('load', (e) => { const w = e.target.contentWindow; w.addEventListener('pointerdown', () => $('#s-viz').classList.add('revealed')); w.addEventListener('error', () => { viewerDead = true; }); w.addEventListener('unhandledrejection', () => { viewerDead = true; }); });
+$('#viewer').addEventListener('load', (e) => { const w = e.target.contentWindow; w.addEventListener('pointerdown', () => $('#s-viz').classList.add('revealed')); w.simPaused = slides[cur].id !== 's-viz'; w.addEventListener('error', () => { viewerDead = true; }); w.addEventListener('unhandledrejection', () => { viewerDead = true; }); });
 $('#viewer-still').addEventListener('pointerdown', () => $('#s-viz').classList.add('revealed'));
 hooks['s-viz'] = { enter: () => $('#s-viz').classList.remove('revealed') };
 
