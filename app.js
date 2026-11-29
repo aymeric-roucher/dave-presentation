@@ -152,7 +152,7 @@ const UBC = { ultisim: '#E8603C', MuJoCo: '#6F6E69', 'Isaac Sim': '#1FA67A' };
 function drawUB(k) {  // k = 0: MuJoCo and Isaac Sim on their own axes; k = 1: axes widened, ultisim drawn
   const c = $('#ub-chart'); c.innerHTML = '';
   const L = 90, R = 1060, T = 90, B = 520, mix = (a, b) => a + (b - a) * Math.min(1, k * 1.6);
-  const x0 = Math.log10(mix(0.2, 0.08)), x1 = Math.log10(25), ylo = mix(30, 0), yhi = mix(92, 105);
+  const x0 = Math.log10(mix(0.2, 0.08)), x1 = Math.log10(25), ylo = 0, yhi = mix(88, 105);  // the bottom of the axis never moves: only the top grows to fit ultisim
   const X = (v) => L + (Math.log10(v) - x0) / (x1 - x0) * (R - L), Y = (v) => B - (v - ylo) / (yhi - ylo) * (B - T);
   svg('rect', { x: 0, y: 0, width: 1100, height: 600, rx: 14, fill: '#FAF9F5' }, c);
   svg('text', { x: 40, y: 44, 'font-size': 20, 'font-weight': 700, style: `fill:${INK}` }, c).textContent = 'UltiBench';
