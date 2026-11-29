@@ -82,7 +82,7 @@ const NODES = [  // same layout and colours as the poster (design space 1684 x 3
 const NW = 240, NH = 68, TW = 1684, TH = 368;
 const seen = new Set();
 NODES.forEach((n) => {
-  const b = document.createElement('button'); b.className = 'node' + (n.dead ? ' dead' : '') + (n.w ? ' big' : ''); b.id = 'node-' + n.id;
+  const b = document.createElement('button'); b.className = 'node' + (n.dead ? ' dead' : '') + (n.w ? ' wide' : ''); b.id = 'node-' + n.id;
   Object.assign(b.style, { left: `${n.x / TW * 100}%`, top: `${n.y / TH * 100}%`, width: `${(n.w ?? NW) / TW * 100}%`, height: `${(n.h ?? NH) / TH * 100}%`, borderColor: n.c[0], background: n.c[1] });
   b.innerHTML = `<b>${n.name}</b><span>${n.desc}</span>`;
   b.onclick = () => go(idx(n.slide));
