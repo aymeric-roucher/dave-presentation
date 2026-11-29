@@ -294,3 +294,4 @@ svg text { fill: var(--dim); font-family: var(--body); }
 /* leaderboard race: one colour per team, solid; DAVE is the dashed one */
 .bar-fill, [data-theme="anthropic"] .bar-fill { background: var(--tc) !important; border: 0; color: #fff; text-shadow: none; border-radius: 0 8px 8px 0; }
 .bar-row.dave .bar-fill, [data-theme="anthropic"] .bar-row.dave .bar-fill { background: #fbe3da !important; border: 2.5px dashed var(--accent); border-left: 0; color: var(--accent); box-shadow: none; }
+[data-theme="anthropic"] #nav button:hover { border: 2px solid var(--fg); background: var(--bg2); color: var(--fg); }
