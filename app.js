@@ -213,7 +213,7 @@ let viewerDead = !navigator.gpu;  // the path tracer needs WebGPU: without it th
 setInterval(() => {
   const w = $('#viewer').contentWindow, ready = !!(w && w.simReady && w.simDrawn > 5 && !w.simPaused);  // the still stays until live frames are actually being drawn
   $('#viewer-still').classList.toggle('gone', ready);
-  $('#viewer-status').textContent = ready ? '' : viewerDead ? 'The 3D view needs WebGPU: open this page in Chrome or Edge. Showing a still.' : $('#viewer').dataset.src === 'viewer/index.html' ? 'loading the 3D view...' : '';
+  $('#viewer-status').textContent = !ready && viewerDead && $('#s-viz').classList.contains('revealed') ? 'The 3D view needs WebGPU: open this page in Chrome or Edge. Showing a still.' : '';  // nothing while the photo joke is on: any status text would spoil it
 }, 300);
 // the first click or drag on the fake photo reveals the rest of the slide
 $('#viewer').addEventListener('load', (e) => { const w = e.target.contentWindow; w.addEventListener('pointerdown', () => $('#s-viz').classList.add('revealed')); w.simPaused = slides[cur].id !== 's-viz'; w.addEventListener('error', () => { viewerDead = true; }); w.addEventListener('unhandledrejection', () => { viewerDead = true; }); });
