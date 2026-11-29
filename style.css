@@ -345,3 +345,4 @@ html { font-size: 1.111vw; }
 #tree .node.wide { border-width: 3px; } #tree .node.wide b { font-size: 1.6vw; font-weight: 700; } #tree .node.wide span { font-size: .95vw; }
 #viewer-status { position: absolute; left: 0; right: 0; top: 1.2rem; text-align: center; font: 500 .95rem var(--head); color: #fff; text-shadow: 0 1px 4px #000; pointer-events: none; z-index: 3; }
 #viewer-still:not(.gone) { pointer-events: auto; }
+.slide.warm:not(.on):not(.out) { display: flex; visibility: hidden; pointer-events: none; z-index: 0; }
