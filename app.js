@@ -75,15 +75,15 @@ const NODES = [  // same layout and colours as the poster (design space 1684 x 3
   { id: 'expert', slide: 's-expert', name: 'Scripted expert', desc: 'plans every task', x: 410, y: 100, c: ['#8a6a2f', '#f3ead8'], to: ['policy', 'synth'] },
   { id: 'synth', slide: 's-synth', name: 'Synthetic data', desc: 'expert demos at scale', x: 730, y: 300, c: ['#3f8a5c', '#e1f0e6'], to: ['bets'] },
   { id: 'bets', slide: 's-bets', name: 'Learned policies', desc: 'dead end', x: 1050, y: 300, c: ['#7d7b74', '#ebe9e2'], to: [], dead: true },
-  { id: 'policy', slide: 's-policy', name: 'The policy', desc: 'MoS: Mixture of Stuff', x: 730, y: 100, c: ['#b07a1c', '#f6ecd6'], to: ['real'] },
+  { id: 'policy', slide: 's-policy', name: 'The policy', desc: 'MoS: Mixture of Stuff', x: 705, y: 80, w: 290, h: 108, c: ['#b07a1c', '#f6ecd6'], to: ['real'] },
   { id: 'real', slide: 's-real', name: 'Real-arm readiness', desc: 'calibrated on real frames', x: 1050, y: 200, c: ['#b0487a', '#f6e3ec'], to: ['race'] },
   { id: 'race', slide: 's-race', name: 'The leaderboard', desc: 'rank 2 of 21', x: 1370, y: 150, c: ['#2b8a94', '#dff0f1'], to: [] },
 ];
 const NW = 240, NH = 68, TW = 1684, TH = 368;
 const seen = new Set();
 NODES.forEach((n) => {
-  const b = document.createElement('button'); b.className = 'node' + (n.dead ? ' dead' : ''); b.id = 'node-' + n.id;
-  Object.assign(b.style, { left: `${n.x / TW * 100}%`, top: `${n.y / TH * 100}%`, width: `${NW / TW * 100}%`, height: `${NH / TH * 100}%`, borderColor: n.c[0], background: n.c[1] });
+  const b = document.createElement('button'); b.className = 'node' + (n.dead ? ' dead' : '') + (n.w ? ' big' : ''); b.id = 'node-' + n.id;
+  Object.assign(b.style, { left: `${n.x / TW * 100}%`, top: `${n.y / TH * 100}%`, width: `${(n.w ?? NW) / TW * 100}%`, height: `${(n.h ?? NH) / TH * 100}%`, borderColor: n.c[0], background: n.c[1] });
   b.innerHTML = `<b>${n.name}</b><span>${n.desc}</span>`;
   b.onclick = () => go(idx(n.slide));
   $('#tree').appendChild(b);
@@ -97,8 +97,8 @@ function drawTree() {  // lines are redrawn on each visit so they draw themselve
   const L = $('#tree-lines'); L.innerHTML = ''; L.setAttribute('viewBox', `0 0 ${TW} ${TH}`);
   const edges = NODES.flatMap((n) => n.to.map((t) => [n, NODES.find((k) => k.id === t)])).sort((p, q) => p[0].x - q[0].x || p[1].x - q[1].x);
   edges.forEach(([n, m], i) => {
-    const ay = n.y + NH / 2, by = m.y + NH / 2;
-    const d = n.x === m.x ? `M${n.x + NW / 2},${n.y < m.y ? n.y + NH : n.y} V${n.y < m.y ? m.y : m.y + NH}` : `M${n.x + NW},${ay} H${n.x + NW + 16 + Math.round(n.y / 100) * 14} V${by} H${m.x}`;
+    const nw = n.w ?? NW, ay = n.y + (n.h ?? NH) / 2, by = m.y + (m.h ?? NH) / 2;
+    const d = n.x === m.x ? `M${n.x + NW / 2},${n.y < m.y ? n.y + NH : n.y} V${n.y < m.y ? m.y : m.y + NH}` : `M${n.x + nw},${ay} H${n.x + nw + 16 + Math.round(n.y / 100) * 14} V${by} H${m.x}`;
     const p = svg('path', { d, pathLength: 1 }, L); p.style.animationDelay = `${0.3 + i * 0.18}s`; p.style.stroke = n.c[0];  // each link takes the colour of the brick it comes from
   });
 }

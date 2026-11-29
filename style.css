@@ -342,3 +342,4 @@ html { font-size: 1.111vw; }
 #s-viz .photo-wrap { padding-bottom: 2vh; } .viz-side .link-btn { align-self: stretch; font-size: .92rem; padding: .55em 1em; }
 #race { inset: 8.5vh 6vw 1.5vh 0; }
 [data-theme="anthropic"] #s-tree .tree-head { padding-top: 9.1vh; }
+#tree .node.big { border-width: 3px; } #tree .node.big b { font-size: 1.6vw; font-weight: 700; } #tree .node.big span { font-size: .95vw; }
