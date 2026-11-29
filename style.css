@@ -291,3 +291,6 @@ svg text { fill: var(--dim); font-family: var(--body); }
 #viewer-still.gone { opacity: 0; } #s-viz.revealed #viewer-still { inset: 2px; width: calc(100% - 4px); height: calc(100% - 4px); }
 [data-theme="anthropic"] .brick h2, .brick h2 { justify-content: flex-start; text-align: left; }
 [data-theme="anthropic"] .tree-head, .tree-head { text-align: left; padding-left: 5vw; }
+/* leaderboard race: one colour per team, solid; DAVE is the dashed one */
+.bar-fill, [data-theme="anthropic"] .bar-fill { background: var(--tc) !important; border: 0; color: #fff; text-shadow: none; border-radius: 0 8px 8px 0; }
+.bar-row.dave .bar-fill, [data-theme="anthropic"] .bar-row.dave .bar-fill { background: #fbe3da !important; border: 2.5px dashed var(--accent); border-left: 0; color: var(--accent); box-shadow: none; }

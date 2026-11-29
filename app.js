@@ -221,7 +221,7 @@ let raceRaf = 0;
 const rows = {};
 TEAMS.forEach((name, i) => {
   const r = document.createElement('div'); r.className = 'bar-row' + (name === 'DAVE' ? ' dave' : '');
-  r.innerHTML = `<div class="bar-name"></div><div class="bar-track"><div class="bar-fill" style="background:hsl(${(i * 47 + 190) % 360} 45% 45%)"></div></div>`;
+  r.innerHTML = `<div class="bar-name"></div><div class="bar-track"><div class="bar-fill" style="--tc:hsl(${(i * 137) % 360} 42% 52%)"></div></div>`;
   r.firstChild.textContent = name; $('#race').appendChild(r); rows[name] = r;
 });
 function raceAt(T) {
