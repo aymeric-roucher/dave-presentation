@@ -205,9 +205,11 @@ hooks['s-eval'] = {
 
 // ---------- viewer (loaded one slide ahead, dropped when far so the path tracer does not eat the GPU)
 function manageViewer() {
-  const f = $('#viewer'), near = ['s-sim', 's-viz'].includes(slides[cur].id), want = near ? 'viewer/index.html' : 'about:blank';
+  const f = $('#viewer'), near = ['s-comms', 's-eval', 's-sim', 's-viz', 's-expert'].includes(slides[cur].id), want = near ? 'viewer/index.html' : 'about:blank';
   if (f.dataset.src !== want) { f.dataset.src = want; f.src = want; }
 }
+// a still of the same view covers the viewer until its first frame is ready, so the photo is there at once
+setInterval(() => { const w = $('#viewer').contentWindow; $('#viewer-still').classList.toggle('gone', !!(w && w.simReady)); }, 300);
 // the first click or drag on the fake photo reveals the rest of the slide
 $('#viewer').addEventListener('load', (e) => e.target.contentWindow.addEventListener('pointerdown', () => $('#s-viz').classList.add('revealed')));
 hooks['s-viz'] = { enter: () => $('#s-viz').classList.remove('revealed') };

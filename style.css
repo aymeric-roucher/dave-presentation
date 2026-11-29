@@ -287,3 +287,5 @@ svg text { fill: var(--dim); font-family: var(--body); }
 #tree .node, [data-theme="anthropic"] #tree .node { border-radius: 14px; }
 .civ-btn, .link-btn, .posters span, .chips span, [data-theme="anthropic"] .stage b { border-radius: 10px; }
 [data-theme="anthropic"] .card.key, [data-theme="anthropic"] .card.key b { color: #d11f1f; } [data-theme="anthropic"] .card.key::before { background: #d11f1f; }
+.photo { isolation: isolate; } #viewer-still { position: absolute; inset: 14px 14px 64px; width: calc(100% - 28px); height: calc(100% - 78px); object-fit: cover; pointer-events: none; transition: opacity .8s; border: 0; border-radius: 0; }
+#viewer-still.gone { opacity: 0; } #s-viz.revealed #viewer-still { inset: 2px; width: calc(100% - 4px); height: calc(100% - 4px); }
