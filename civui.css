@@ -263,3 +263,10 @@
 #s-map .cv-dial { transition: filter .2s; }
 #s-map .cv-advisor { margin-right: 10.5em; }
 #s-map #cv-list { margin-bottom: 4.2em; }
+/* sober metal: aged bronze with low contrast, no bright specular bands */
+#s-map {
+  --cv-b1: #5a4424; --cv-b2: #84693a; --cv-b3: #a88c55; --cv-b4: #cdb987;
+  --cv-metal: linear-gradient(155deg, #a88c55 0%, #84693a 30%, #6a5330 55%, #8f7443 80%, #6a5330 100%);
+  --cv-ring: conic-gradient(from 200deg, #9a7f4b, #7d6337, #6a5330, #8f7443, #7d6337, #9a7f4b, #7d6337, #6a5330, #8f7443, #9a7f4b);
+}
+#s-map .cv-found, #s-map .cv-go { background: linear-gradient(#b89a5a, #8f733a) padding-box, var(--cv-metal) border-box; border-color: transparent; color: #1c1408; }
