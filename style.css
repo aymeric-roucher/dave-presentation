@@ -295,3 +295,44 @@ svg text { fill: var(--dim); font-family: var(--body); }
 .bar-fill, [data-theme="anthropic"] .bar-fill { background: var(--tc) !important; border: 0; color: #fff; text-shadow: none; border-radius: 0 8px 8px 0; }
 .bar-row.dave .bar-fill, [data-theme="anthropic"] .bar-row.dave .bar-fill { background: #fbe3da !important; border: 2.5px dashed var(--accent); border-left: 0; color: var(--accent); box-shadow: none; }
 [data-theme="anthropic"] #nav button:hover { border: 2px solid var(--fg); background: var(--bg2); color: var(--fg); }
+
+/* ---------- visual quality pass: type follows the viewport width (16 px at 1440), columns are centred vertically */
+:root { --u: 1.111vw; }
+.cols { align-content: safe center; grid-template-rows: minmax(0, auto); }
+[data-theme="anthropic"] .col { gap: 2.4vh; justify-content: flex-start; }
+[data-theme="anthropic"] .card { font-size: calc(var(--u) * 1.4); line-height: 1.42; padding: .1em 0 .1em 1.15em; }
+[data-theme="anthropic"] .card::before { left: .12em; top: .68em; width: .3em; height: .3em; }
+[data-theme="anthropic"] .cols .card.pop { font-size: calc(var(--u) * 1.6); }
+[data-theme="anthropic"] .cols:has(.card.pop) .col { gap: 3.2vh; }
+[data-theme="anthropic"] #s-policy .card { font-size: calc(var(--u) * 1.3); }
+[data-theme="anthropic"] .viz-side .card { font-size: calc(var(--u) * 1.15); }
+/* chrome and labels */
+#nav button, [data-theme="anthropic"] #nav button { font-size: calc(var(--u) * 1.45); }
+#count, [data-theme="anthropic"] #count { font-size: calc(var(--u) * .85); }
+#strip button, [data-theme="anthropic"] #strip button { font-size: calc(var(--u) * .72); }
+.chart-title, [data-theme="anthropic"] .chart-title { font-size: calc(var(--u) * 1.1); }
+.posters { font-size: calc(var(--u) * .95); gap: .45em; align-items: center; } .posters span, [data-theme="anthropic"] .posters span { font-size: calc(var(--u) * .85); border-radius: .6em; }
+.link-btn, [data-theme="anthropic"] .link-btn { font-size: calc(var(--u) * 1.05); }
+.civ-btn.small { font-size: calc(var(--u) * .8); }
+.sub, [data-theme="anthropic"] .sub { font-size: calc(var(--u) * 1.15); }
+/* charts: the drawing keeps its own proportions, the title sits right above it, labels are readable from the back */
+#disc-chart { flex: none; height: auto; aspect-ratio: 560 / 300; max-height: 52vh; }
+#eval-chart { flex: none; height: auto; aspect-ratio: 420 / 380; max-height: 62vh; }
+#disc-chart text { font-size: 13px; } #eval-chart text { font-size: 12.5px; }
+#ub-chart text[font-size="14"] { font-size: 17px; } #ub-chart text[font-size="15"] { font-size: 18px; } #ub-chart text[font-size="20"] { font-size: 25px; }
+/* title slide: the poster shortcut stays clear of the letters */
+.poster-thumb { width: 14vw; right: 2.5vw; bottom: 4vh; } .poster-thumb span { font-size: calc(var(--u) * .9); }
+/* research tree: larger labels, title on the same line as the other slides */
+#tree .node b { font-size: 1.25vw; } #tree .node span { font-size: .84vw; }
+[data-theme="anthropic"] #s-tree .tree-head { font-size: 2.6vw; padding-top: 8.6vh; }
+/* visualization: straight photo that stays above the Previous and Next buttons, caption in the body serif */
+#s-viz .photo { transform: none; box-shadow: 0 4px 16px rgba(0,0,0,.14); }
+.photo-cap { font: italic calc(var(--u) * 1.35) var(--body); color: #55534e; bottom: 18px; }
+/* policy: the pipeline is readable, and sits in the middle of the slide until the details appear below it */
+.stage { padding: calc(var(--u) * .9); } [data-theme="anthropic"] .stage b { font-size: calc(var(--u) * 1.15); } .stage span { font-size: calc(var(--u) * 1); line-height: 1.35; margin-top: .5em; }
+.chips span, [data-theme="anthropic"] .chips span { font-size: calc(var(--u) * .9); border-radius: .6em; padding: .1em .7em; }
+#s-policy .pipe { transition: transform .6s ease; } #s-policy[data-step="0"] .pipe { transform: translateY(17vh); }
+/* leaderboard race */
+.bar-name, [data-theme="anthropic"] .bar-name { font-size: calc(var(--u) * 1); } .bar-row.dave .bar-name { font-size: calc(var(--u) * 1.2); }
+.bar-fill, [data-theme="anthropic"] .bar-fill { font-size: calc(var(--u) * .95); } #race-note { font-size: calc(var(--u) * 1.15); }
+#s-policy[data-step="0"] .pipe { transform: none; }

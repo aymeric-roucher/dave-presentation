@@ -224,89 +224,246 @@
     </div>
   </section>
 
-  <section class="slide brick" id="s-expert" data-steps="1" data-trans="fade" data-node="expert">
+  <style id="tech-style">
+    /* technical slides (expert, synth, bets, policy, real): scoped rules only */
+    #s-expert .cols, #s-synth .cols, #s-bets .cols, #s-policy .cols, #s-real .cols { grid-template-columns: 1.2fr 1fr; align-items: start; }
+    #s-expert .st1, #s-expert .st2, #s-synth .st1, #s-synth .st2, #s-bets .st1, #s-bets .st2, #s-policy .st1, #s-policy .st2, #s-real .st1, #s-real .st2 { transform: none; transition: opacity .6s; }
+    #s-expert svg.fig, #s-synth svg.fig, #s-bets svg.fig { width: 100%; height: auto; max-height: 56vh; display: block; }
+    #s-bets svg.fig { max-height: 66vh; } #s-bets .cols { grid-template-columns: 1.6fr 1fr; align-items: center; }
+    #s-expert svg.fig text, #s-synth svg.fig text, #s-bets svg.fig text { font-family: var(--head); fill: #1f1e1d; }
+    #s-expert svg.fig .dim, #s-synth svg.fig .dim, #s-bets svg.fig .dim, #s-bets svg.fig .dim text { fill: #6b6a66; }
+    #s-expert .tfig, #s-synth .tfig, #s-bets .tfig, #s-policy .tfig, #s-real .tfig { font-family: var(--head); font-size: 1rem; line-height: 1.3; color: #1f1e1d; }
+    #s-bets .tfig .row, #s-real .tfig .row { display: grid; gap: 0 1rem; align-items: center; padding: .62rem 0; border-top: 2px solid #c9c7bd; }
+    #s-bets .tfig .row:first-child, #s-real .tfig .row:first-child { border-top: 0; padding-top: .2rem; }
+    #s-bets .tfig .row { grid-template-columns: 5.2rem 1fr 10.5rem; }
+    #s-real .tfig .row { grid-template-columns: 1fr 6.4rem 1.2rem 6.4rem; }
+    #s-bets .tfig .head, #s-real .tfig .head { color: #6b6a65; font-size: .88rem; }
+    #s-bets .tfig .who, #s-real .tfig .num, #s-bets .tfig .res { font-weight: 600; }
+    #s-bets .tfig small, #s-real .tfig small, #s-policy .tfig small { display: block; color: #6b6a65; font-size: .86rem; font-weight: 400; }
+    #s-bets .tfig .res { color: #3d6fc4; } #s-real .tfig .after { color: #3d6fc4; } #s-real .tfig .arrow { color: #6b6a65; }
+    #s-bets .tfig .row.hot, #s-real .tfig .row.hot { border-top-color: #d2694b; }
+    #s-bets .tfig .row.hot .who, #s-bets .tfig .row.hot .res, #s-real .tfig .row.hot .what, #s-real .tfig .row.hot .after { color: #d2694b; font-weight: 600; }
+    #s-bets .note, #s-real .note { font-family: var(--head); font-size: .9rem; color: #6b6a65; margin-top: .6rem; }
+    #s-policy .pipe { margin-bottom: 3vh; }
+    #s-policy .tfig .row { display: grid; grid-template-columns: 10.2rem 1fr; gap: 0 .9rem; align-items: center; padding: .2rem 0; }
+    #s-policy .tfig .fail { border: 2px solid #d2694b; border-radius: 8px; padding: .12rem .6rem; color: #d2694b; background: #fff; font-size: .92rem; text-align: center; }
+    #s-policy .tfig .fix { color: #6b6a65; font-size: .92rem; }
+    #s-policy .jump { margin-top: 1.1rem; display: flex; align-items: center; gap: 1rem; font-family: var(--head); }
+    #s-policy .jump .box { border: 2px solid #6b6a65; border-radius: 12px; padding: .35rem .9rem; font-size: 1.5rem; font-weight: 600; background: #fff; }
+    #s-policy .jump .box small { display: block; font-size: .82rem; font-weight: 400; color: #6b6a65; }
+    #s-policy .jump .box.hot { border-color: #d2694b; color: #d2694b; } #s-policy .jump .box.hot small { color: #d2694b; }
+    #s-policy .jump .arr { color: #6b6a65; font-size: 1.4rem; }
+  </style>
+  <section class="slide brick" id="s-expert" data-steps="3" data-trans="fade" data-node="expert">
     <h2>The scripted expert</h2>
     <div class="cols">
       <div class="col">
-        <div class="card pop"><b>Hand-written Python</b>, written during the event against the organisers' MuJoCo. It moves the arm only through the public action contract.</div>
-        <div class="card pop"><b>Motion basics.</b> Damped least-squares inverse kinematics, collision checks, 12 mm clearance from the fixture.</div>
-        <div class="card pop"><b>Skills.</b> Pick, tilted grasp, insert, reseat, topple a nut on its edge, place a washer over a standing bolt, tray drop.</div>
+        <div class="card"><b>Saturday 13:05, third place with 14.80 points.</b> The call: hand-write an expert for every part and every seat.</div>
+        <div class="card"><b>The first versions finished tasks, but slammed.</b> With protective stops enforced, an early build fell from 82.6 to 50.2 points.</div>
+        <div class="card st1"><b>One cause was a plain bug:</b> collision checks used the fixture's nominal position, not the one in the episode.</div>
+        <div class="card st1"><b>The press:</b> the empty gripper returns to push the bolt home. Without it: 50 steps saved, 7.8 points lost.</div>
+        <div class="card st2 key"><b>Saturday 14:40: with the true scene, 96.6 points on 74 tasks.</b> Moving was solved. What was left was seeing.</div>
       </div>
       <div class="col">
-        <div class="card pop"><b>Task logic.</b> Goal order, a skill chain per part and seat, up to 3 attempts per goal, checked with the engine's own goal test.</div>
-        <div class="card pop"><b>With true state:</b> 96.6 points on average over 74 tasks. Public tasks: 99 of 100 and 100 of 100.</div>
-        <div class="card pop"><b>Three uses:</b> inside the submission (planning in the twin), as referee for any policy, and as demo recorder.</div>
+        <div class="chart-title">Expert with true poses, bolt and nut into the fixture, 100 starts</div>
+        <svg class="fig" viewBox="0 0 560 400" role="img" aria-label="Finished runs with protective stops enforced go from 86 to 94 to 99 of 100, runs above the force limit from 12 to 3 to 0">
+          <text x="0" y="22" font-size="15" class="dim">Finished, protective stops enforced</text>
+          <line x1="0" y1="180" x2="560" y2="180" stroke="#6b6a65" stroke-width="2"/>
+          <text x="0" y="222" font-size="15" class="dim">Runs above the 150 N tool-force limit</text>
+          <line x1="0" y1="340" x2="560" y2="340" stroke="#6b6a65" stroke-width="2"/>
+          <g>
+            <rect x="50" y="59.6" width="90" height="120.4" rx="10" fill="#cfdcf2" stroke="#3d6fc4" stroke-width="2"/>
+            <text x="95" y="50" font-size="22" font-weight="600" text-anchor="middle">86</text>
+            <rect x="50" y="256" width="90" height="84" rx="10" fill="#f6ddd4" stroke="#d2694b" stroke-width="2"/>
+            <text x="95" y="247" font-size="22" font-weight="600" text-anchor="middle">12</text>
+            <text x="95" y="366" font-size="15" text-anchor="middle">before</text>
+          </g>
+          <g class="st1">
+            <rect x="235" y="48.4" width="90" height="131.6" rx="10" fill="#cfdcf2" stroke="#3d6fc4" stroke-width="2"/>
+            <text x="280" y="39" font-size="22" font-weight="600" text-anchor="middle">94</text>
+            <rect x="235" y="319" width="90" height="21" rx="6" fill="#f6ddd4" stroke="#d2694b" stroke-width="2"/>
+            <text x="280" y="310" font-size="22" font-weight="600" text-anchor="middle">3</text>
+            <text x="280" y="366" font-size="15" text-anchor="middle">Sat 13:39</text>
+            <text x="280" y="386" font-size="14" text-anchor="middle" class="dim">gentle contact</text>
+            <rect x="420" y="41.4" width="90" height="138.6" rx="10" fill="#cfdcf2" stroke="#3d6fc4" stroke-width="2"/>
+            <text x="465" y="32" font-size="22" font-weight="600" text-anchor="middle">99</text>
+            <text x="465" y="330" font-size="22" font-weight="600" text-anchor="middle">0</text>
+            <text x="465" y="366" font-size="15" text-anchor="middle">Sat 14:31</text>
+            <text x="465" y="386" font-size="14" text-anchor="middle" class="dim">re-grip and centre the bolt</text>
+          </g>
+        </svg>
       </div>
     </div>
   </section>
 
-  <section class="slide brick" id="s-synth" data-steps="1" data-trans="fade" data-node="synth">
+  <section class="slide brick" id="s-synth" data-steps="3" data-trans="fade" data-node="synth">
     <h2>Synthetic data</h2>
     <div class="cols">
       <div class="col">
-        <div class="card pop"><b>Expert episodes, recorded in the organisers' dataset format:</b> three cameras, state, actions, the three goal views.</div>
-        <div class="card pop"><b>Vato:</b> 4 datasets, 2,934 episodes, 52 tasks, wide variation and arm-start jitter.</div>
-        <div class="card pop"><b>Eren:</b> about 10,000 demos on 101 tasks. 70% wide profile, clutter, 15% recovery starts, noise in half of them.</div>
+        <div class="card"><b>The organisers gave 90 real episodes.</b> In 59 of them a hand guides the arm and hides the gripper.</div>
+        <div class="card"><b>We had an expert, so demonstrations were cheap:</b> 983 recorded episodes for about one dollar, in the organisers' format.</div>
+        <div class="card st1"><b>So everyone made some,</b> each with a different idea of what the data lacked: variety, real light, real pictures.</div>
+        <div class="card st1"><b>Recovery on purpose.</b> An unrecorded prefix knocks the scene off, then the expert is recorded putting it right.</div>
+        <div class="card st2 key"><b>The trap was in the format.</b> The "action" column held the next measured state: a policy trained on it never grips.</div>
       </div>
       <div class="col">
-        <div class="card pop"><b>Aymeric:</b> 1,085 photoreal episodes, 272k frames, 388 lighting settings.</div>
-        <div class="card pop"><b>Dan:</b> 5 variants of the 90 real episodes: cleaned, people painted out, lighting and camera changes.</div>
-        <div class="card pop"><b>Recovery starts:</b> an unrecorded prefix knocks the scene off nominal, then the expert is recorded recovering.</div>
+        <div class="chart-title">Episodes each of us produced</div>
+        <svg class="fig" viewBox="0 0 560 400" role="img" aria-label="Episodes per person: organisers 90, Eren about 10,000, Vato 2,934, Aymeric 1,085, Dan 450">
+          <g>
+            <text x="0" y="20" font-size="16" font-weight="600">Organisers</text>
+            <rect x="104" y="7" width="5" height="16" rx="2" fill="#6b6a65"/>
+            <text x="118" y="20" font-size="16" font-weight="600">90</text>
+            <text x="150" y="20" font-size="14" class="dim">real episodes</text>
+          </g>
+          <g class="st1">
+            <text x="0" y="68" font-size="16" font-weight="600">Eren</text>
+            <rect x="104" y="54" width="360" height="18" rx="5" fill="#cfdcf2" stroke="#3d6fc4" stroke-width="2"/>
+            <text x="474" y="68" font-size="16" font-weight="600">~10,000</text>
+            <text x="104" y="91" font-size="14" class="dim">101 tasks, clutter, 15% recovery starts</text>
+            <text x="0" y="130" font-size="16" font-weight="600">Vato</text>
+            <rect x="104" y="116" width="106" height="18" rx="5" fill="#cfdcf2" stroke="#3d6fc4" stroke-width="2"/>
+            <text x="220" y="130" font-size="16" font-weight="600">2,934</text>
+            <text x="104" y="153" font-size="14" class="dim">52 tasks, wide variation, arm-start jitter</text>
+            <text x="0" y="192" font-size="16" font-weight="600">Aymeric</text>
+            <rect x="104" y="178" width="39" height="18" rx="5" fill="#cfdcf2" stroke="#3d6fc4" stroke-width="2"/>
+            <text x="153" y="192" font-size="16" font-weight="600">1,085</text>
+            <text x="104" y="215" font-size="14" class="dim">photoreal renders, 388 lighting settings</text>
+            <text x="0" y="254" font-size="16" font-weight="600">Dan</text>
+            <rect x="104" y="240" width="16" height="18" rx="5" fill="#cfdcf2" stroke="#3d6fc4" stroke-width="2"/>
+            <text x="130" y="254" font-size="16" font-weight="600">450</text>
+            <text x="104" y="277" font-size="14" class="dim">the 90 real ones in 5 variants, people painted out</text>
+          </g>
+          <g class="st2">
+            <line x1="0" y1="300" x2="560" y2="300" stroke="#c9c7bd" stroke-width="2"/>
+            <text x="0" y="326" font-size="15" class="dim">Gripper value, 0 closed to 1 open</text>
+            <line x1="270" y1="321" x2="470" y2="321" stroke="#6b6a65" stroke-width="2"/>
+            <text x="270" y="312" font-size="13" text-anchor="middle" class="dim">0</text>
+            <text x="470" y="312" font-size="13" text-anchor="middle" class="dim">1</text>
+            <text x="0" y="356" font-size="15">What the expert commanded</text>
+            <circle cx="270" cy="351" r="8" fill="#d2694b"/>
+            <text x="286" y="356" font-size="14" style="fill:#d2694b">0, a squeeze, in 64% of frames</text>
+            <text x="0" y="388" font-size="15">What "action" recorded</text>
+            <rect x="310" y="374" width="60" height="18" rx="5" fill="#cfdcf2" stroke="#3d6fc4" stroke-width="2"/>
+            <text x="380" y="388" font-size="14" style="fill:#3d6fc4">the part's width, never 0</text>
+          </g>
+        </svg>
       </div>
     </div>
   </section>
 
-  <section class="slide brick" id="s-bets" data-steps="1" data-trans="fade" data-node="bets">
+  <section class="slide brick" id="s-bets" data-steps="3" data-trans="fade" data-node="bets">
     <h2>Learned-policy bets: a dead end</h2>
     <div class="cols">
       <div class="col">
-        <div class="card pop"><b>Four model families:</b> SmolVLA, pi0.5, FLUX 3 Action, ACT.</div>
-        <div class="card pop"><b>Eren:</b> 67 training launches (45 SmolVLA, 22 pi0.5). On sim data: 0 of 144 episodes, contact but nothing held.</div>
-        <div class="card pop"><b>Dan:</b> FLUX full fine-tune, 7B weights. After fixing the action labels: tray 2 of 4, fixture 0 of 4.</div>
+        <svg class="fig" viewBox="0 0 760 440" role="img" aria-label="Points over the 24 hours: every learned policy stays at or below 26 points while the scripted policy climbs from 14.8 to 97">
+          <rect x="1" y="1" width="758" height="438" rx="14" fill="#faf9f5"/>
+          <circle cx="68" cy="24" r="6" fill="#3d6fc4"/>
+          <text x="82" y="29" font-size="14">learned policy: mean points on the two public tasks, our scorer</text>
+          <g class="st1">
+            <line x1="520" y1="24" x2="548" y2="24" stroke="#d2694b" stroke-width="3"/>
+            <text x="556" y="29" font-size="14">scripted policy: judged total</text>
+          </g>
+          <g stroke="#1f1e1d" stroke-opacity=".08" stroke-width="1.5">
+            <line x1="60" y1="280" x2="730" y2="280"/><line x1="60" y1="200" x2="730" y2="200"/><line x1="60" y1="120" x2="730" y2="120"/><line x1="60" y1="40" x2="730" y2="40"/>
+          </g>
+          <line x1="60" y1="360" x2="730" y2="360" stroke="#1f1e1d" stroke-width="2"/>
+          <line x1="60" y1="40" x2="60" y2="360" stroke="#1f1e1d" stroke-width="2"/>
+          <g font-size="13" class="dim" text-anchor="end">
+            <text x="52" y="365">0</text><text x="52" y="285">25</text><text x="52" y="205">50</text><text x="52" y="125">75</text><text x="52" y="45">100</text>
+          </g>
+          <g font-size="13" class="dim" text-anchor="middle">
+            <text x="72" y="382">Sat 12:00</text><text x="171.7" y="382">16:00</text><text x="283.3" y="382">20:00</text><text x="395" y="382">Sun 00:00</text><text x="506.7" y="382">04:00</text><text x="618.3" y="382">08:00</text><text x="718" y="382">12:00</text>
+          </g>
+          <g class="st1">
+            <path d="M60,312.6 H87.9 V260.6 H115.8 V192.3 H171.7 V131.6 H191.7 V104.4 H232.6 V100.6 H340.6 V88.6 H410.4 V88 H437.3 V63.2 H465.3 V56.4 H623.4 V55.6 H651.4 V49.1 H725.8 V48.2 H730" fill="none" stroke="#d2694b" stroke-width="3" stroke-linejoin="round"/>
+            <g stroke="#6b6a66" stroke-width="1.5" stroke-dasharray="4 5">
+              <line x1="425.2" y1="268" x2="425.2" y2="92"/><line x1="466.9" y1="351" x2="466.9" y2="62"/><line x1="574.1" y1="286" x2="574.1" y2="62"/>
+            </g>
+            <g font-size="15" font-weight="600" style="fill:#d2694b">
+              <circle cx="425.2" cy="88" r="5" fill="#d2694b"/><text x="417" y="80" text-anchor="end" style="fill:#d2694b">85.01</text>
+              <circle cx="574.1" cy="56.4" r="5" fill="#d2694b"/><text x="574.1" y="44" text-anchor="middle" style="fill:#d2694b">94.88</text>
+              <text x="60" y="304" dx="34" style="fill:#d2694b">14.80</text>
+            </g>
+          </g>
+          <g fill="#3d6fc4">
+            <circle cx="65.6" cy="360" r="7"/><circle cx="271.7" cy="360" r="7"/><circle cx="425.2" cy="276.8" r="7"/><circle cx="460.6" cy="360" r="7"/><circle cx="473.2" cy="360" r="7"/><circle cx="574.1" cy="295.4" r="7"/>
+          </g>
+          <g font-size="13.5">
+            <text x="76" y="346"><tspan font-weight="600">Lead</tspan> SmolVLA, real data: 0</text>
+            <text x="271.7" y="324" text-anchor="middle"><tspan font-weight="600">Dan</tspan> FLUX adapter: 0</text>
+            <line x1="271.7" y1="330" x2="271.7" y2="351" stroke="#6b6a66" stroke-width="1.5"/>
+            <text x="413" y="252" text-anchor="end"><tspan font-weight="600">Dan</tspan> FLUX, full fine-tune: 26</text>
+            <text x="413" y="270" text-anchor="end" class="dim">tray 2 of 4, fixture 0 of 4</text>
+            <text x="587" y="292"><tspan font-weight="600">Aymeric</tspan> pi0.5: 20</text>
+            <text x="587" y="310" class="dim">tray 3 of 8, fixture 0 of 4</text>
+            <text x="486" y="346"><tspan font-weight="600">Eren</tspan> SmolVLA, pi0.5: 0 of 144 each</text>
+          </g>
+          <text x="60" y="412" font-size="12.5" class="dim">Not the same measure: learned runs are our own scoring of 4 to 8 starts per public task, unfinished runs counted</text>
+          <text x="60" y="428" font-size="12.5" class="dim">as 0 (Eren: 18 practice tasks). The scripted line is the judged total, public and hidden tasks.</text>
+        </svg>
       </div>
       <div class="col">
-        <div class="card pop"><b>Aymeric:</b> pi0.5 full fine-tune, 4 H100s, 3 h 48 min: tray 3 of 8, fixture 0 of 4.</div>
-        <div class="card pop"><b>Lead:</b> SmolVLA on the 90 real episodes: local score 0, never submitted.</div>
-        <div class="card pop"><b>Meanwhile</b> the scripted policy was judged at 94.87. No learned policy shipped.</div>
+        <div class="card"><b>Three of us trained through the night.</b> A single try took up to 3 h 48 min.</div>
+        <div class="card"><b>Two traps found:</b> gripper labels that never squeeze, and models that ignore the task.</div>
+        <div class="card st2 key"><b>Best learned run: 26 points, when the script was at 85.</b> None shipped.</div>
       </div>
     </div>
   </section>
 
   <!-- 9 POLICY -->
-  <section class="slide brick" id="s-policy" data-steps="2" data-trans="flip" data-node="policy">
+  <section class="slide brick" id="s-policy" data-steps="3" data-trans="flip" data-node="policy">
     <h2>The policy: MoS (Mixture of Stuff)</h2>
     <div class="pipe">
-      <div class="stage pop"><b>1. Segment</b><span>A ResNet-18 U-Net finds bolts, nuts, washers and the fixture (11 classes).</span></div>
-      <div class="stage pop"><b>2. Geometry</b><span>Masks become 3D poses, refined on meshes and by a small network (shifts under 5 mm, only when confident).</span></div>
-      <div class="stage pop"><b>3. Twin</b><span>A copy of the organisers' MuJoCo runs inside the policy, rebuilt with the scene we perceived.</span></div>
-      <div class="stage pop"><b>4. Expert</b><span>A hand-written expert plans the whole task in the twin and checks that the plan succeeds.</span></div>
-      <div class="stage pop"><b>5. Replay, recover</b><span>The arm replays the plan in 16-action chunks, watches for divergence and re-plans.</span></div>
+      <div class="stage"><b>1. Segment</b><span>A ResNet-18 U-Net finds bolts, nuts, washers and the fixture (11 classes).</span></div>
+      <div class="stage"><b>2. Geometry</b><span>Masks become 3D poses, refined on meshes and by a small network (shifts under 5 mm, only when confident).</span></div>
+      <div class="stage"><b>3. Twin</b><span>A copy of the organisers' MuJoCo runs inside the policy, rebuilt with the scene we perceived.</span></div>
+      <div class="stage"><b>4. Expert</b><span>A hand-written expert plans the whole task in the twin and checks that the plan succeeds.</span></div>
+      <div class="stage"><b>5. Replay, recover</b><span>The arm replays the plan in 16-action chunks, watches for divergence and re-plans.</span></div>
     </div>
-    <div class="cols st1">
+    <div class="cols">
       <div class="col">
-        <div class="card"><b>Mixture of Stuff.</b> No single model: a segmentation network, classical geometry, a simulator twin, a hand-written expert, a small learned correction and a recovery table, each doing the part it is good at.</div>
-        <div class="card"><b>The expert with true state:</b> 96.6 points on average over 74 tasks. So nearly all the policy code is about seeing well, and recovering when sight is wrong.</div>
+        <div class="card"><b>Mixture of Stuff.</b> No single model: the expert needs the true scene, so everything else exists to rebuild that scene from pictures.</div>
+        <div class="card st1"><b>It thinks before it moves:</b> 9.9 s simulating two nut placements. The score counts simulator steps, so it is free.</div>
+        <div class="card st1"><b>7 failure types, each with ordered fixes.</b> Every optional behaviour sits behind a switch, ablated one at a time.</div>
+        <div class="card st2 key"><b>Measure, then fit, beats learn.</b> A bolt axis read 1.3 mm off made a washer miss. Geometry fixed it; that build gained 7.75 points.</div>
       </div>
       <div class="col">
-        <div class="card"><b>7 failure types, each with its ordered list of fixes:</b><div class="chips"><span>grasp closed on air</span><span>diverged from plan</span><span>part not seen</span><span>no progress</span><span>plan failed</span><span>conflict</span><span>idle</span></div>look again &rarr; side cameras &rarr; mesh fit &rarr; re-read the task &rarr; push &rarr; safe retreat</div>
-        <div class="card"><b>The goal image settles what the words leave open.</b> That is how hidden tasks are read.</div>
-        <div class="card"><b>Switches:</b> every optional behaviour sits behind a flag, ablated one at a time.</div>
+        <div class="tfig st1">
+          <div class="row"><span class="fail">grasp closed on air</span><span class="fix">look again, side cameras, mesh fit</span></div>
+          <div class="row"><span class="fail">diverged from plan</span><span class="fix">look again, side cameras, mesh fit</span></div>
+          <div class="row"><span class="fail">part not seen</span><span class="fix">look again, side cameras, re-read the task</span></div>
+          <div class="row"><span class="fail">no progress</span><span class="fix">look again, verify, side cameras</span></div>
+          <div class="row"><span class="fail">plan failed</span><span class="fix">look again, re-read the task, push</span></div>
+          <div class="row"><span class="fail">conflict, idle</span><span class="fix">re-read the task, look again</span></div>
+        </div>
+        <div class="jump st2">
+          <span class="box">85.01<small>fifth place</small></span><span class="arr">&rarr;</span><span class="box hot">92.76<small>second place</small></span>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="slide brick" id="s-real" data-steps="1" data-trans="fade" data-node="real">
+  <section class="slide brick" id="s-real" data-steps="3" data-trans="fade" data-node="real">
     <h2>Real-arm readiness</h2>
     <div class="cols">
       <div class="col">
-        <div class="card pop"><b>Wrist camera calibrated on real frames:</b> part error from +16.1 / +8.0 mm to -0.6 / +1.5 mm.</div>
-        <div class="card pop"><b>False parts per real frame:</b> 6.9, then 0.9, then 0.3.</div>
-        <div class="card pop"><b>Real arm detected from the gripper:</b> it starts at 0.80 in 89 of 90 real episodes, against 1.0 in simulation. A real-arm switch set follows.</div>
+        <div class="card"><b>We never touched the real arm.</b> We had the organisers' 90 recordings, and used them to measure the real cell, not to train.</div>
+        <div class="card"><b>Saturday 15:06, first surprise:</b> the fixture read 48 mm off. The real wrist camera is not where the simulator has it.</div>
+        <div class="card st1"><b>Dan then corrected his own fix:</b> parts still read 16 mm off. Aymeric's independent camera fit got under 2 mm.</div>
+        <div class="card st1"><b>Every fix is real-arm only.</b> The policy knows the real arm from its first gripper reading: 0.80, against 1.0 in the simulator.</div>
+        <div class="card st2 key"><b>Sunday 10:09, two hours before the close:</b> the real fixture is 21 mm closer than the simulated one. 0 of 8 became 6 of 8.</div>
       </div>
       <div class="col">
-        <div class="card pop"><b>One frame of picture delay</b> took the fixture task from 7 of 8 to 1 of 8. Fixed back to 5 or 6 of 8.</div>
-        <div class="card pop"><b>Replay of real episodes:</b> M30 nut misread in 6 of 9, fixed 9 of 9. Phantom bolts 33 of 90 to 0.</div>
-        <div class="card pop"><b>Fixture 21 mm off nominal:</b> rehearsal 0 of 8 to 6 of 8.</div>
+        <div class="tfig">
+          <div class="row head"><span>What the recordings showed</span><span>Before</span><span></span><span>After the fix</span></div>
+          <div class="row"><span class="what">Fixture seen within 10 mm<small>real frames from the home pose</small></span><span class="num">0 of 80</span><span class="arrow">&rarr;</span><span class="num after">75 of 80</span></div>
+          <div class="row st1"><span class="what">Part seen against where the arm picked it</span><span class="num">+16.1 mm</span><span class="arrow">&rarr;</span><span class="num after">-0.6 mm</span></div>
+          <div class="row st1"><span class="what">False parts per real frame<small>hazard tape, glare, the gripper's fingers</small></span><span class="num">6.9</span><span class="arrow">&rarr;</span><span class="num after">0.3</span></div>
+          <div class="row st1"><span class="what">Real fingers close about 3 times slower<small>public tasks, rehearsed in simulation</small></span><span class="num">1 of 16</span><span class="arrow">&rarr;</span><span class="num after">16 of 16</span></div>
+          <div class="row st1"><span class="what">Pictures arrive one frame late<small>fixture task, rehearsed in simulation</small></span><span class="num">5 of 24</span><span class="arrow">&rarr;</span><span class="num after">22 of 24</span></div>
+          <div class="row hot st2"><span class="what">Fixture 21 mm closer to the robot</span><span class="num">0 of 8</span><span class="arrow">&rarr;</span><span class="num after">6 of 8</span></div>
+        </div>
+        <div class="note st2">Checked on recordings and in rehearsal only: 0 of 352 simulator episodes change.</div>
       </div>
     </div>
   </section>
